@@ -22,7 +22,6 @@ skills/
 │       ├── hooks/register.tsx # the mod: register(on) adds hooks
 │       ├── types/index.d.ts   # optional: $.state contract
 │       └── tests/*.test.tsx   # optional: run by `claude plugin test`
-├── .github/workflows/     # CI: runs validate.py on push/PR
 ├── template/
 │   ├── SKILL.md           # starting point for new skills
 │   └── mod/               # starting point for new mods
