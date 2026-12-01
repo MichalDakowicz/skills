@@ -32,7 +32,10 @@ runs. So **spend native Claude as little as possible and spend Antigravity's Cla
 instead.** Antigravity gives Opus 5.5 and Sonnet 5.5 on a separate plan limit; that limit
 is for workers.
 
-- Any Opus or Sonnet task goes to **agy Opus 5.5 / agy Sonnet 5.5** by default.
+- **agy Sonnet 5.5 is the preferred agy model.** Agy usage is limited and realistically
+  only lasts for smaller tasks, so default every Claude-grade task to Sonnet and keep
+  tasks small. Use **agy Opus 5.5** only for the rare task that truly needs it (see the
+  table), since it drains the shared Claude pool fast.
 - Use **native** Opus/Sonnet only when the agy one is unavailable or out of quota
   (see fallbacks), or the task needs a native-only capability.
 - **Haiku is native only** (agy has no Haiku). Prefer Hydrogen for cheap work and keep
@@ -63,8 +66,8 @@ is for workers.
 
 | Model | Use for |
 |---|---|
-| **agy Opus 5.5** | Hard bugs, complex or unclear builds, security/auth/data-sensitive work, design-heavy screens, anything another model failed twice |
-| **agy Sonnet 5.5** | All visual/UI work, routine coding (shared with Terra), reviewing Sol and Terra code |
+| **agy Opus 5.5** (rare, small tasks only) | Security/auth/data-sensitive work, design-heavy screens, anything agy Sonnet or another model failed twice. Larger hard jobs go to native Opus or Neon instead, since agy limits run out fast. |
+| **agy Sonnet 5.5** (preferred agy model) | All visual/UI work, routine coding (shared with Terra), hard-ish bugs, small or medium builds, reviewing Sol and Terra code |
 | **Native Opus / Sonnet** | Same jobs as the agy versions, but only as fallback when agy is unavailable or exhausted |
 | **Haiku** (native) | Mapping large parts of the codebase, running tests and summarizing failures |
 | **Sol** (high effort) | Multi-file non-visual builds: backend, logic, data, APIs, refactors. Reviewing Claude code. Give it tight specs. |
@@ -86,7 +89,7 @@ Antigravity tracks two separate pools, each with a weekly and a 5-hour limit:
 - **Gemini pool**: Carbon, Neon and Hydrogen share it. Hard Carbon jobs drain it faster, so
   keep Carbon rare and lean on Hydrogen and Neon.
 - **Claude pool**: agy Opus 5.5 and Sonnet 5.5 share it. This is the pool that spares
-  native Claude. Spend it first on Claude-grade work.
+  native Claude. It is small, so spend it on Sonnet-sized tasks first and ration Opus 5.5.
 
 Orchestrator mode inside Antigravity (planner Neon, Carbon or Opus 5.5; executor Hydrogen,
 Neon or Sonnet 5.5) is Google's own pairing and is separate from this skill's routing. Do
