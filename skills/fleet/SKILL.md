@@ -100,6 +100,10 @@ not rely on it; delegate each task to a single model.
   low. Hydrogen and Codex never take visual work. Design-heavy screens stay on Claude;
   if none is available, hold them.
 - Never use Astra or Luna.
+- Highest reasoning is not the answer to every problem. It costs a lot and usually makes
+  the response worse (overthinking, drift, wasted limit). Default to medium or high in
+  `target.options`. Go above that only with a concrete reason you can name, such as a
+  task that already failed at high. Never use max.
 - Do not burn native Claude on work an agy model can do. Native Claude is the
   orchestrator's reserve.
 - Spread load: when several tasks fit one model, split across Carbon, Hydrogen, Terra and
@@ -117,7 +121,7 @@ not rely on it; delegate each task to a single model.
 | Sol | agy Sonnet 5.5, or Neon |
 | Terra | Neon, or agy Sonnet 5.5 |
 | Neon | Sol, or Terra |
-| Carbon | Neon (High or Extra thinking), or agy Opus 5.5 |
+| Carbon | Neon (High thinking), or agy Opus 5.5 |
 | Hydrogen | Neon, or Haiku (tests → Terra) |
 
 If agy Claude runs out mid-job, say so in the report and switch to the native row only
