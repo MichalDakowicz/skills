@@ -1,6 +1,6 @@
 ---
 name: fleet
-description: Plan the work, split it into tasks and delegate each one with delegate_task to the right model across Claude (native Opus, Sonnet, Haiku), Antigravity (Opus 5.5 and Sonnet 5.5 on their own plan limit, plus Gemini Carbon, Hydrogen, Neon) and Codex (Sol, Terra), so no subscription sits idle, while doing as little implementation yourself as possible. Prefers Antigravity Claude over native Claude so the orchestrator's own limit is spared. All models can view images, but UI work goes only to Claude models (Neon/Carbon for light UI work at most, never Hydrogen or Codex), never uses Astra or Luna, and falls back to a set substitute when a model is unavailable. Use when the user says "fleet", "use all the models", "keep every subscription busy", "delegate across Claude, Codex, Gemini and Antigravity", or asks to split a job between providers.
+description: Plan the work, split it into tasks and delegate each one with delegate_task to the right model across Claude (native Opus, Sonnet, Haiku), Antigravity (Opus 5.5 and Sonnet 5.5 on their own plan limit, plus Gemini Carbon, Hydrogen, Neon) and Codex (Sol, Terra), so no subscription sits idle, while doing as little implementation yourself as possible. Splits Claude-grade work about evenly between Antigravity Claude and native Claude so neither pool sits idle. All models can view images, but UI work goes only to Claude models (Neon/Carbon for light UI work at most, never Hydrogen or Codex), never uses Astra or Luna, and falls back to a set substitute when a model is unavailable. Use when the user says "fleet", "use all the models", "keep every subscription busy", "delegate across Claude, Codex, Gemini and Antigravity", or asks to split a job between providers.
 ---
 
 # Fleet
@@ -25,22 +25,27 @@ from planning and integrating. Doing it yourself "because it is faster than brie
 the exact mistake this rule exists to stop. If a task feels too small to delegate, it is
 a Hydrogen, Haiku or Terra task.
 
-## Why agy Claude comes first
+## Balance agy Claude and native Claude
 
-You (native Claude) are the orchestrator. If native Claude's limit runs out, nothing else
-runs. So **spend native Claude as little as possible and spend Antigravity's Claude
-instead.** Antigravity gives Opus 5.5 and Sonnet 5.5 on a separate plan limit; that limit
-is for workers.
+Claude-grade work can run on two separate pools: Antigravity's Claude (Opus 5.5 and
+Sonnet 5.5) and native Claude (Opus, Sonnet, Haiku). Both are subscriptions the user pays
+for, so **both get used, side by side, from the first task.** Native is not a reserve that
+waits for agy to run dry. A native pool that ends the job untouched while agy is empty is a
+routing failure, and so is the reverse.
 
-- **agy Sonnet 5.5 is the preferred agy model.** Agy usage is limited and realistically
-  only lasts for smaller tasks, so default every Claude-grade task to Sonnet and keep
-  tasks small. Use **agy Opus 5.5** only for the rare task that truly needs it (see the
-  table), since it drains the shared Claude pool fast.
-- Use **native** Opus/Sonnet only when the agy one is unavailable or out of quota
-  (see fallbacks), or the task needs a native-only capability.
+- **Split Claude-grade tasks about evenly between agy and native.** Keep a running tally
+  of how many Claude-grade tasks went to each. Send the next one to whichever has fewer.
+  When several fit at once, send some to each in the same batch, not all to agy.
+- **Sonnet is the default Claude model on both sides.** Keep tasks small. Use **Opus**
+  (agy or native) only for the rare task that truly needs it (see the table), and
+  alternate which side takes it. agy Opus 5.5 drains the shared agy Claude pool fast, so
+  give native Opus the larger share of Opus work.
 - **Haiku is native only** (agy has no Haiku). Prefer Hydrogen for cheap work and keep
   Haiku for mapping and test runs where its quality is needed.
-- Aim for roughly 80%+ of Claude-grade work on agy.
+- Native Claude is also the orchestrator's pool, so do not push it to the limit: if the
+  user reports it running low, shift the split toward agy and Gemini, and say so.
+- If one side is unavailable or out of quota, send everything to the other (see
+  fallbacks) and say so in the report.
 
 ## Workflow
 
@@ -56,8 +61,8 @@ is for workers.
    in parallel across providers, so each provider has work at the same time.
 5. Do not poll running tasks; follow each one's `next`. Cancel a task you no longer need
    with `task_cancel`.
-6. Every change gets a cross-provider review: agy Sonnet reviews Sol and Terra code, Sol
-   reviews Claude code (agy or native). Each review is a new `delegate_task`. Send small
+6. Every change gets a cross-provider review: Claude Sonnet (agy or native, alternating)
+   reviews Sol and Terra code, Sol reviews Claude code (agy or native). Each review is a new `delegate_task`. Send small
    findings to Hydrogen or Terra; do not fix them yourself.
 7. Integrate, run the checks (tests via Haiku or Hydrogen), and report what each model
    did, how much went through agy vs native Claude, and what is still open.
@@ -67,8 +72,8 @@ is for workers.
 | Model | Use for |
 |---|---|
 | **agy Opus 5.5** (rare, small tasks only) | Security/auth/data-sensitive work, design-heavy screens, anything agy Sonnet or another model failed twice. Larger hard jobs go to native Opus or Neon instead, since agy limits run out fast. |
-| **agy Sonnet 5.5** (preferred agy model) | All UI work, routine coding (shared with Terra), hard-ish bugs, small or medium builds, reviewing Sol and Terra code |
-| **Native Opus / Sonnet** | Same jobs as the agy versions, but only as fallback when agy is unavailable or exhausted |
+| **agy Sonnet 5.5** | UI work, routine coding (shared with Terra), hard-ish bugs, small or medium builds, reviewing Sol and Terra code. Takes about half of the Claude-grade tasks. |
+| **Native Opus / Sonnet** | The same jobs as the agy versions, on the other half. Used from the start, not only as fallback. Native Opus takes the larger and longer hard jobs. |
 | **Haiku** (native) | Mapping large parts of the codebase, running tests and summarizing failures |
 | **Sol** (high effort) | Multi-file non-UI builds: backend, logic, data, APIs, refactors. Reviewing Claude code. Give it tight specs. |
 | **Terra** | Routine non-UI coding (shared with Sonnet): fixes, small features, contained refactors |
@@ -102,7 +107,7 @@ not rely on it; delegate each task to a single model.
   layouts. It does not mean "can the model see images". Every model in the fleet can view
   images (screenshots, mockups, diagrams): Claude, Gemini and Codex alike. Never refuse or
   reroute a task only because it contains an image.
-- UI work goes to Claude models first (agy first, native as fallback). Neon or Carbon may
+- UI work goes to Claude models first (agy and native alternately). Neon or Carbon may
   take light UI work (simple layout fixes, small style tweaks) when the Claude pools are
   low. Hydrogen and Codex (Sol, Terra) never take UI work, though they may look at an
   image as input to a non-UI task. Design-heavy screens stay on Claude; if none is
@@ -112,8 +117,8 @@ not rely on it; delegate each task to a single model.
   the response worse (overthinking, drift, wasted limit). Default to medium or high in
   `target.options`. Go above that only with a concrete reason you can name, such as a
   task that already failed at high. Never use max.
-- Do not burn native Claude on work an agy model can do. Native Claude is the
-  orchestrator's reserve.
+- Do not leave a pool idle. If agy Claude has taken tasks and native Claude has taken
+  none, the next Claude-grade task goes native.
 - Spread load: when several tasks fit one model, split across Carbon, Hydrogen, Terra and
   Sol rather than queueing them on one, so no limit empties alone.
 
@@ -132,5 +137,5 @@ not rely on it; delegate each task to a single model.
 | Carbon | Neon (High thinking), or agy Opus 5.5 |
 | Hydrogen | Neon, or Haiku (tests → Terra) |
 
-If agy Claude runs out mid-job, say so in the report and switch to the native row only
-for work that cannot wait; otherwise defer it until the agy limit resets.
+If agy Claude runs out mid-job, move its share to native Claude and say so in the report.
+If native Claude runs out, move its share to agy Claude and Gemini.
