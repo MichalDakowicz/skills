@@ -123,6 +123,9 @@ Tell the user, briefly:
 - files created, sections dropped and why
 - placeholders left for them (`TODO(user)`), env vars to fill
 - the first unit of work per the agreement's "Current focus"
+- for a new app, the next step: the `blueprint` skill turns the idea, Brief notes and
+  design references into a full spec and task list for the orchestrator. Offer it; do
+  not start it on your own.
 
 ## Notes
 

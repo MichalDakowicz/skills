@@ -21,6 +21,13 @@ need to change it, stop and say why.
 Design source (follow it exactly, do not invent UI, copy, colours or states):
 {{design files / sections}}
 
+Spec from the blueprint (only when docs/blueprint/ exists; build exactly this):
+{{full text of every item the task covers: features with ac lines, screens with every
+state, copy and wireframe, components with variants and states, entities with rules}}
+Design system: {{the DS item}}. Reference screen: {{path, once approved}}.
+Use only these tokens and components. Anything the spec does not answer goes under
+QUESTIONS.
+
 UI units only: follow the deslop-ui skill. Keep (leave as is): {{keep list}}. Broken
 (fix only these): {{broken list}}. Run `python <deslop-ui>/scripts/scan.py <files>`
 and clear every hit or give a reason. Do not add UI the design does not show.

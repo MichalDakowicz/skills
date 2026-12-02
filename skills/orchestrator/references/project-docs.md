@@ -24,8 +24,10 @@ In a public repo, put them in `local.md` and add `docs/orchestrator/local.md` to
 
 ## First-run setup
 
-Survey first: `CLAUDE.md`, `AGENTS.md`, `package.json` / other manifests and their
-scripts, the task file (`docs/TASKS.md`, `docs/implementation.md`, `TODO.md`), the
+Survey first: `docs/blueprint/README.md` (when it exists it settles the design
+source, task list, Brief project, tracking and engine; see
+[blueprint.md](blueprint.md#first-run)), `CLAUDE.md`, `AGENTS.md`, `package.json` /
+other manifests and their scripts, the task file (`docs/TASKS.md`, `docs/implementation.md`, `TODO.md`), the
 design folder, existing deploy scripts, and `git remote -v`. Pre-fill answers from what
 you find, then confirm them with `AskUserQuestion` (at most 4 questions per call). Skip
 anything the survey already settled.
@@ -36,7 +38,9 @@ anything the survey already settled.
 3. **Autonomy.** `commit`, `push` or `deploy` after each verified unit (see SKILL.md).
    For `deploy`: the exact deploy command and the URL to smoke-test.
 4. **Branch and PR.** Working branch, base branch, whether a PR is already open.
-5. **Models.** Keep the defaults (sonnet / haiku / opus) or override?
+5. **Models and engine.** Keep the defaults (sonnet / haiku / opus) or override?
+   Engine `solo` (subagents) or `fleet` (delegate across providers through the fleet
+   skill)? Tracking `markdown`, `both` or `brief`?
 6. **Regression pass** at session start: always, only when stale, or never?
 
 How to check, run and test the project is not asked here. It lives in `CLAUDE.md`
@@ -97,9 +101,12 @@ lives in goal.md; the last session's state lives in handoff.md.
 
 - Root: `{{relative or repo name, no personal absolute paths}}`
 - Layout: {{apps / packages one-liner}}
+- Blueprint: {{`docs/blueprint/` | none}}
 - Design source: {{paths}}. {{which platform leads}}
 - Task list: `{{docs/TASKS.md}}`
 - Brief: {{project id and name | none}}
+- Tracking: {{markdown | both | brief}}
+- Engine: {{solo | fleet}}
 - Regression pass at session start: {{always | when stale | never}}
 
 ## Shipping
