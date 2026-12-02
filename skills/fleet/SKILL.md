@@ -1,6 +1,6 @@
 ---
 name: fleet
-description: Plan the work, split it into tasks and delegate each one with delegate_task to the right model across Claude (native Opus, Sonnet, Haiku), Antigravity (Opus 5.5 and Sonnet 5.5 on their own plan limit, plus Gemini Carbon, Hydrogen, Neon) and Codex (Sol, Terra), so no subscription sits idle, while doing as little implementation yourself as possible. Prefers Antigravity Claude over native Claude so the orchestrator's own limit is spared. Routes visual/UI work only to Claude models, never uses Astra or Luna, and falls back to a set substitute when a model is unavailable. Use when the user says "fleet", "use all the models", "keep every subscription busy", "delegate across Claude, Codex, Gemini and Antigravity", or asks to split a job between providers.
+description: Plan the work, split it into tasks and delegate each one with delegate_task to the right model across Claude (native Opus, Sonnet, Haiku), Antigravity (Opus 5.5 and Sonnet 5.5 on their own plan limit, plus Gemini Carbon, Hydrogen, Neon) and Codex (Sol, Terra), so no subscription sits idle, while doing as little implementation yourself as possible. Prefers Antigravity Claude over native Claude so the orchestrator's own limit is spared. All models can view images, but UI work goes only to Claude models (Neon/Carbon for light UI work at most, never Hydrogen or Codex), never uses Astra or Luna, and falls back to a set substitute when a model is unavailable. Use when the user says "fleet", "use all the models", "keep every subscription busy", "delegate across Claude, Codex, Gemini and Antigravity", or asks to split a job between providers.
 ---
 
 # Fleet
@@ -67,20 +67,21 @@ is for workers.
 | Model | Use for |
 |---|---|
 | **agy Opus 5.5** (rare, small tasks only) | Security/auth/data-sensitive work, design-heavy screens, anything agy Sonnet or another model failed twice. Larger hard jobs go to native Opus or Neon instead, since agy limits run out fast. |
-| **agy Sonnet 5.5** (preferred agy model) | All visual/UI work, routine coding (shared with Terra), hard-ish bugs, small or medium builds, reviewing Sol and Terra code |
+| **agy Sonnet 5.5** (preferred agy model) | All UI work, routine coding (shared with Terra), hard-ish bugs, small or medium builds, reviewing Sol and Terra code |
 | **Native Opus / Sonnet** | Same jobs as the agy versions, but only as fallback when agy is unavailable or exhausted |
 | **Haiku** (native) | Mapping large parts of the codebase, running tests and summarizing failures |
-| **Sol** (high effort) | Multi-file non-visual builds: backend, logic, data, APIs, refactors. Reviewing Claude code. Give it tight specs. |
-| **Terra** | Routine non-visual coding (shared with Sonnet): fixes, small features, contained refactors |
-| **Carbon** (agy Gemini, deepest) | Non-visual work where every step needs maximum reasoning: complex distributed systems, subtle concurrency bugs, multi-repo migrations. Deepest but glitchy in practice (user's experience), and costlier than Neon (about 32% more per task per Google). Use only when Neon fails, give it tight specs, and verify its output. |
-| **Neon** (agy Gemini, best all-round) | Highly capable, close to Opus but not better than it. Default Gemini for real work and the most reliable of the three: repo-level edits, debugging, refactoring, secure code generation, analysis, multi-step instructions. Takes hard non-visual work that does not strictly need Opus, ahead of Sol and Terra, which it sits beside. Still send the hardest, security-sensitive or repeatedly failed work to Opus. |
+| **Sol** (high effort) | Multi-file non-UI builds: backend, logic, data, APIs, refactors. Reviewing Claude code. Give it tight specs. |
+| **Terra** | Routine non-UI coding (shared with Sonnet): fixes, small features, contained refactors |
+| **Carbon** (agy Gemini, deepest) | Non-UI work where every step needs maximum reasoning: complex distributed systems, subtle concurrency bugs, multi-repo migrations. Deepest but glitchy in practice (user's experience), and costlier than Neon (about 32% more per task per Google). Use only when Neon fails, give it tight specs, and verify its output. |
+| **Neon** (agy Gemini, best all-round) | Highly capable, close to Opus but not better than it. Default Gemini for real work and the most reliable of the three: repo-level edits, debugging, refactoring, secure code generation, analysis, multi-step instructions. Takes hard non-UI work that does not strictly need Opus, ahead of Sol and Terra, which it sits beside. Still send the hardest, security-sensitive or repeatedly failed work to Opus. |
 | **Hydrogen** (agy Gemini, fast) | Tests, docs, research, fact-checks, explaining code, small edits, renames, boilerplate, package upgrades, dedup, quick scripts, commit messages, quick first-pass reviews. Keep each task small. |
 
 Source: Google's Antigravity model docs and Neon launch post. Depth order is Hydrogen (fast,
 everyday) < Neon (middle, default) < Carbon (deepest but glitchy). Neon is the best
 all-rounder, so it gets most of the Gemini work. Gemini 4 Argon is Enterprise only,
 so it is not in the fleet. Antigravity has no Haiku (confirmed by the user). Google makes
-no vision claims, but the user rates Gemini vision as decent: above Codex, below Claude.
+no vision claims, but per the user every model in the fleet can view images. What differs
+is UI work: Gemini does it decently (above Codex, below Claude), Codex should not.
 
 ## Antigravity quota
 
@@ -97,11 +98,15 @@ not rely on it; delegate each task to a single model.
 
 ## Rules
 
-- Visual work goes to Claude models first (agy first, native as fallback). Gemini vision
-  is decent: better than Codex, worse than Claude. So Neon or Carbon may take light visual
-  work (screenshot checks, simple layout fixes, reading mockups) when the Claude pools are
-  low. Hydrogen and Codex never take visual work. Design-heavy screens stay on Claude;
-  if none is available, hold them.
+- "Visual work" in this skill means UI work: building, styling or fixing interfaces and
+  layouts. It does not mean "can the model see images". Every model in the fleet can view
+  images (screenshots, mockups, diagrams): Claude, Gemini and Codex alike. Never refuse or
+  reroute a task only because it contains an image.
+- UI work goes to Claude models first (agy first, native as fallback). Neon or Carbon may
+  take light UI work (simple layout fixes, small style tweaks) when the Claude pools are
+  low. Hydrogen and Codex (Sol, Terra) never take UI work, though they may look at an
+  image as input to a non-UI task. Design-heavy screens stay on Claude; if none is
+  available, hold them.
 - Never use Astra or Luna.
 - Highest reasoning is not the answer to every problem. It costs a lot and usually makes
   the response worse (overthinking, drift, wasted limit). Default to medium or high in
@@ -116,10 +121,10 @@ not rely on it; delegate each task to a single model.
 
 | Instead of | Use |
 |---|---|
-| agy Opus 5.5 | Native Opus, then Neon (non-visual), then Sol |
-| agy Sonnet 5.5 | Native Sonnet, then Terra (non-visual) or Neon (light visual); hold design-heavy visual work |
+| agy Opus 5.5 | Native Opus, then Neon (non-UI), then Sol |
+| agy Sonnet 5.5 | Native Sonnet, then Terra (non-UI) or Neon (light UI); hold design-heavy UI work |
 | Native Opus | agy Opus 5.5, then Sol |
-| Native Sonnet | agy Sonnet 5.5, then Terra (non-visual) or Neon (light visual) |
+| Native Sonnet | agy Sonnet 5.5, then Terra (non-UI) or Neon (light UI) |
 | Haiku | Hydrogen |
 | Sol | agy Sonnet 5.5, or Neon |
 | Terra | Neon, or agy Sonnet 5.5 |
