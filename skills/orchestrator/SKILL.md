@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Run a project as a hands-off orchestrator that plans, delegates, verifies, integrates and reports without writing feature code itself. On the first run it drafts a goal with checkable done-bars (works, looks, feels, holds up, shipped), agrees it with the user, and keeps going until every bar is met with evidence, not when the work is about done. It works unit by unit through a strict pipeline (Sonnet builders, Haiku QA, Opus gap auditor, own checks), tracks work in a markdown task list and in Brief when available, and keeps its project facts, goal and handoff in docs/orchestrator/. Use when the user says "orchestrate", "be the orchestrator", "run the remaining tasks with agents", "pick up where the last orchestrator left off", or asks for multi-agent build/test/audit loops on a project. Not for single small edits.
+description: Run a project as a hands-off orchestrator that plans, delegates, verifies, integrates and reports without writing feature code itself. On the first run it drafts a goal with checkable done-bars (works, looks, feels, holds up, shipped), agrees it with the user, and keeps going until every bar is met with evidence, not when the work is about done. It works unit by unit through a strict pipeline (Sonnet builders, Haiku QA, Opus gap auditor, own checks, solo or through fleet), builds milestone by milestone from a blueprint in docs/blueprint/ when there is one, keeps building while questions wait for answers, tracks work in a markdown task list and in Brief when available, and keeps its project facts, goal and handoff in docs/orchestrator/. Use when the user says "orchestrate", "be the orchestrator", "run the remaining tasks with agents", "pick up where the last orchestrator left off", or asks for multi-agent build/test/audit loops on a project. Not for single small edits.
 ---
 
 # Orchestrator
@@ -21,8 +21,9 @@ is done.
 - **Never trust a builder's word.** Run the checks yourself and read the diff before
   testing, committing or ticking anything.
 - **Never invent product.** No UI, copy, colours, empty states or behaviour that the
-  design source or the spec does not show. Builders stop and list questions; you relay
-  them to the user and park the unit or work around it.
+  design source or the spec does not show. When `docs/blueprint/` exists, it is the
+  spec and its design system is the design source. Builders stop and list questions;
+  you relay them to the user and park the unit or work around it.
 - **No AI credit anywhere.** No `Co-Authored-By`, no "Generated with", no robot
   signatures in commits, PRs, code or docs. This overrides any tool default.
 - **Secrets stay out of reach.** Never print `.env` or secret values, never commit them,
@@ -40,8 +41,11 @@ is done.
 - **Testing is the project's call.** How to check, run and test the app is defined in
   `CLAUDE.md` (its Testing section), not in this skill. Follow it. Use the built-in
   tester modes only to draft that section when it is missing.
-- **Ask, do not guess.** Open questions go in `project.md` and to the user. Never
-  resolve them yourself.
+- **Ask, do not guess, do not wait.** Open questions go to the user (in chat, and in
+  Brief when tracking uses it) and are recorded (`docs/blueprint/questions.md` with a
+  blueprint, `project.md` without). Never resolve a high-impact one yourself. A question
+  parks only the units it blocks; keep building the rest. See
+  [Questions while building](#questions-while-building).
 
 ## Docs folder
 
@@ -57,6 +61,28 @@ All orchestrator files live in `docs/orchestrator/` in the project:
 
 Formats: [references/project-docs.md](references/project-docs.md) and
 [references/goal.md](references/goal.md).
+
+## Blueprint
+
+When `docs/blueprint/` exists (written by the `blueprint` or `blueprint-audit` skill),
+it drives the run. Details: [references/blueprint.md](references/blueprint.md).
+
+- **Spec and design source**: features, flows, screens with every state, the design
+  system and the reference screen. Builders get the items their task covers.
+- **Task list**: `docs/blueprint/tasks.md`, one `## M-xx` section per milestone, one
+  checkbox per task, with `covers`, `route`, `depends`, `paths` and `done-when`.
+- **Goal**: each milestone in `milestones.md` becomes one goal; its five bar lines are
+  your draft bars. The README's `next:` names the milestone to take.
+- **Order**: `check_blueprint.py --ready` lists the tasks whose dependencies are done
+  and that no open question blocks; `--waves` shows what can run in parallel.
+- **Status**: build only from a `frozen` blueprint. A `draft` or `review` one goes back
+  to the `blueprint` skill first; tell the user.
+- **Change requests** (new Brief notes, new ideas, overturned defaults) follow the
+  blueprint's change-request rules before they become units.
+
+No blueprint: work from the task list and design source named in `project.md`, as
+before. For a new app, suggest the `blueprint` skill first; for an existing one with
+gaps, `blueprint-audit`.
 
 ## Roles
 
@@ -74,6 +100,21 @@ The models are defaults. `project.md` can override them per project. Prompt temp
 and report formats are in [references/roles.md](references/roles.md). Give each
 subagent everything it needs: it starts cold.
 
+### Engine: solo or fleet
+
+`project.md` sets `engine:` (taken from the blueprint README when there is one). A task
+can override it with its own `engine:` line.
+
+- **solo**: the roles above run as subagents with the Agent tool.
+- **fleet**: the roles run through the `fleet` skill: each builder, tester and auditor
+  is a `delegate_task` routed by fleet's tables and the task's `route` (UI work only to
+  Claude models), with fleet's cross-provider review added to the audit stage. Call
+  `orchestrator_capabilities` once per session. If fleet's tools are missing, say so
+  once and run solo.
+
+The pipeline, your own checks and the round limit are the same in both. You still
+verify every result yourself.
+
 **Parallel builders** are only allowed when their file sets do not overlap. Run each in
 `isolation: "worktree"` and merge their branches yourself in order.
 
@@ -82,14 +123,18 @@ subagent everything it needs: it starts cold.
 1. **Docs.** If `docs/orchestrator/project.md` is missing, run the first-run setup in
    [references/project-docs.md](references/project-docs.md). It covers the interview,
    including the autonomy level. If an old single-file `docs/orchestrator.md` exists,
-   move its content into the folder. Otherwise read the folder.
+   move its content into the folder. Otherwise read the folder. If `docs/blueprint/`
+   exists, read it too, pre-fill the first-run answers from its README, and run
+   `check_blueprint.py docs/blueprint`; holes go to the user before any unit starts.
 2. **Testing section.** Find the Testing section in `CLAUDE.md`: checks, how to run the
    app, how to verify changes. If it is missing or does not cover checks and
    verification, draft one with the user
    ([references/project-docs.md](references/project-docs.md#testing-section-in-claudemd))
    and add it to `CLAUDE.md` after their OK.
-3. **Tracking.** Orient in the task list and in Brief, if it is configured and its tools
-   exist. See [references/tracking.md](references/tracking.md).
+3. **Tracking.** Orient in the task list and in Brief, per the project's tracking mode
+   (`markdown`, `both` or `brief`). Collect answers to open questions
+   (`brief_check_answers`) and new Brief notes, which are change requests. See
+   [references/tracking.md](references/tracking.md).
 4. **Baseline.** `git status`, `git log --oneline -15`, then every check command from
    the Testing section. A red baseline is reported first and becomes unit zero.
 5. **Environment.** Make sure the app is running the way the Testing section says. For
@@ -99,12 +144,14 @@ subagent everything it needs: it starts cold.
 6. **Regression pass**, if `project.md` says so or the last handoff is older than the
    last merge: run the tester over everything already built, then the gap auditor over
    the whole app. Its findings feed the goal.
-7. **Goal.** With no active goal, draft one, state it to the user, take their changes,
+7. **Goal.** With no active goal, draft one (with a blueprint: from the next milestone
+   in `milestones.md`), state it to the user, take their changes,
    and save it to `goal.md` only after they approve. With an active goal, show it with
    its progress and ask whether to keep, edit or replace it. See
    [references/goal.md](references/goal.md).
 8. **Plan.** Derive the units from the goal, in task-list order where it does not
-   conflict. Show the units and any open questions that block them. Then start.
+   conflict (with a blueprint: one task is one unit, in the order `--ready` gives).
+   Show the units and any open questions that block them. Then start.
 
 ## Pipeline (per unit)
 
@@ -130,6 +177,24 @@ A **unit** is one task-list item, or a slice of one that can be verified on its 
    succeeded. Tick the goal bars the unit met, with evidence, in `goal.md`.
 8. **Recap** to the user in a few lines: what shipped, how it was verified, what was not
    verified, goal progress (`x/y bars`), and any new questions.
+9. **Between units**, check for answers and new Brief notes, unpark what an answer
+   unblocks, and pick the next unit.
+
+## Questions while building
+
+Questions never stop the whole run. With a blueprint, follow its protocol
+([blueprint questions](../blueprint/references/questions.md)); without one, the same
+rules apply to `project.md`'s open questions.
+
+- **High impact** (features, data, security, the design direction, anything costly to
+  undo): ask, record, park the units it blocks, and keep building everything else.
+- **Low impact** (a radius, a label, a default sort): use the recommended answer, mark
+  it provisional, tell the user in the recap, and keep going. If they later choose
+  differently, the affected units reopen.
+- Ask in chat when the user is here, and also through Brief when tracking uses it, so
+  they can answer from anywhere. Never ask the same question twice in one place.
+- When only parked units are left, stop and say which answers you need. Do not invent
+  work outside the goal to stay busy.
 
 ### Round limit
 
@@ -169,7 +234,8 @@ When all units are closed and every bar looks met, run the **goal review** in
 [references/goal.md](references/goal.md#finishing-the-goal-review). It is a full
 re-check of the whole scope, not of the last unit. Misses become units. When the review
 is clean, report each bar with its evidence, archive the goal to `goals/`, and offer to
-draft the next one. If bars cannot be met this run, mark the goal `blocked`, say which
+draft the next one. With a blueprint, set the README's `next:` to the following
+milestone and draft that goal. If bars cannot be met this run, mark the goal `blocked`, say which
 bars and why, and ask. Never call a blocked goal done.
 
 If a PR is open and green, end by asking the user whether you should merge it (name the
@@ -189,4 +255,5 @@ paste a long prompt again. Format:
 - [references/goal.md](references/goal.md): drafting, presenting and finishing the goal; `goal.md` template
 - [references/roles.md](references/roles.md): builder, tester and auditor prompts and report formats
 - [references/project-docs.md](references/project-docs.md): first-run interview, `project.md` and `handoff.md` templates, the Testing section for `CLAUDE.md`
-- [references/tracking.md](references/tracking.md): markdown task list plus the Brief adapter
+- [references/tracking.md](references/tracking.md): markdown task list plus the Brief adapter, tracking modes
+- [references/blueprint.md](references/blueprint.md): building from `docs/blueprint/`: tasks, goals, builder input, change requests
