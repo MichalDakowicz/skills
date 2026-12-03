@@ -56,16 +56,16 @@ the engine. Add `model:` only when a task clearly needs something else.
 
 | route | Engine solo (orchestrator roles) | Engine fleet (fleet skill table) |
 |-------|----------------------------------|----------------------------------|
-| `ui` | Sonnet builder, using deslop-ui | Claude only: agy and native Sonnet alternately, Opus (either side) for design-heavy screens |
+| `ui` | Sonnet builder, using deslop-ui | Claude only, plan approved before code: Sonnet (agy first, native when agy is out), Opus for design-heavy screens |
 | `logic` | Sonnet builder | Sol, Neon or Terra by size |
-| `data` | Sonnet builder; Opus for migrations and security rules | Sol or Neon; agy Opus for auth and row-level security |
+| `data` | Sonnet builder; Opus for migrations and security rules | Sol or Neon; Claude Opus for auth and row-level security |
 | `api` | Sonnet builder | Sol or Neon |
 | `infra` | Sonnet builder, user OK for anything touching production | Sol or Neon, same OK |
-| `test` | Haiku runs, Sonnet writes | Hydrogen or Haiku runs, Terra or Sonnet writes |
-| `docs` | Haiku or Sonnet | Hydrogen |
+| `test` | Haiku runs, Sonnet writes | Haiku or Hydrogen runs, oc DeepSeek, Hydrogen or Terra writes |
+| `docs` | Haiku or Sonnet | oc DeepSeek, then Hydrogen |
 
-The fleet skill's own rules (agy and native Claude split about evenly, fallbacks,
-cross-provider review) still apply in fleet mode. Its table wins where this one is less specific.
+The fleet skill's own rules (agy Claude first and native when agy is out, routing
+rows, UI plan first, cross-provider review) still apply in fleet mode. Its table wins where this one is less specific.
 
 ## Engine
 
