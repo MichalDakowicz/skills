@@ -116,7 +116,8 @@ The pipeline, your own checks and the round limit are the same in both. You stil
 verify every result yourself.
 
 **Parallel builders** are only allowed when their file sets do not overlap. Run each in
-`isolation: "worktree"` and merge their branches yourself in order.
+`isolation: "worktree"` and merge their branches yourself in order. At most 2 native
+Claude subagents run at once, of any role; the rest wait for a slot.
 
 ## Session start
 

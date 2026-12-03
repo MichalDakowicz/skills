@@ -2,7 +2,7 @@
 
 Each agent starts cold and is read-only. Give it the repo root, its slice of the
 question, and the exact return format, so the results can go into the doc set without
-rework. Fill `{{…}}`. Run them in parallel.
+rework. Fill `{{…}}`. Run at most 2 at once on native Claude.
 
 Shared header for every prompt:
 

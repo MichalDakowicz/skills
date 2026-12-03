@@ -18,9 +18,8 @@ its follow-ups, and a final look at the result.
    a check command. Give each task one row of the routing table.
 3. Call `orchestrator_capabilities` once, before the first `delegate_task`, to see which
    models exist and how each is addressed. A missing model counts as out.
-4. Delegate one task per call. Run independent tasks in parallel across providers. Put
-   settings in `target.options`: medium or high reasoning by default, higher only for a
-   reason you can name (such as a task that failed at high), never max.
+4. Delegate one task per call, within the budget below. Run independent tasks in
+   parallel across providers.
 5. Do not poll; follow each task's `next`. Cancel what you no longer need with
    `task_cancel`.
 6. Review every change through the Review row. Send findings back through the row that
@@ -28,6 +27,22 @@ its follow-ups, and a final look at the result.
 7. Integrate, run the checks (via Haiku or Hydrogen), and report what each model did,
    agy vs native Claude counts, oc tasks and how many escalated, which pools ran out
    and when, and what is still open.
+
+## Budget
+
+Every task is a cold start that costs usage. Send the fewest that get the job done.
+
+- **At most 2 native Claude tasks run at once** (Haiku, Sonnet and Opus together). The
+  next one waits for a slot or goes to a non-Claude model in its row.
+- Each task must produce a change or an answer you need. One task means one clear
+  outcome, not one file: do not split a job into pieces that each need the same
+  context.
+- No task only to plan. You write the plan and the specs. The one exception is the UI
+  plan step, one per screen, not per component.
+- Mapping: at most 3 mappers per job, one per area you will use, and only when reading
+  it yourself would cost more. Comparing two codebases is one mapper per codebase.
+- Reasoning in `target.options`: medium by default. High only for Sol builds and the
+  Hard and Deepest rows, or a task that failed at medium. Never max.
 
 ## Routing
 
@@ -107,7 +122,7 @@ app and looks average. So every UI task is a plan first:
 - **Carbon**: the deepest Gemini, but glitchy and about 32% costlier than Neon. Only
   after Neon fails, with a tight spec; verify its output.
 - **Hydrogen**: fast and cheap. Keep tasks small. Never UI.
-- **Sol** (high effort, tight specs) and **Terra** (routine): never UI.
+- **Sol** (tight specs) and **Terra** (routine): never UI.
 - Carbon, Neon and Hydrogen share one agy Gemini pool; Carbon drains it fastest.
 - Every model can view images. "UI work" means writing or changing interface code; an
   image as input to a non-UI task is fine for any model.
