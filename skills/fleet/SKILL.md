@@ -95,7 +95,7 @@ app and looks average. So every UI task is a plan first:
 - Free but weaker, and the lineup changes often: best-effort only. MiMo and Lightning
   have no reasoning, so give them one file, the exact edit and a check command.
 - Never send them: UI code, security or auth, secrets or credentials (.env, keys),
-  code the user marked private, multi-file changes, or a task that already failed.
+  multi-file changes, or a task that already failed.
 - One failure, rate limit or error moves the task right in its row. Never retry: free
   limits are unpublished.
 - Every oc result is checked (a test or lint run through Haiku or Hydrogen, or a paid
