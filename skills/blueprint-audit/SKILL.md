@@ -44,8 +44,10 @@ script is `../blueprint/scripts/check_blueprint.py`.
 
 ### 2. Map the code
 
-Spawn read-only mapping agents in parallel (`Explore`, or Haiku; Hydrogen through
-fleet when the project uses it), each with a narrow brief and a fixed return format.
+Spawn read-only mapping agents (`Explore`, or Haiku; Hydrogen through fleet when the
+project uses it), each with a narrow brief and a fixed return format. At most 2 run on
+native Claude at once; for a small app merge slices (Behaviour with Tests, Screens
+with Design) instead of spawning all five.
 Prompts: [references/mapping.md](references/mapping.md).
 
 | Agent | Returns |
