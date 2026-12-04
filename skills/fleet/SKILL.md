@@ -75,6 +75,9 @@ Pick the row by what the task is, never by who is idle. In a row:
 - When agy returns a quota or rate-limit error, mark agy Claude out until its reset,
   resend that same task to native at once and route later Claude tasks native. No
   waiting, no retry loop, no stalling other tasks. Try agy again after the reset.
+- You run on native Claude, so while you are working native is not out. Never mark
+  native out, or wait for its reset, on a guess, an old note or a past error: only
+  when a native task itself returns a quota or rate-limit error now.
 - If native is out too: non-UI Claude work moves to Neon or Sol, UI work is held and
   reported.
 - Sonnet is the default Claude model; Opus only for its rows. agy Opus drains the
