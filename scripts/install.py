@@ -1,10 +1,15 @@
-"""Install skills into ~/.claude/skills.
+"""Install skills into one or more coding agents' skills folders.
 
 Usage:
-  python scripts/install.py [skill ...] [--link] [--force]
+  python scripts/install.py [skill ...] [--agent a,b|all] [--link] [--force]
 
+  --agent  target agent(s), comma separated: claude (default), codex, gemini,
+           opencode, antigravity, cursor, copilot, agents (shared ~/.agents/skills), or all = every agent
+           whose config folder already exists
   --link   symlink instead of copy (on Windows without symlink rights: a junction)
   --force  replace existing skill folders with the same name
+
+All targets read the same SKILL.md format. Hooks and mods are Claude-only.
 """
 from __future__ import annotations
 
@@ -16,7 +21,18 @@ from pathlib import Path
 
 from _common import skill_dirs
 
-DEST = Path.home() / ".claude" / "skills"
+HOME = Path.home()
+# agent -> (config folder that must exist for "all", skills folder)
+AGENTS = {
+    "claude": (HOME / ".claude", HOME / ".claude" / "skills"),
+    "codex": (HOME / ".codex", HOME / ".codex" / "skills"),
+    "gemini": (HOME / ".gemini", HOME / ".gemini" / "skills"),
+    "opencode": (HOME / ".config" / "opencode", HOME / ".config" / "opencode" / "skills"),
+    "agents": (HOME / ".agents", HOME / ".agents" / "skills"),
+    "antigravity": (HOME / ".gemini" / "config", HOME / ".gemini" / "config" / "skills"),
+    "cursor": (HOME / ".cursor", HOME / ".cursor" / "skills"),
+    "copilot": (HOME / ".copilot", HOME / ".copilot" / "skills"),
+}
 
 
 def is_junction(path: Path) -> bool:
@@ -41,18 +57,8 @@ def make_link(src: Path, dst: Path) -> str:
     return "junction"
 
 
-def main() -> int:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    link = "--link" in sys.argv
-    force = "--force" in sys.argv
-
-    available = {d.name: d for d in skill_dirs()}
-    wanted = args or list(available)
-    missing = [w for w in wanted if w not in available]
-    if missing:
-        print(f"unknown skill(s): {', '.join(missing)}")
-        return 1
-
+def install(agent: str, wanted, available, link: bool, force: bool) -> None:
+    DEST = AGENTS[agent][1]
     DEST.mkdir(parents=True, exist_ok=True)
     for name in wanted:
         src, dst = available[name], DEST / name
@@ -72,6 +78,40 @@ def main() -> int:
         else:
             shutil.copytree(src, dst)
             print(f"copied {name} -> {dst}")
+
+
+def main() -> int:
+    argv = sys.argv[1:]
+    agent_arg = "claude"
+    if "--agent" in argv:
+        i = argv.index("--agent")
+        if i + 1 >= len(argv):
+            print("--agent needs a value")
+            return 1
+        agent_arg = argv[i + 1]
+        del argv[i : i + 2]
+    args = [a for a in argv if not a.startswith("--")]
+    link = "--link" in argv
+    force = "--force" in argv
+
+    names = list(AGENTS) if agent_arg == "all" else agent_arg.split(",")
+    bad = [n for n in names if n not in AGENTS]
+    if bad:
+        print(f"unknown agent(s): {', '.join(bad)} (known: {', '.join(AGENTS)})")
+        return 1
+    if agent_arg == "all":
+        names = [n for n in names if AGENTS[n][0].exists()]
+
+    available = {d.name: d for d in skill_dirs()}
+    wanted = args or list(available)
+    missing = [w for w in wanted if w not in available]
+    if missing:
+        print(f"unknown skill(s): {', '.join(missing)}")
+        return 1
+
+    for agent in names:
+        print(f"== {agent}")
+        install(agent, wanted, available, link, force)
     return 0
 
 

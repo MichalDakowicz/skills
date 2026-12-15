@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/GLOSSARY.md\" ] && echo 'This project has a GLOSSARY.md (shared product vocabulary). Follow the glossary skill: look up unfamiliar or ambiguous terms in it before acting, use its preferred terms when talking to the user, check code for real behavior, and curate it with the user.' || true"
+          }
+        ]
+      }
+    ]
+  }
+}
