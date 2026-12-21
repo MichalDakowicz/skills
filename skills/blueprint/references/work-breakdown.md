@@ -56,7 +56,7 @@ the engine. Add `model:` only when a task clearly needs something else.
 
 | route | Engine solo (orchestrator roles) | Engine fleet (fleet skill table) |
 |-------|----------------------------------|----------------------------------|
-| `ui` | Sonnet builder, using deslop-ui | Claude only, plan approved before code: Sonnet (agy first, native when agy is out), Opus for design-heavy screens |
+| `ui` | Sonnet builder, using deslop-ui | Claude only, plan approved before code: Sonnet (native 5.6 first, agy 5.5 when native is out or busy), Opus for design-heavy screens |
 | `logic` | Sonnet builder | Sol, Neon or Terra by size |
 | `data` | Sonnet builder; Opus for migrations and security rules | Sol or Neon; Claude Opus for auth and row-level security |
 | `api` | Sonnet builder | Sol or Neon |
@@ -64,7 +64,7 @@ the engine. Add `model:` only when a task clearly needs something else.
 | `test` | Haiku runs, Sonnet writes | Haiku or Hydrogen runs, oc DeepSeek, Hydrogen or Terra writes |
 | `docs` | Haiku or Sonnet | oc DeepSeek, then Hydrogen |
 
-The fleet skill's own rules (agy Claude first and native when agy is out, routing
+The fleet skill's own rules (native Claude first, agy Claude as fallback, routing
 rows, UI plan first, cross-provider review) still apply in fleet mode. Its table wins where this one is less specific.
 
 ## Engine
