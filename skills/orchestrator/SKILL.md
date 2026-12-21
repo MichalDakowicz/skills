@@ -96,9 +96,10 @@ gaps, `blueprint-audit`.
 and put the Keep and Broken lists in the builder prompt. Add its scan to the check
 commands. It never overrides "Never invent product".
 
-The models are defaults. `project.md` can override them per project. Prompt templates
-and report formats are in [references/roles.md](references/roles.md). Give each
-subagent everything it needs: it starts cold.
+`sonnet` means Sonnet 5.6 and `opus` means Opus 5.6. The models are defaults.
+`project.md` can override them per project. Prompt templates and report formats are in
+[references/roles.md](references/roles.md). Give each subagent everything it needs: it
+starts cold.
 
 ### Engine: solo or fleet
 

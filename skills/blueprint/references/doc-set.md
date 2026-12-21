@@ -239,7 +239,7 @@ ticks it and the orchestrator-pane mod counts it. Fields are indented under it.
 Keys: `covers`, `route` (`ui`, `logic`, `data`, `api`, `infra`, `test`, `docs`),
 `size` (`s` or `m`; split anything bigger), `depends`, `paths`, `done-when`. Optional:
 `engine` (`solo` | `fleet`, overrides the README for this task), `model` (a hint such
-as `agy-sonnet`, `sol`, `haiku`). When a task is done the orchestrator ticks it and
+as `sonnet`, `sol`, `haiku`). When a task is done the orchestrator ticks it and
 appends `— verified: … (sha)` to the checkbox line, as its tracking rules say.
 
 ## milestones.md

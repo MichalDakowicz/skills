@@ -1,6 +1,6 @@
 ---
 name: fleet
-description: Plan the work, split it into tasks and route each one with delegate_task to a set model by task type, across native Claude (Opus, Sonnet, Haiku), Antigravity (Claude Opus 5.5 and Sonnet 5.5, Gemini Carbon, Neon, Hydrogen), Codex (Sol, Terra) and OpenCode's free models (DeepSeek, MiMo, Nemotron) for the smallest work, while doing no implementation yourself. Prefers Antigravity Claude and switches to native Claude the moment Antigravity runs out of quota. Rotates only between models that share a task row. UI work goes to Claude only and starts with a plan you approve before any code. Never uses Astra or Luna. Use when the user says "fleet", "use all the models", "keep every subscription busy", "delegate across Claude, Codex, Gemini and Antigravity", or asks to split a job between providers.
+description: Plan the work, split it into tasks and route each one with delegate_task to a set model by task type, across native Claude (Opus 5.6, Sonnet 5.6, Haiku), Antigravity (Gemini Carbon, Neon, Hydrogen, and Claude 5.5 as a fallback), Codex (Sol, Terra) and OpenCode's free models (DeepSeek, MiMo, Nemotron) for the smallest work, while doing no implementation yourself. Prefers native Claude 5.6 and falls back to Antigravity's Claude 5.5 when native is out of quota or both native slots are busy. Rotates only between models that share a task row. UI work goes to Claude only and starts with a plan you approve before any code. Never uses Astra or Luna. Use when the user says "fleet", "use all the models", "keep every subscription busy", "delegate across Claude, Codex, Gemini and Antigravity", or asks to split a job between providers.
 ---
 
 # Fleet
@@ -33,7 +33,8 @@ its follow-ups, and a final look at the result.
 Every task is a cold start that costs usage. Send the fewest that get the job done.
 
 - **At most 2 native Claude tasks run at once** (Haiku, Sonnet and Opus together). The
-  next one waits for a slot or goes to a non-Claude model in its row.
+  next Opus or Sonnet task goes to agy Claude (see Claude pools); the next Haiku task
+  waits for a slot or goes to a non-Claude model in its row.
 - Each task must produce a change or an answer you need. One task means one clear
   outcome, not one file: do not split a job into pieces that each need the same
   context.
@@ -51,7 +52,8 @@ Pick the row by what the task is, never by who is idle. In a row:
 - `A / B`: equals. Alternate task by task so their limits drain evenly.
 - `A → B`: A is the pick. Move right only when A is out, rate-limited, or has failed
   this task once.
-- "Claude X" means agy X first, native X when agy is out (see Claude pools).
+- "Claude X" means native X 5.6 first, agy X 5.5 when native is out or both native
+  slots are busy (see Claude pools).
 
 | Task | Models |
 |---|---|
@@ -69,16 +71,17 @@ Pick the row by what the task is, never by who is idle. In a row:
 
 ## Claude pools
 
-- agy Claude (Opus 5.5, Sonnet 5.5) is a separate plan limit; native Claude also runs
-  you. So agy is the default for every Claude task, and native takes over when agy is
-  out.
-- When agy returns a quota or rate-limit error, mark agy Claude out until its reset,
-  resend that same task to native at once and route later Claude tasks native. No
-  waiting, no retry loop, no stalling other tasks. Try agy again after the reset.
+- Native Claude (`claude-opus-5-6`, `claude-sonnet-5-6`) is the default for every
+  Claude task. agy Claude only offers the older 5.5 models (`claude-opus-5-5`,
+  `claude-sonnet-5-5`), but it is a separate plan limit, so it is the fallback when
+  native is out or both native slots are busy. Never use 5.5 on native.
+- When a native task returns a quota or rate-limit error, mark native out until its
+  reset, resend that same task to agy at once and route later Claude tasks to agy. No
+  waiting, no retry loop, no stalling other tasks. Try native again after the reset.
 - You run on native Claude, so while you are working native is not out. Never mark
   native out, or wait for its reset, on a guess, an old note or a past error: only
   when a native task itself returns a quota or rate-limit error now.
-- If native is out too: non-UI Claude work moves to Neon or Sol, UI work is held and
+- If agy Claude is out too: non-UI Claude work moves to Neon or Sol, UI work is held and
   reported.
 - Sonnet is the default Claude model; Opus only for its rows. agy Opus drains the
   shared agy Claude pool fast, so keep Opus tasks small. Haiku is native only.
