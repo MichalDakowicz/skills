@@ -32,13 +32,30 @@ if (!browser) stop('No Chromium found. Run: npx playwright install chromium');
 const steps = stepsFile && (await import(pathToFileURL(path.resolve(stepsFile)))).default;
 fs.mkdirSync(out, { recursive: true });
 
+// Runs in the page before its own scripts. What is behind an open modal dialog or inert is out of play, and what lies
+// under an open popover cannot be judged. shortcut: a dialog without showModal() is not recognised, its page is still listed
+function helpers() {
+  globalThis.lookBehind = (el) => {
+    const modal = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('dialog:modal') || null;
+    const off = el.closest('[inert]');
+    return (!!modal && !modal.contains(el)) || (!!off && !off.contains(modal));
+  };
+  globalThis.lookUnder = (el, r) => [...document.querySelectorAll(':popover-open')].some((p) => {
+    if (p.contains(el)) return false;
+    const q = p.getBoundingClientRect(), left = Math.max(q.left, r.left), right = Math.min(q.right, r.right), top = Math.max(q.top, r.top), bottom = Math.min(q.bottom, r.bottom);
+    if (right <= left || bottom <= top) return false;
+    const e = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+    return !e || p.contains(e); // otherwise the popover is the lower one, or an empty layer that lets clicks through
+  });
+}
+
 // Runs in the page. Hit areas are walked with elementFromPoint, so padding added with ::before counts.
 function findTargets() {
   const name = (e) => (e.getAttribute('aria-label') || e.innerText || e.placeholder || e.title || e.outerHTML.slice(0, 50)).trim().replace(/\s+/g, ' ').slice(0, 40);
   const small = [], covered = [];
   const all = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[role=slider]';
   for (const el of document.querySelectorAll(all)) {
-    if (el.disabled || !el.checkVisibility({ visibilityProperty: true })) continue;
+    if (el.disabled || !el.checkVisibility({ visibilityProperty: true }) || lookBehind(el)) continue;
     const labels = [...(el.labels || [])];
     const box = (e) => [...e.getClientRects()].sort((a, b) => b.width * b.height - a.width * a.height)[0] || e.getBoundingClientRect();
     let at = el;
@@ -47,6 +64,7 @@ function findTargets() {
     // A link inside a sentence is exempt from the size rule.
     if (el.matches('a') && getComputedStyle(el).display === 'inline' && el.parentElement.innerText.trim().length > el.innerText.trim().length + 3) continue;
     at.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    if (lookUnder(el, box(at))) continue;
     const r = box(at), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const hit = (px, py) => { const e = document.elementFromPoint(px, py); return !!e && (el.contains(e) || labels.some((l) => l.contains(e))); };
     if (!hit(x, y)) {
@@ -77,11 +95,11 @@ function findText() {
   const list = [];
   const add = (el, text, rects, color) => {
     const s = getComputedStyle(el), size = parseFloat(s.fontSize);
-    if (el.closest(':disabled,[aria-disabled=true]') || !el.checkVisibility({ visibilityProperty: true })) return;
+    if (el.closest(':disabled,[aria-disabled=true]') || !el.checkVisibility({ visibilityProperty: true }) || lookBehind(el)) return;
     let [r, g, b, a] = rgba(color); a /= 255;
     for (let p = el; p; p = p.parentElement) a *= +getComputedStyle(p).opacity;
     if (a < 0.05) return; // hidden on purpose, or painted with a background picture
-    const boxes = [...rects].map((q) => [q.left + scrollX, q.top + scrollY, q.width, q.height].map(Math.round)).filter((q) => q[2] > 1 && q[3] > 1);
+    const boxes = [...rects].filter((q) => !lookUnder(el, q)).map((q) => [q.left + scrollX, q.top + scrollY, q.width, q.height].map(Math.round)).filter((q) => q[2] > 1 && q[3] > 1);
     if (boxes.length) list.push({ text: text.trim().replace(/\s+/g, ' ').slice(0, 40), boxes, rgb: [r, g, b], a, need: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5 });
   };
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -138,6 +156,7 @@ const note = (kind, what, where, detail, badness) => {
 };
 const open = async (width, height, theme, touch, where) => {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: touch, isMobile: touch, bypassCSP: true });
+  await context.addInitScript(helpers);
   const page = await context.newPage();
   page.on('pageerror', (e) => note('script error', e.message.split('\n')[0], where, '', 0));
   await page.goto(url, { waitUntil: 'load' }).catch((e) => stop(`Cannot open ${url}: ${e.message.split('\n')[0]}`));

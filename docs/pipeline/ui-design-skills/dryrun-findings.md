@@ -89,5 +89,19 @@ The bare version (Omnibus) had no functional failure. The method version (Mothli
 - Showing the solution overwrote the learner's own code without a way back. Anything that replaces a person's work offers it back, also after a reload.
 - Extra width at 2560 went into an editor of 1090 x 1050 px for two lines, or stayed empty under a 152 px one. Size a pane by its content.
 
+## The user on "Oh, and" (notes, with the finished skills), 2026-12-30
+"This actually looks amazing for the UI, the idea is also there", but: **if the user did not ask the AI to come up with a twist or a feature, it should not happen automatically.** This replaces the rule taken from Dogwatch ("ask for a purpose, turn it into a function"): that method applies only when the user asks for something new. Default: what was asked, plus the expected functions, with a bold and specific look. New ideas go into the report as proposals.
+
+## From the retests with the finished skills (builder's words), to fix in the skills
+Notes ("Oh, and"), built and self-checked:
+- `look.mjs` reports everything behind an open dialog or menu (119 contrast lines). It should skip what is inert or covered by a modal.
+- `grid-lanes` has no fallback with packed columns. Say that the fallback leaves gaps, or how to place cards in columns while the Tab order stays right.
+- `light-dark()` takes colours only: a whole shadow inside it fails silently.
+- Check the kerning of a display face at full size.
+- Painted text behind a textarea (highlighting) must be checked in dark mode.
+- Moving the dragged element in the document loses the pointer.
+- Store pictures as bytes, not Blobs: private WebKit windows refuse Blobs.
+- Rules that changed the build: type at once and with a slow start, what a line can turn into, the object never becomes the layout, one job per colour, one push.
+
 ## Open conflict
 The Stop Press log says: prefer a concept that is a rule for the content. The user found the result too much. Working answer: a concept may be a rule for the content on the landing page. In the app it must leave size, order and emphasis to meaning.

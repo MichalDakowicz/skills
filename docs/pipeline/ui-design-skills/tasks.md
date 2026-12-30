@@ -6,9 +6,13 @@ status: active
 Main checkout, branch `feat/ui-design-skills`.
 | Slice | Role | Brief | Folder, port | Waits for |
 |---|---|---|---|---|
-| 7a | senior | briefs/7-retest.md, notes | `research/ui-design/dryrun/retest-notes/`, 4821 | build |
+| 7a | verifier | briefs/7-verifier.md, notes | `research/ui-design/dryrun/retest-notes/`, 4830 | proof |
+| 5e | runner | in chat: README ui-design row, commit skills and docs, push | README, skills, docs | commit |
 | 7b | senior | briefs/7-retest.md, streaming | `research/ui-design/dryrun/retest-streaming/`, 4822 | build |
-| 8a | runner | in message | commits, draft PR | CI green |
+
+Draft PR #18 is open, CI green (9 s). Not in it: `research/ui-design/BRIEF.md` (holds a private path; delete it or clean line 50) and the retest folders.
+
+7a and 7b stopped at the 5-hour limit and were resumed with SendMessage. If they are gone: new senior, same brief, "read what is in the folder first and finish it".
 
 Next: verifier for the two retests against `dryrun-findings.md`, fix the skills with what the retests show, blind Gemini judge, card to the user, merge.
 Waiting for the user: nothing (their view of the two courses is welcome).
@@ -19,6 +23,7 @@ Waiting for the user: nothing (their view of the two courses is welcome).
 - [ ] 3c. One blind Gemini judge for old and new versions together, after the retests, covers P3
 - [x] 4. The user judged notes and streaming; liked Dogwatch (bare) most
 - [x] 5. Both skills written, example swapped so that nobody copies the streaming idea, four course rules added, README rows, validate.py clean, covers P4
-- [x] 6. CI: `.github/workflows/ci.yml` written; first real run comes with the PR
+- [x] 5d. No invented functions by default (user's rule), look.mjs and control fixes from the notes retest, read and accepted
+- [x] 6. CI: `.github/workflows/ci.yml`, first real run green on PR #18
 - [ ] 7. Retests with the finished skills, covers P5: notes and streaming, checked against every point in `dryrun-findings.md` and against Dogear and Dogwatch
 - [ ] 8. PR, merge, clean-up

@@ -51,6 +51,7 @@ Never let an older answer from the server overwrite a change the person has just
 - Documents, notes and switches save themselves. Forms with text fields have a button. Never both in one form.
 - The state of saving has a fixed, quiet place: "Saving", "Saved", "Saved on this device", "Could not save. Trying again". Failure is loud.
 - Storage can be full, blocked or cleared by the browser. Catch the error and tell people before they close the page. If data lives only on this device, say so and offer an export.
+- Store pictures as bytes (`ArrayBuffer`). Private WebKit windows refuse Blobs in IndexedDB.
 - A change of the data format reads the old one. Keep the old copy until the new one is written.
 - The app is open in two tabs: a change in one shows in the other, or at least does not destroy it.
 

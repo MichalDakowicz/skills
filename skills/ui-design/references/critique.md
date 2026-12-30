@@ -13,6 +13,7 @@ If you can start a subagent, give it the pictures and one line about the product
 - Can someone who knows this kind of product do the main thing at once? Do it now.
 - Blur the picture, or squint. The first thing you see must be the most important. Three equal blobs, or everything shouting, is a defect.
 - Compare the number of items on the screen with the known products.
+- Anything there that nobody asked for and no known product has? Take it out. It may become one line in the report.
 - Every set state (pinned, selected, done, unread) visible and grouped?
 - Holes, collisions, covered text, bad line breaks, at every width and in both themes.
 - The longest real text, no content, a lot of content.
@@ -20,7 +21,7 @@ If you can start a subagent, give it the pictures and one line about the product
 
 Fix the cause with the smallest change. If a strong colour fails contrast, change its lightness. Do not make it grey.
 
-**3. One push.** Write: "The most timid thing here is ___. Push it to ___." Then do it. Larger type, a stronger colour field, a bolder crop, a function given more room, a better picture. Never skip this: repairs alone make every page tidy and dull.
+**3. One push.** Write: "The most timid thing here is ___. Push it to ___." Then do it. Larger type, a stronger colour field, a bolder crop, the main function given more room, a better picture. A push never adds a function. Never skip this: repairs alone make every page tidy and dull.
 
 **4. What did the push cost?** Look again. Does the most important thing still stand out? Is the main task still as quick? Is the content still in its order of importance? If not, take the push back or move it to a quieter place, such as the opening or the end. In an app the push goes to the frame, the empty state or the finished moment, not to people's own content.
 
@@ -28,8 +29,8 @@ Two rounds, a third only if the second found a real defect. Compare each round w
 
 ## Four questions for the whole
 
-- **Whose is it?** Hide logo and name at 390 px. "You still know it is us because ___." A colour alone does not count. Best answer: something it does.
-- **Costume?** Without the sign and the pictures, does the idea remain?
+- **Whose is it?** Hide logo and name at 390 px. "You still know it is us because ___." A colour alone does not count. Best answer: how it speaks and how its main action feels.
+- **Costume?** Without the sign and the pictures, would you still know whom it is for, by its words, its order and how it answers?
 - **The fifth visit?** What is annoying by then? In an app this matters more than the first look.
 - **Is it alive?** Simple is only one part of beauty. Is there variety, real colour, fine detail? Before removing something as too much, name what it costs. If you would only lose character, keep it.
 

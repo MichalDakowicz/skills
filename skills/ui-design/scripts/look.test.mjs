@@ -36,4 +36,17 @@ test('finds the real faults and leaves the look-alikes alone', () => {
   const wide = all.find((f) => f.kind === 'sideways overflow');
   assert.equal(wide.what, 'div#wide'); // 350 px fits on 390 and breaks only at 320
   assert.deepEqual(wide.where, ['320']);
+
+  const layered = run(`
+    <style>button{all:unset;display:block;width:60px;height:60px;background:#eee} [popover]{margin:0;border:0;inset:0 auto auto 0;width:300px;height:150px;background:#111;color:#fff}</style>
+    <p>behind words</p><button>behind button</button>
+    <dialog style="margin:0;border:0;padding:0;width:350px;height:400px">
+      <p>under words</p><button>under button</button>
+      <div popover=manual>menu words that lie across <br><br>the text and the button</div>
+      <p style="margin-top:160px;color:#ccc">weak words</p><p inert style="color:#ddd">asleep words</p>
+    </dialog><script>document.querySelector('dialog').showModal(); document.querySelector('[popover]').showPopover()</script>`);
+  // Dimmed text behind a dialog and text under a menu are no faults. The dialog itself is still checked.
+  assert.deepEqual(of(layered, 'contrast'), ['"weak words"']);
+  assert.deepEqual(of(layered, 'control covered by something else'), []);
+  assert.deepEqual(of(layered, 'target under 24 px'), []);
 });

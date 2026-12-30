@@ -11,20 +11,20 @@ Write for each question this product's true answer in one line, and **how it is 
 | Question | Best shown by |
 |---|---|
 | What is it, is it for me, what do I do now? | Headline, one sentence, one action, the product itself |
-| Does it do what it says? | A real function to use right here |
+| Does it do what it says? | One of its real functions, to use right here |
 | What changes for me? | Two to four claims, each with something that works or a true picture |
 | What could go wrong, what does it cost? | Price, limits, what it does **not** do, in plain words |
 | Now what? | The same action again |
 
-Leave out a question nobody has. Do not add a section because pages usually have one. Most of the time is spent on the first two screens, so the whole argument is there and the rest rewards the curious.
+Leave out a question nobody has. Do not add a section because pages usually have one, and no calculator, quiz, sign-up or extra page that nobody asked for. Most of the time is spent on the first two screens, so the whole argument is there and the rest rewards the curious.
 
-**Prove each claim with something that works.** "Ready before you leave" is a date field that builds the list. Import the product's own components where you can; then the page cannot promise what the app does not do. If the product cannot run on the page, show true pictures of it.
+**Prove each claim with something that works.** "One tap and it is watered" is a row to tap. Import the product's own components where you can; then the page cannot promise what the app does not do. If the product cannot run on the page, show true pictures of it.
 
 ## 2. First screen
 
 - The headline says what it is, in words a stranger understands. Cover everything else: do they still know what they would get? Then give it voice.
 - The product or the thing itself is in view at 390 x 844 and at 1440 x 900, together with name and action. Check the picture, not the code.
-- One main action, named by what happens next: "Add your first plant", "Book a visit". "Get started" says nothing. A second action is visibly quieter and leads to the function that is the point.
+- One main action, named by what happens next: "Add your first plant", "Book a visit". "Get started" says nothing. A second action is visibly quieter and leads to the function that matters most.
 - Big confident type and a real colour. This is where the idea may lead.
 
 ## 3. Down the page
@@ -41,6 +41,7 @@ Write the sequence before building: ground colour, density and layout per sectio
 
 - No invented numbers, customers, quotes, ratings or logos, and no placeholders that look real. Allowed proof: facts from the repo or the user, a link to something that can be checked, the product working, the maker's own reason for building it.
 - No proof? Leave the section out and show more of the product.
+- Show what the product does today. Your own ideas for it are not on the page, not even as "soon".
 - Say what it does not do. A short "not included" list wins more trust than another promise.
 - Sample content is one believable story: same people, dates and sums that add up. Label a demo as a demo.
 - Test each claim on a phone **and** on a desktop. "The cursor is already in the field" is false on a phone.

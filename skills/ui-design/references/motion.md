@@ -49,7 +49,7 @@ Pick the feel once and keep it in tokens: a precise tool has no bounce and short
 
 ## 3. One moment
 
-One moment in the product may be memorable: the one from the direction card, on a rare event or on the function that is the point of the product. Take its physics from the subject: a stamp hits hard and stops, dough swells slowly. Everything else is response.
+One moment in the product may be memorable: the one from the direction card, on a rare event or on the function that matters most. Take its physics from the subject: a stamp hits hard and stops, dough swells slowly. Everything else is response.
 
 On a landing page: the headline is readable at once and the page settles within about 1.5 s. Something that shows the product working may run longer beside it. Content is simply there when people scroll to it; one section may move because movement explains it.
 

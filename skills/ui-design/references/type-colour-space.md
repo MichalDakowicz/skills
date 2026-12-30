@@ -9,6 +9,7 @@ For setting tokens. If the project has tokens, use them and read only the parts 
 - One face with character for display, one plain face for everything people read or press. Or one family with a wide range of weights and widths. Two similar sans faces look like a mistake.
 - In an app, the character face goes on the name, screen titles and big numbers. Fields, lists and buttons stay in the plain face.
 - Check that the face has every letter the audience needs (Polish, Turkish, Vietnamese...) and that its licence allows use on the web. Self-host it.
+- Look at the largest headline at full size for bad letter pairs, and correct a gap or a collision by hand.
 - Use the face boldly. The largest text on a landing page is at least four times the body size. In a dense tool, steps of about 1.2 are enough.
 
 | Size | Line height | Tracking |
@@ -61,6 +62,8 @@ Follow the system, and let a visible switch overrule it:
 :root[data-theme="light"] { color-scheme: light }
 :root[data-theme="dark"] { color-scheme: dark }
 ```
+
+`light-dark()` takes colours only. A whole shadow inside it is dropped without a message: write the shadow once and put `light-dark()` around its colour.
 
 **Contrast** is 4.5 for text, 3 for large text (24 px, or 18.7 px bold) and for the edges of controls. On a flat colour you can compute it. On a photo, texture, gradient or a colour taken from content, only the pixels tell the truth: pairs that pass on paper have failed there. `look.mjs` hides the text and measures what lies behind each letter. When a colour fails, move its lightness and keep its hue. Turning it grey solves the number and loses the design.
 

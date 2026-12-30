@@ -15,6 +15,8 @@
 - 2026-12-30: Gemini only as Neon and Hydrogen, used sparingly.
 - 2026-12-30: do not use `deslop-ui`, do not look at `fleet`.
 
+- 2026-12-30: no invented twist or feature unless the user asks for one. The UI of the notes retest is what the skills should reach.
+
 ## Decided by me
 - The dry run is built twice by the same model: once from the method, once from the bare request. Without the second one nobody can say what the method adds.
 - Local data only, sharing simulated and labelled: accounts are expensive and test nothing about design.

@@ -5,6 +5,8 @@ First as a person, then by machine. Fix what you find, or name it in your report
 ## 1. Expected functions
 Take the list from the plan. **Do** each one in the running app. Reading the code is not a check. Then ask: what would I do next in the product I know, and can I do it here?
 
+Then the other way round: is there a function, page or integration that the user did not ask for and none of the three products has? Take it out. It may become one line in the report.
+
 ## 2. Gap walk
 Every control, one after the other, with the real pointer and in sequence. A picture of an open menu proves nothing about the way there.
 Walk every item a second time after it is finished, and after leaving and coming back.
@@ -29,15 +31,15 @@ Five times in a row, then with keys only. Note clicks, keys, decisions and waits
 Fill it with what a person has after a year: 300 notes, 500 films, 80 lessons, 3 years of entries. Also none, one, and a name of 120 letters without a space.
 - Can you still find one thing in a few seconds?
 - How many items fit on the screen, against the known products?
-- Does the idea still work, or is it only pretty with twelve?
+- Does the look still work, or is it only pretty with twelve?
 
 ## 5. Order of importance
 Look at the home screen at half size or blurred by 8 px.
 - What stands out first? It should be the most important content or the core action.
 - Does the character take one place, or does everything shout?
-- **Costume test:** imagine the special colours, pictures and names away. Is the app still good, and is its one special function still there?
+- **Costume test:** imagine the special colours, pictures and names away. Is the app still good, and can you still tell whom it is for, by its words, its order and how the main action answers?
 
-If the idea wins against the content, make it smaller. Not the content.
+If the look wins against the content, make it smaller. Not the content.
 
 ## 6. By machine
 `ui-design` ships `scripts/look.mjs`. It needs Playwright in the project:
@@ -68,4 +70,4 @@ Only what applies:
 Force each state from `states-and-speed.md` that your product has, and look at it. For a player use the list in `players.md`.
 
 ## 8. Report
-Tell the user, in a few lines: what works and how you know, what you left out and why, what is only simulated, what you did not check. Do not call something tested that you only read.
+Tell the user, in a few lines: what works and how you know, what you left out and why, what is only simulated, what you did not check. Ideas for something new, one or two, one line each, as proposals. Do not call something tested that you only read.

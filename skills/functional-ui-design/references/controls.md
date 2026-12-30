@@ -28,6 +28,7 @@ Buttons are named with verbs and what they act on: "Delete habit", not "OK".
 - Enter continues the list. Enter on an empty line ends it. Backspace at the start removes the bullet and keeps the text. Ctrl+Z straight after an automatic change gives back the typed characters.
 - Do not react to Enter while `event.isComposing` is true. Japanese, Chinese and Korean words are confirmed with it.
 - Typing, pasting, dropping, importing and sharing go through **one parser**, in every field of the app. Pasted text keeps lists and links and loses fonts and colours.
+- Text that is highlighted by painting it behind a textarea: look at it in dark mode too, the colours come from two layers.
 - One undo history covers text, format, ticks, moves and deletes.
 
 **Leaving**
@@ -86,6 +87,7 @@ Hover and selection appear at once and fade in about 150 ms.
 - Several items: click selects, Shift+click a range, Ctrl/Cmd+click adds, Esc clears. On touch, tick boxes appear after "Select" or a long press. Say what happened to all, with one undo. If some failed, they stay selected.
 - Anything that replaces a person's own work (a template, a solution, an import) offers it back, also after a reload.
 - Dragging is an extra. The menu offers "Move up", "Move to ...".
+- While the pointer is down, do not move the grabbed element in the document, or it loses the pointer. Move it with `transform`, or move the others, and change the document on release.
 - The order does not change while somebody points at it or edits. Sort again when they leave.
 
 **A wall of cards:** the order on the screen is the order of Tab. CSS columns break this. Use a grid, with lanes where they exist:
@@ -93,6 +95,8 @@ Hover and selection appear at once and fade in about 150 ms.
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-items: start; }
 @supports (display: grid-lanes) { .wall { display: grid-lanes; } }
 ```
+Without lanes this grid leaves gaps under short cards. If packing matters, let JS measure the cards and position each one in the shortest column, and leave them in the document in reading order. Wrappers for columns would change the order of Tab.
+
 **One Tab stop for a long list,** arrows inside it. Buttons in the inactive items must leave the Tab order too, which is often forgotten:
 ```js
 function rove(list, items) {

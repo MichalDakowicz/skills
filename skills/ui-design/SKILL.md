@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: Give a website, landing page or app its look and character - a purpose-led idea, type, colour, pictures, motion - and check the result on real screens. Use when the user says "make it look good", "design a landing page", "build a site for", "it looks generic / boring / AI-made", "make this header better", "redesign", "more character", "something like this site", or gives a screenshot, link or Figma file to follow. Works with or without a reference. For how an app works (functions, screens, navigation, forms, states, daily use) use functional-ui-design, which calls this skill for its look.
+description: Give a website, landing page or app its look and character - an idea taken from its audience and subject, type, colour, pictures, motion - and check the result on real screens. Invents no features. Use when the user says "make it look good", "design a landing page", "build a site for", "it looks generic / boring / AI-made", "make this header better", "redesign", "more character", "something like this site", or gives a screenshot, link or Figma file to follow. Works with or without a reference. For how an app works (functions, screens, navigation, forms, states, daily use) use functional-ui-design, which calls this skill for its look.
 ---
 
 # ui-design
@@ -8,6 +8,8 @@ description: Give a website, landing page or app its look and character - a purp
 You can already make a good-looking page. This skill adds three things: the right order, the questions that get skipped, and checks on real screens. Where it is silent, trust your own eye and be confident: big type, real colour, clear shapes.
 
 **Who decides:** the user, then the project's own design system, then this skill. If a design system exists, use its tokens and components and spend your ideas only where it leaves room. Whatever the user asks for by name stays, even if a rule here says otherwise; say once what it costs.
+
+**Invent no functions.** Build what was asked for, plus what known products of this kind have. A new function, page, section or integration needs a request for something new; "make it unique" or "make it stand out" is about the look, so make the look bolder. Ideas of your own go into the report as proposals.
 
 ## How much of this do you need?
 
@@ -33,9 +35,9 @@ Each step leaves something written, a few lines each. Keep it with the work (the
 
 | Step | Output | Open |
 |---|---|---|
-| 1. **Purpose.** For whom, at which moment, and what can they do here that they cannot do elsewhere? | One sentence, and the function it turns into | [direction.md](references/direction.md) |
-| 2. **Skeleton.** The layout people know from this kind of page or app | The parts in order, and the one place you depart, with the gain | Page: [landing.md](references/landing.md). App: `skeletons.md` in functional-ui-design |
-| 3. **Direction card.** Name, voice, type, colour, one sign, how loud and where | The card, ten lines | [direction.md](references/direction.md). With a reference from the user: [references.md](references/references.md) first |
+| 1. **Purpose.** For whom, at which moment, and which expected function matters most to them? | One sentence. That function gets the best place, the most care and the best feel | [direction.md](references/direction.md) |
+| 2. **Skeleton.** The layout people know from this kind of page or app | The parts in order, and where the function from step 1 sits | Page: [landing.md](references/landing.md). App: `skeletons.md` in functional-ui-design |
+| 3. **Direction card.** The idea of the look, name, voice, type, colour, one sign, how loud and where | The card, eleven lines | [direction.md](references/direction.md). With a reference from the user: [references.md](references/references.md) first |
 | 4. **Real material.** Final words, real pictures, true facts. If the content is the product (films, lessons, recipes), make it before the frame around it | Text of every section, list of pictures with source and licence | [pictures.md](references/pictures.md) |
 | 5. **Tokens and one screen.** Build the most important screen fully before the others | One finished screen, seen at five widths | [type-colour-space.md](references/type-colour-space.md) |
 | 6. **The rest,** then motion | All screens and states | [motion.md](references/motion.md) |
@@ -59,7 +61,9 @@ The list is only half of the result. Open the sheet, then single pictures at ful
 
 ## Done when
 
-- [ ] The purpose is something a visitor can **do** on the screen, not only read or see.
+- [ ] The function that matters most to these people has the best place and feels best. On a site, their most urgent question is answered on the first screen.
+- [ ] Nothing is built or hinted at that the user did not ask for and known products do not have.
+- [ ] The look could not belong to just anybody: you can say what in it comes from this audience and subject.
 - [ ] Anyone who knows this kind of product finds their way at once.
 - [ ] The most important thing on every screen stands out from the rest. If everything shouts, make the rest quieter, not the important thing louder.
 - [ ] Every section has an answer for extra width. No holes at 1920 and 2560.
@@ -70,4 +74,4 @@ The list is only half of the result. Open the sheet, then single pictures at ful
 - [ ] `look.mjs` ran and its findings are fixed or explained.
 - [ ] You used the thing once yourself, with a pointer and with the keyboard.
 
-Report to the user: what the idea is in one sentence, pictures, what you left out on purpose, and what you could not check.
+Report to the user: what the idea of the look is in one sentence, pictures, what you left out on purpose, and what you could not check. One or two ideas for something new may follow, one line each, marked as proposals that are not built.

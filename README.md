@@ -46,7 +46,7 @@ skills/
 | [what](skills/what/SKILL.md) | Explain a product concept using the glossary and its implementation. |
 | [kickoff](skills/kickoff/SKILL.md) | Set up a new project with few questions: reuses your global defaults (`~/.claude/kickoff/defaults.json`, updated each run), asks only the gaps, then writes a strict `CLAUDE.md` working agreement (no AI credit), `AGENTS.md`, and a monorepo structure. |
 | [orchestrator](skills/orchestrator/SKILL.md) | Run a project as a non-coding orchestrator: Sonnet builders, Haiku visual QA, Opus gap auditor, own verification, agreed goal with checkable done-bars it must fully meet, round limit that asks the user, task list + optional Brief tracking (modes `markdown`, `both`, `brief`), engine `solo` or `fleet`, builds milestone by milestone from a `blueprint` when present, questions park only what they block, project facts, goal and handoff in `docs/orchestrator/`. |
-| [ui-design](skills/ui-design/SKILL.md) | Give a website, landing page or app its look and character: a purpose-led idea turned into a function, type, colour, real pictures and motion, with or without a reference. `scripts/look.mjs` takes pictures at five widths in light and dark and lists sideways overflow, small targets and weak contrast. |
+| [ui-design](skills/ui-design/SKILL.md) | Give a website, landing page or app its look and character: an idea taken from its audience and subject, type, colour, real pictures and motion, with or without a reference. Invents no features. `scripts/look.mjs` takes pictures at five widths in light and dark and lists sideways overflow, small targets and weak contrast. |
 
 ## Mods
 

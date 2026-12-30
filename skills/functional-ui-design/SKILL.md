@@ -1,11 +1,13 @@
 ---
 name: functional-ui-design
-description: Plan, build and check the interface of something people use again and again, so that it works the way they expect and nothing basic is missing. Use for an app, tool, tracker, dashboard, editor, player, chat, shop, course or settings, and for its parts (navigation, forms, menus, search, lists, empty and error states, shortcuts, mobile version). Triggers on "build me a ... app", "make a tool for", "this is confusing", "hard to use", "something is missing", "make it work on the phone", "add a screen for". Leads for apps and takes only the look from ui-design. For landing pages, websites, colours, type, pictures and "make it look better", use ui-design instead.
+description: Plan, build and check the interface of something people use again and again, so that it works the way they expect, nothing basic is missing and nothing is invented. Use for an app, tool, tracker, dashboard, editor, player, chat, shop, course or settings, and for its parts (navigation, forms, menus, search, lists, empty and error states, shortcuts, mobile version). Triggers on "build me a ... app", "make a tool for", "this is confusing", "hard to use", "something is missing", "make it work on the phone", "add a screen for". Leads for apps and takes only the look from ui-design. For landing pages, websites, colours, type, pictures and "make it look better", use ui-design instead.
 ---
 
 # Functional UI design
 
 An app fails in two ways that its builder does not notice: a function that everybody expects is missing, or an idea about the look has taken over the layout. This skill puts the steps in an order that prevents both. Inside each step, use your own judgement. The numbers are starting values unless a source is named.
+
+**Invent no functions.** Build what was asked for, plus what known products of this kind have. A new function, page or integration needs a request for something new; "build me a ... app", "make it unique" and "make it really good" are not one. Ideas of your own go into the report as proposals.
 
 ## How much of this do you need?
 
@@ -29,15 +31,15 @@ Do not start with the look. Write each output down before the next step: in the 
 Output:
 - three job stories;
 - the list of **expected functions**, each one in, or out with a reason that the user would accept;
-- one sentence: **for whom, at which moment, and what can they do here that they cannot do elsewhere.** It becomes one function;
+- one sentence: **for whom, at which moment, and which expected function matters most to them.** It gets the best place, the most care and the best feel;
 - objects, screens with addresses, and the states of the main screen with what is left out.
 
 If the user is there, show them the in and out list and the one sentence, name your assumptions, and go on. Ask first only if the answer would change what you build.
 
 ### 2. Skeleton → `references/skeletons.md`
-Output: the layout that known products use for this job, how many items they show on a screen, and the **one place** where yours differs, with the gain for the user.
+Output: the layout that known products use for this job, how many items they show on a screen, and where the function from step 1 sits.
 
-The one place is nearly always the function from step 1. Everything else stays where people look for it.
+Everything stays where people look for it. Your care goes into how well that one function works, not into a different layout. Only if the user asked for something new does the skeleton differ, in one place (`plan.md`, "Only if the user asked for something new").
 
 ### 3. Core loop, and the part that could sink it
 Name the action people repeat most. Write it as keys, clicks, waits and decisions, from opening the app to done and ready for the next one. Then cut, in this order: decisions (use the last choice as the default), screens (act in place), switches between mouse and keyboard, waits, clicks. Aim for no more than one step from opening the app to starting it.
@@ -78,10 +80,11 @@ Function first, then one direction card for both. `ui-design` leads the page. Th
 ## Done when
 - [ ] Every expected function works or has a reason next to it that you told the user.
 - [ ] A person who knows the category finds the main things without looking for them.
-- [ ] The special function, if there is one, is on the home screen and does something.
+- [ ] The function that matters most is at hand on the home screen, and it is the best part of the app.
+- [ ] Nothing is built that the user did not ask for and known products do not have. If they asked for something new, it is one function, on the home screen, and it does something.
 - [ ] The core loop ran five times in a row, with the mouse and with keys only, and nothing got lost.
 - [ ] Every control was walked as a path: open it, move into it, choose, press Esc.
 - [ ] Everything the user can set is visible where it matters.
 - [ ] It holds with nothing, with one item and with a real amount.
 - [ ] You looked at pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, and the most important thing still stands out.
-- [ ] You told the user what is missing, simulated or not checked.
+- [ ] You told the user what is missing, simulated or not checked. One or two ideas for something new may follow, one line each, marked as proposals that are not built.
