@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+// Usage: node look.mjs <url> <outDir> [--steps file.mjs]
+// Pictures at five widths, light and dark, one contact sheet, and three measurements.
+// The steps file prepares the page before each picture (sign in, open a dialog, press the theme switch):
+//   export default async (page, { width, theme }) => { ... }
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+
+const [url, out, flag, stepsFile] = process.argv.slice(2);
+const stop = (message) => { console.error(message); process.exit(2); };
+if (!url || !out || (flag && (flag !== '--steps' || !stepsFile))) stop('Usage: node look.mjs <url> <outDir> [--steps file.mjs]');
+
+const SIZES = [[390, 844], [768, 1024], [1440, 900], [1920, 1080], [2560, 1440]];
+const OVERFLOW_ONLY = [320, 390, 900, 1024]; // measured in a plain window: a phone view zooms out and hides overflow
+const THEMES = ['light', 'dark'];
+const MAX_HEIGHT = 12000; // shortcut: longer pages are cut, Chromium pictures break near 16000 px; take parts if it matters
+
+const require = createRequire(path.join(process.cwd(), 'x.js')); // the project's own Playwright, or NODE_PATH
+let chromium;
+for (const name of ['playwright', '@playwright/test', 'playwright-core']) {
+  try { ({ chromium } = require(name)); break; } catch { /* try the next name */ }
+}
+if (!chromium) stop('Playwright not found here. Outside the project run: npm i playwright && npx playwright install chromium, then start this script with NODE_PATH set to that node_modules folder.');
+let browser;
+for (const channel of [undefined, 'chrome', 'msedge']) {
+  try { browser = await chromium.launch({ channel }); break; } catch { /* try the next browser */ }
+}
+if (!browser) stop('No Chromium found. Run: npx playwright install chromium');
+
+const steps = stepsFile && (await import(pathToFileURL(path.resolve(stepsFile)))).default;
+fs.mkdirSync(out, { recursive: true });
+
+// Runs in the page. Hit areas are walked with elementFromPoint, so padding added with ::before counts.
+function findTargets() {
+  const name = (e) => (e.getAttribute('aria-label') || e.innerText || e.placeholder || e.title || e.outerHTML.slice(0, 50)).trim().replace(/\s+/g, ' ').slice(0, 40);
+  const small = [], covered = [];
+  const all = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[role=slider]';
+  for (const el of document.querySelectorAll(all)) {
+    if (el.disabled || !el.checkVisibility({ visibilityProperty: true })) continue;
+    const labels = [...(el.labels || [])];
+    const box = (e) => [...e.getClientRects()].sort((a, b) => b.width * b.height - a.width * a.height)[0] || e.getBoundingClientRect();
+    let at = el;
+    if (box(el).width <= 1 || box(el).height <= 1) at = labels[0]; // a hidden input behind a drawn control
+    if (!at) continue;
+    // A link inside a sentence is exempt from the size rule.
+    if (el.matches('a') && getComputedStyle(el).display === 'inline' && el.parentElement.innerText.trim().length > el.innerText.trim().length + 3) continue;
+    at.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const r = box(at), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const hit = (px, py) => { const e = document.elementFromPoint(px, py); return !!e && (el.contains(e) || labels.some((l) => l.contains(e))); };
+    if (!hit(x, y)) {
+      const top = document.elementFromPoint(x, y);
+      if (top && !top.contains(el)) covered.push(name(el)); // null or a parent: parked outside or scrolled away
+      continue;
+    }
+    const reach = (dx, dy) => { let n = 0; while (n < 24 && hit(x + dx * (n + 1), y + dy * (n + 1))) n++; return n; };
+    const w = reach(-1, 0) + reach(1, 0) + 1, h = reach(0, -1) + reach(0, 1) + 1;
+    if (w < 24 || h < 24) small.push({ name: name(el), size: `${w}x${h}${w > 48 || h > 48 ? '+' : ''}` });
+  }
+  scrollTo({ top: 0, behavior: 'instant' });
+  return { small, covered };
+}
+
+function findOverflow(width) {
+  const extra = document.documentElement.scrollWidth - width;
+  if (extra < 1) return null;
+  const wide = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > width + 1)
+    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right)[0];
+  return { extra, by: wide ? wide.tagName.toLowerCase() + (wide.id ? '#' + wide.id : [...wide.classList].slice(0, 2).map((c) => '.' + c).join('')) : '?' };
+}
+
+// Runs in the page. Every piece of text with its colour (any CSS colour format) and its boxes.
+function findText() {
+  const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+  const list = [];
+  const add = (el, text, rects, color) => {
+    const s = getComputedStyle(el), size = parseFloat(s.fontSize);
+    if (el.closest(':disabled,[aria-disabled=true]') || !el.checkVisibility({ visibilityProperty: true })) return;
+    let [r, g, b, a] = rgba(color); a /= 255;
+    for (let p = el; p; p = p.parentElement) a *= +getComputedStyle(p).opacity;
+    if (a < 0.05) return; // hidden on purpose, or painted with a background picture
+    const boxes = [...rects].map((q) => [q.left + scrollX, q.top + scrollY, q.width, q.height].map(Math.round)).filter((q) => q[2] > 1 && q[3] > 1);
+    if (boxes.length) list.push({ text: text.trim().replace(/\s+/g, ' ').slice(0, 40), boxes, rgb: [r, g, b], a, need: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5 });
+  };
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    const el = n.parentElement;
+    if (!n.data.trim() || el.closest('script,style,noscript,template,option')) continue;
+    const range = document.createRange(); range.selectNodeContents(n);
+    const s = getComputedStyle(el);
+    add(el, n.data, range.getClientRects(), el.ownerSVGElement ? s.fill : s.webkitTextFillColor);
+  }
+  for (const el of document.querySelectorAll('input,textarea')) {
+    if (/^(checkbox|radio|range|color|file|hidden|image)$/.test(el.type) || !(el.value || el.placeholder)) continue;
+    add(el, el.value || el.placeholder, [el.getBoundingClientRect()], getComputedStyle(el, el.value ? null : '::placeholder').color);
+  }
+  return list;
+}
+
+// Runs in a blank page. One picture has all text in magenta, one has none: where they differ are the letters,
+// even letters that vanish into their ground. The picture without text shows what lies behind those pixels.
+async function measure({ marked, without, items }) {
+  const load = async (b64) => {
+    const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); return g;
+  };
+  const [A, B] = [await load(marked), await load(without)];
+  const lum = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const bad = [];
+  for (const t of items) {
+    const letters = [];
+    for (let [x, y, w, h] of t.boxes) {
+      x = Math.max(0, x); y = Math.max(0, y); w = Math.min(w, A.canvas.width - x); h = Math.min(h, A.canvas.height - y);
+      if (w < 1 || h < 1) continue;
+      const a = A.getImageData(x, y, w, h).data, b = B.getImageData(x, y, w, h).data;
+      for (let i = 0; i < a.length; i += 4) {
+        if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) < 60) continue;
+        const back = [b[i], b[i + 1], b[i + 2]], front = t.rgb.map((v, k) => v * t.a + back[k] * (1 - t.a));
+        const [hi, lo] = [lum(front), lum(back)].sort((p, q) => q - p);
+        letters.push((hi + 0.05) / (lo + 0.05));
+      }
+    }
+    if (!letters.length) continue; // covered or cut off
+    const worst = letters.sort((p, q) => p - q)[Math.floor(letters.length * 0.05)]; // 5th percentile, one stray pixel is no finding
+    if (worst < t.need - 0.05) bad.push({ text: t.text, ratio: +worst.toFixed(1), need: t.need });
+  }
+  return bad;
+}
+
+const found = new Map(); // one line per finding, with every size where it shows
+const note = (kind, what, where, detail, badness) => {
+  const key = kind + what, old = found.get(key);
+  if (!old) found.set(key, { kind, what, detail, badness, where: [where] });
+  else { old.where.push(where); if (badness > old.badness) Object.assign(old, { detail, badness }); }
+};
+const open = async (width, height, theme, touch, where) => {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: touch, isMobile: touch, bypassCSP: true });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => note('script error', e.message.split('\n')[0], where, '', 0));
+  await page.goto(url, { waitUntil: 'load' }).catch((e) => stop(`Cannot open ${url}: ${e.message.split('\n')[0]}`));
+  await page.evaluate(() => document.fonts.ready);
+  await steps?.(page, { width, theme });
+  return page;
+};
+const checkOverflow = async (page, width, where) => {
+  const wide = await page.evaluate(findOverflow, width);
+  if (wide) note('sideways overflow', wide.by, where, `${wide.extra} px too wide`, wide.extra);
+};
+const lab = await browser.newPage();
+const shots = [];
+for (const theme of THEMES) for (const [width, height] of SIZES) {
+  const where = `${width} ${theme}`, touch = width < 1000;
+  const page = await open(width, height, theme, touch, where);
+  await page.evaluate(async () => { // wake lazy pictures and scroll reveals
+    for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 20000); y += innerHeight / 2) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 40)); }
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.waitForTimeout(400);
+
+  const full = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (full > MAX_HEIGHT) note('picture cut', `page is ${full} px high, only ${MAX_HEIGHT} checked`, where, '', 0);
+  const shoot = () => page.screenshot({ fullPage: true, animations: 'disabled', ...(full > MAX_HEIGHT && { clip: { x: 0, y: 0, width, height: MAX_HEIGHT } }) });
+  const items = await page.evaluate(findText);
+  const picture = await shoot();
+  const paint = async (color) => {
+    const css = await page.addStyleTag({ content: `*,*::placeholder{-webkit-text-fill-color:${color}!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}svg text,svg tspan{fill:${color}!important}` });
+    const data = (await shoot()).toString('base64');
+    await css.evaluate((e) => e.remove());
+    return data;
+  };
+  const marked = await paint('#f0f'), without = await paint('transparent');
+  fs.writeFileSync(path.join(out, `${width}-${theme}.png`), picture);
+  shots.push({ width, theme, data: picture.toString('base64') });
+
+  for (const b of await lab.evaluate(measure, { marked, without, items })) note('contrast', `"${b.text}"`, where, `${b.ratio}, needs ${b.need}`, -b.ratio);
+  if (!touch) await checkOverflow(page, width, where);
+  const { small, covered } = await page.evaluate(findTargets);
+  for (const s of small) note('target under 24 px', `"${s.name}"`, where, s.size, 0);
+  for (const c of covered) note('control covered by something else', `"${c}"`, where, '', 0);
+  await page.context().close();
+}
+for (const width of OVERFLOW_ONLY) {
+  const page = await open(width, 800, 'light', false, String(width));
+  await checkOverflow(page, width, String(width));
+  await page.context().close();
+}
+
+for (const [width] of SIZES) {
+  const [light, dark] = THEMES.map((t) => shots.find((s) => s.width === width && s.theme === t).data);
+  if (light === dark) note('one look only', 'light and dark pictures are identical (a switch in the page needs --steps)', String(width), '', 0);
+}
+
+const column = { 390: 130, 768: 190, 1440: 290, 1920: 370, 2560: 480 };
+await lab.setViewportSize({ width: 1540, height: 800 });
+await lab.setContent(`<style>body{margin:12px;background:#777;font:14px sans-serif;color:#fff}div{display:flex;gap:12px;align-items:start;margin-bottom:16px}figure{margin:0}img{display:block;width:100%;max-height:1100px;object-fit:cover;object-position:top}</style>${
+  THEMES.map((t) => `<div>${shots.filter((s) => s.theme === t).map((s) => `<figure style="width:${column[s.width]}px">${s.width} ${t}<img src="data:image/png;base64,${s.data}"></figure>`).join('')}</div>`).join('')}`);
+await lab.waitForFunction(() => [...document.images].every((i) => i.complete));
+await lab.screenshot({ path: path.join(out, 'sheet.png'), fullPage: true });
+await browser.close();
+
+const all = [...found.values()].sort((a, b) => a.kind.localeCompare(b.kind) || b.badness - a.badness);
+fs.writeFileSync(path.join(out, 'findings.json'), JSON.stringify(all, null, 1));
+for (const kind of new Set(all.map((f) => f.kind))) {
+  const list = all.filter((f) => f.kind === kind);
+  console.log(`\n${kind}: ${list.length}`);
+  for (const f of list.slice(0, 12)) console.log(`  ${f.what} ${f.detail}  [${f.where.length === 10 ? 'every size' : f.where.join(', ')}]`);
+  if (list.length > 12) console.log(`  and ${list.length - 12} more in findings.json`);
+}
+if (!all.length) console.log('Nothing measured as wrong.');
+console.log(`\nNow look at ${path.join(out, 'sheet.png')}: empty areas on wide screens, order of importance and beauty are not measured.`);
