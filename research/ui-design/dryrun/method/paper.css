@@ -1,0 +1,82 @@
+/* Shared by the app and the landing page: type, papers, set bills, tick boxes. */
+@font-face { font-family: Archivo; src: url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: light dark;
+  --pink: light-dark(oklch(.835 .1 12), oklch(.4 .105 8));
+  --plain: light-dark(oklch(.985 .004 20), oklch(.27 .012 12));
+  --canary: light-dark(oklch(.9 .145 100), oklch(.42 .075 92));
+  --green: light-dark(oklch(.85 .11 152), oklch(.37 .07 155));
+  --sky: light-dark(oklch(.84 .085 230), oklch(.38 .07 240));
+  --lilac: light-dark(oklch(.82 .09 305), oklch(.38 .095 300));
+  --orange: light-dark(oklch(.8 .135 55), oklch(.42 .095 48));
+  --grey: light-dark(oklch(.84 .012 60), oklch(.36 .01 60));
+  --ground: light-dark(oklch(.945 .01 12), oklch(.185 .014 12));
+  --ink: light-dark(oklch(.2 .02 12), oklch(.96 .012 12));
+  --soft: light-dark(oklch(.38 .03 12), oklch(.84 .025 12));
+  --pencil: light-dark(oklch(.4 .19 264), oklch(.84 .095 230));
+  --hair: light-dark(oklch(.2 .02 12 / .22), oklch(.96 .012 12 / .22));
+  --press: 100ms; --quick: 140ms; --slide: 220ms;
+  --out: cubic-bezier(.23, 1, .32, 1); --move: cubic-bezier(.2, 0, 0, 1);
+}
+[data-look=light] { color-scheme: light; }
+[data-look=dark] { color-scheme: dark; }
+[data-colour=pink] { --paper: var(--pink); } [data-colour=plain] { --paper: var(--plain); }
+[data-colour=canary] { --paper: var(--canary); } [data-colour=green] { --paper: var(--green); }
+[data-colour=sky] { --paper: var(--sky); } [data-colour=lilac] { --paper: var(--lilac); }
+[data-colour=orange] { --paper: var(--orange); } [data-colour=grey] { --paper: var(--grey); }
+
+*, ::before, ::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, figure, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+html { background: var(--ground); color: var(--ink); accent-color: var(--pencil); -webkit-text-size-adjust: 100%; }
+body { font: 450 1rem/1.4 Archivo, "Arial Narrow", sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+::selection { background: var(--pencil); color: light-dark(#fff, oklch(.2 .02 12)); }
+:focus-visible { outline: 3px solid var(--pencil); outline-offset: 2px; }
+.off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A bill: each .ln carries its own size and width, worked out in bill.js, as a share of its container. */
+.fit { container-type: inline-size; }
+.bill { font-weight: 800; overflow-wrap: normal; }
+.ln { display: block; white-space: nowrap; line-height: .92; letter-spacing: -.02em; }
+/* Weight moves too: a line that ends at the narrowest width would otherwise not move at all. */
+@keyframes lock { from { font-stretch: 62%; font-weight: 400; } }
+@keyframes appear { from { opacity: 0; } }
+.lock .ln { animation: lock 200ms var(--out) backwards; animation-delay: calc(var(--i) * 30ms); }
+
+/* The main button is ink, so it wins on every paper. */
+.do { background: var(--ink); color: light-dark(oklch(.985 .004 20), oklch(.2 .02 12)); font-weight: 700; font-stretch: 80%; padding: 0 1.1rem; min-height: 44px;
+  display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; transition: scale 150ms var(--out); }
+.do:active, .word:active, .back:active { scale: .97; transition-duration: var(--press); }
+.word { font-weight: 650; font-stretch: 75%; min-height: 32px; padding: 0 .5rem; text-decoration: none; color: inherit; transition: scale 150ms var(--out); }
+@media (hover: hover) { .word:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } }
+@media (pointer: coarse) { .word { min-height: 44px; } }
+
+/* Tick box. The pencil goes past the box, the way a hand does; the struck words are squeezed to their narrowest. */
+input[type=checkbox] { appearance: none; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 2px solid var(--ink); position: relative; cursor: pointer; }
+/* The box stays small, the place to hit it does not. */
+input[type=checkbox]::before { content: ""; position: absolute; inset: -4px; }
+@media (pointer: coarse) { input[type=checkbox]::before { inset: -14px -12px -14px -18px; } }
+input[type=checkbox]::after { content: ""; position: absolute; inset: -.42rem -.55rem -.12rem -.12rem; background: var(--pencil); clip-path: inset(0 100% 0 0);
+  -webkit-mask: var(--tick) center / 100% 100% no-repeat; mask: var(--tick) center / 100% 100% no-repeat; }
+:root { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28' preserveAspectRatio='none'%3E%3Cpath d='M3 15.5c1.6-.9 3-.6 4 .7l4.300 6C15.500 14 21.500 6.500 29.500 1.200c.9-.4 1.500.300.9 1C23.500 9 17.800 17 13.600 26c-.8 1.500-2.600 1.600-3.600.2L3 17.500c-.6-.8-.6-1.500 0-2z'/%3E%3C/svg%3E"); }
+input[type=checkbox]:checked::after { clip-path: inset(0); transition: clip-path 120ms var(--out); }
+.struck { background: linear-gradient(var(--pencil), var(--pencil)) 0 58% / 0 .1em no-repeat; transition: font-stretch var(--quick) var(--out), background-size var(--quick) var(--out); }
+.done .struck { background-size: 100% .1em; font-stretch: 62%; color: var(--soft); }
+.back { font-stretch: 75%; font-weight: 550; padding: 0 .55rem; min-height: 32px; border: 1.5px solid var(--hair); text-align: left; overflow-wrap: anywhere; transition: scale 150ms var(--out); }
+@media (hover: hover) { .back:hover { border-color: var(--ink); } }
+@media (pointer: coarse) { .back { min-height: 44px; } }
+mark { background: none; color: inherit; box-shadow: inset 0 -.18em var(--pencil); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --quick: 0ms; --slide: 0ms; }
+  .lock .ln { animation-name: appear; animation-duration: 120ms; animation-delay: 0ms; }
+  .do:active, .word:active, .back:active { scale: 1; opacity: .7; }
+}
+@media (forced-colors: active) { input[type=checkbox]::after { background: CanvasText; forced-color-adjust: none; } .do { border: 1px solid; } }

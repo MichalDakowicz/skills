@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnibus: learn to code, one stop at a time</title>
+<meta name="description" content="A JavaScript course for beginners. Every line you write changes a flip-dot bus sign, right in your browser. No account.">
+<link rel="icon" href="shared/icon.svg">
+<link rel="preload" href="fonts/sofiaxcond.woff2" as="font" type="font/woff2" crossorigin>
+<script src="shared/theme.js"></script>
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<header class="head">
+  <a class="logo" href="./" aria-label="Omnibus, home page">Omnibus</a>
+  <nav aria-label="Pages"><a class="opt-link" href="#line">Line map</a><a class="opt-link" href="#adults">Parents and teachers</a><a class="open" href="app/">Open the course</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1><span>Learn to code.</span> <span>Get off where you like.</span></h1>
+      <p>Omnibus is a JavaScript course for beginners. You write a line, and the bus sign changes. Try it on this bus.</p>
+      <a class="btn big" id="start" href="app/">Start at stop 1</a>
+      <p class="small">No account. It runs in your browser, on a phone or a computer.</p>
+    </div>
+    <div class="bus">
+      <i class="mirror l"></i><i class="mirror r"></i>
+      <div class="coach">
+        <div class="dest"><div id="sign"></div></div>
+        <div class="glass">
+          <div id="editor"></div>
+          <div class="wheel"><button class="btn" id="run" type="button"><svg viewBox="0 0 12 14" width="11" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Run</button><p id="said" role="status">Change the text in green, then run it.</p></div>
+          <div class="wipers" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="nose" aria-hidden="true"><i class="lamp"></i><b>1</b><span class="plate">OMNI 8 US</span><i class="lamp"></i></div>
+      </div>
+      <div class="under" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-text">
+      <h2>Small steps, real code</h2>
+      <dl>
+        <div><dt>Read</dt><dd>A few sentences and a short program. Change it and see what happens.</dd></div>
+        <div><dt>Guess</dt><dd>Look at code and say what it will do, before the sign shows it.</dd></div>
+        <div><dt>Write</dt><dd>Your turn. Your code runs and gets checked, also with values you did not think of. Hints are there, and so is a solution.</dd></div>
+      </dl>
+    </div>
+    <div class="shots">
+      <img class="wide" src="img/desktop.png" width="1280" height="800" alt="The course on a computer: the exercise on the left, the bus sign and the code on the right. The sign shows Gate 2 and both checks are done." loading="lazy">
+      <img class="tall" src="img/phone.png" width="780" height="1688" alt="The same course on a phone, with a row of keys for brackets and quotes under the code." loading="lazy">
+    </div>
+  </section>
+
+  <section class="broke">
+    <h2>When it breaks, you find out why</h2>
+    <p class="lead">Browsers explain mistakes for people who can code already. Omnibus says it in plain words as well, and shows you the line.</p>
+    <ul>
+      <li><pre><span>sign.show(<em>"Harbour);</em></span></pre><p class="raw"><b>Your browser</b>SyntaxError: Invalid or unexpected token</p><p class="plain"><b>Omnibus</b>On line 1 a text starts with " but there is no second " to end it.</p></li>
+      <li><pre><span><em>Sign</em>.show("Library");</span></pre><p class="raw"><b>Your browser</b>ReferenceError: Sign is not defined</p><p class="plain"><b>Omnibus</b>On line 1 it says Sign. Did you mean sign? Capital letters count.</p></li>
+      <li><pre><span>while (<em>true</em>) { }</span></pre><p class="raw"><b>Your browser</b>Nothing. The page just freezes.</p><p class="plain"><b>Omnibus</b>Your program was still running, so it was stopped. Usually this is a loop whose rule never becomes false.</p></li>
+    </ul>
+  </section>
+
+  <section class="line" id="line">
+    <h2>Line 1 is running</h2>
+    <p class="lead">Eight stops, from your first word to your own small program. Start anywhere. No stop is locked.</p>
+    <ol class="route" id="route"></ol>
+    <h3>Not running yet</h3>
+    <ul class="later" id="later"></ul>
+  </section>
+
+  <section class="quiet-part">
+    <div class="left-out">
+      <h2>Left out on purpose</h2>
+      <dl>
+        <div><dt>No streaks</dt><dd>Come back tomorrow or in March. Nothing runs out and nothing is lost.</dd></div>
+        <div><dt>No ranking</dt><dd>Nobody sees how far you are or how many tries it took.</dd></div>
+        <div><dt>No account</dt><dd>No name, no email address, no password. You open it and you are in the next lesson.</dd></div>
+        <div><dt>No endless road</dt><dd>Every stop ends with a page that says: this is a good place to get off.</dd></div>
+      </dl>
+    </div>
+    <div class="adults" id="adults">
+      <h2>For parents and teachers</h2>
+      <p>Code and progress stay in the browser on the device. They are not sent anywhere, and the pages load nothing from other companies.</p>
+      <p>On a shared computer, a learner can save a copy to a file, load it somewhere else, and delete everything from the device. All of that is in the settings.</p>
+      <p>Programs run closed off from the page and the network, and are stopped after two seconds.</p>
+      <p>Line 1 covers text, variables, numbers, conditions, loops and functions. It needs no knowledge from before, only reading in English and some typing.</p>
+    </div>
+  </section>
+
+  <section class="last">
+    <div id="big"></div>
+    <div class="last-row"><p>The next bus leaves when you do.</p><a class="btn big" id="start2" href="app/">Start at stop 1</a></div>
+  </section>
+</main>
+<footer>
+  <p>Omnibus. The town and its stops are made up.</p>
+  <p>Type: <a href="fonts/OFL-sofiasans.txt">Sofia Sans</a> and <a href="fonts/OFL-redhatmono.txt">Red Hat Mono</a>, under the Open Font License.</p>
+</footer>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

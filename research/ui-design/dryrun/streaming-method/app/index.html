@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-light="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamp Street</title>
+<meta name="description" content="Twelve small films and series in one house. The light stays on where you stopped.">
+<meta name="theme-color" content="#151c38">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/truculenta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="app.css">
+<script>try { const p = JSON.parse(localStorage.getItem('lamp-street.v1'))?.prefs?.light; document.documentElement.dataset.light = p === 'day' || p === 'night' ? p : matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'; } catch { /* the app sets it a moment later */ }</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip btn go" href="#main">Skip to the house</a>
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 1600 84" preserveAspectRatio="xMidYMax slice"><path d="M0 70h1600v14H0zM150 84V26h70v58zM142 20h86v10h-86zM166 6h12v16h-12zM192 0h12v22h-12zM980 84V38h108v46zM972 32h124v10H972zM992 16h14v18h-14zM1024 10h14v24h-14zM1056 16h14v18h-14zM1420 84V48h46v36zM1414 42h58v9h-58z"/><path d="M640 84V8M604 16h72M612 28h56M620 40h40M1290 84V22M1262 30h56M1270 42h40M560 76c22-26 40-26 60-6" fill="none" stroke-width="3.5"/></svg></div>
+<header class="roof">
+  <a class="plate" href="#/" aria-label="Lamp Street, home">Lamp Street <span>12</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12z"/><path class="cut" d="M7 11h4v4H7zM13 11h4v4h-4zM10 17h4v4h-4z"/></svg><span>Home</span></a>
+    <a href="#/search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.4 4.4 1.9-1.9-4.4-4.4A7.5 7.5 0 0 0 10.5 3m0 2.8a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4"/></svg><span>Search</span></a>
+    <a href="#/list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19l-7-5-7 5z"/></svg><span>My list</span></a>
+  </nav>
+  <button id="switch" role="switch" aria-checked="true" aria-label="Night light"><i></i></button>
+</header>
+<p id="no-memory" hidden>This browser does not let the house remember. Everything plays, but your place is lost when you close the tab.</p>
+<main id="main" tabindex="-1"><noscript><p style="padding:2rem">Lamp Street draws its shows with JavaScript. Please turn it on.</p></noscript></main>
+<div id="toast"></div>
+<p id="live" class="sr" role="status"></p>
+</body>
+</html>

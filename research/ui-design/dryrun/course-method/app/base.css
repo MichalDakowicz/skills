@@ -1,0 +1,80 @@
+/* Shared by the app and the landing page: faces, light, moths, buttons. */
+@font-face { font-family: Grenze; font-weight: 700; font-display: swap; src: url(../fonts/grenze-700-latin.woff2) format('woff2'); }
+@font-face { font-family: Grenze; font-weight: 700; font-display: swap; src: url(../fonts/grenze-700-latin-ext.woff2) format('woff2'); unicode-range: U+100-2BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Atkinson; font-weight: 200 800; font-display: swap; src: url(../fonts/atkinson-next-latin.woff2) format('woff2'); }
+@font-face { font-family: Atkinson; font-weight: 200 800; font-display: swap; src: url(../fonts/atkinson-next-latin-ext.woff2) format('woff2'); unicode-range: U+100-2BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: AtkinsonMono; font-weight: 200 800; font-display: swap; src: url(../fonts/atkinson-mono-latin.woff2) format('woff2'); }
+@font-face { font-family: AtkinsonMono; font-weight: 200 800; font-display: swap; src: url(../fonts/atkinson-mono-latin-ext.woff2) format('woff2'); unicode-range: U+100-2BA, U+1E00-1E9F, U+20A0-20C0; }
+
+:root {
+  --display: Grenze, 'Palatino Linotype', Georgia, serif;
+  --text: Atkinson, 'Segoe UI', system-ui, sans-serif;
+  --mono: AtkinsonMono, ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  /* room */
+  --room: oklch(.225 .032 118); --room-2: oklch(.285 .036 118); --room-line: oklch(.945 .022 108 / .16);
+  --on: oklch(.945 .022 108); --on-2: oklch(.77 .034 112);
+  --go: oklch(.77 .145 355); --on-go: oklch(.21 .04 350);
+  --lamp: oklch(.95 .085 98); --halo: oklch(.62 .085 108 / .5);
+  /* sheet */
+  --sheet: oklch(.968 .014 105); --sheet-2: oklch(.935 .022 106); --sheet-line: oklch(.24 .03 120 / .16);
+  --ink: oklch(.24 .03 120); --ink-2: oklch(.47 .03 118); --act: oklch(.50 .19 357); --on-act: oklch(.99 .006 100);
+  --hit: oklch(.90 .095 96);
+  --kw: oklch(.47 .17 357); --str: oklch(.45 .10 138); --num: oklch(.48 .11 62); --fn: oklch(.44 .085 225);
+  --glass: oklch(.945 .018 105);
+  color-scheme: dark;
+}
+[data-light=dark] {
+  --halo: transparent; --room: oklch(.195 .024 118);
+  --sheet: oklch(.255 .026 118); --sheet-2: oklch(.305 .03 118); --sheet-line: oklch(.93 .02 108 / .16);
+  --ink: oklch(.93 .02 108); --ink-2: oklch(.75 .03 112); --act: oklch(.77 .145 355); --on-act: oklch(.21 .04 350);
+  --hit: oklch(.40 .06 98);
+  --kw: oklch(.79 .13 355); --str: oklch(.84 .10 132); --num: oklch(.83 .11 78); --fn: oklch(.82 .07 215);
+  --glass: oklch(.36 .03 112);
+}
+[data-light=day] {
+  --room: oklch(.885 .036 122); --room-2: oklch(.93 .026 120); --room-line: oklch(.24 .035 122 / .2);
+  --on: oklch(.24 .035 122); --on-2: oklch(.42 .04 122); --go: oklch(.50 .19 357); --on-go: oklch(.99 .006 100);
+  --halo: oklch(.97 .03 110 / .9); --sheet: oklch(.985 .008 105); --sheet-2: oklch(.95 .018 108);
+  color-scheme: light;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--room); color: var(--on); font: 400 1.0625rem/1.55 var(--text); -webkit-text-size-adjust: 100%; scroll-padding-block: 5rem 7rem; }
+body { margin: 0; }
+h1, h2, h3 { font: 700 2rem/1 var(--display); letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+p, ul, ol, pre { margin: 0; }
+p, li { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
+code, pre { font-family: var(--mono); font-size: .94em; }
+i { font-style: normal; }
+::selection { background: oklch(.77 .145 355 / .4); }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; border-radius: 3px; }
+.paper :focus-visible { outline-color: var(--act); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.btn { font: 650 1.0625rem/1 var(--text); min-height: 46px; padding: 0 1.15em; border: 0; border-radius: 4px; background: var(--go); color: var(--on-go); display: inline-flex; align-items: center; justify-content: center; gap: .6em; cursor: pointer; text-decoration: none; white-space: nowrap; touch-action: manipulation; transition: transform .15s var(--ease), background-color .15s; }
+.paper .btn { background: var(--act); color: var(--on-act); }
+.btn:active { transform: scale(.97); transition-duration: .09s; }
+@media (hover: hover) { .btn:hover { background: color-mix(in oklab, var(--go), var(--on) 22%); transition-duration: 0s; } .paper .btn:hover { background: color-mix(in oklab, var(--act), var(--ink) 25%); } }
+.quiet { font: 550 1rem/1 var(--text); min-height: 44px; padding: 0 .7em; border: 0; background: none; color: inherit; display: inline-flex; align-items: center; gap: .5em; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in oklch, currentColor, transparent 60%); text-underline-offset: .28em; text-decoration-thickness: 1px; border-radius: 4px; white-space: nowrap; touch-action: manipulation; }
+@media (hover: hover) { .quiet:hover { text-decoration-color: currentColor; } }
+
+.k-kw { color: var(--kw); } .k-str { color: var(--str); } .k-num { color: var(--num); } .k-fn { color: var(--fn); } .k-com { color: var(--ink-2); }
+
+/* The hung sheet: sags a little between its two pegs, stitched along the hem. */
+.sheet { position: relative; color: var(--ink); background: radial-gradient(38rem 26rem at 88% -4rem, var(--lamp), transparent 72%), linear-gradient(97deg, transparent 0 11%, oklch(.24 .03 120 / .035) 13%, transparent 17% 57%, oklch(.24 .03 120 / .03) 60%, transparent 66%), var(--sheet);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 1 0Q50 16 99 0L100 0V10.2H0Z'/%3E%3C/svg%3E") top/100% 14px no-repeat, linear-gradient(#000 0 0) 0 13.5px/100% calc(100% - 13.5px) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 1 0Q50 16 99 0L100 0V10.2H0Z'/%3E%3C/svg%3E") top/100% 14px no-repeat, linear-gradient(#000 0 0) 0 13.5px/100% calc(100% - 13.5px) no-repeat; }
+[data-light=dark] .sheet, [data-light=day] .sheet { background-image: none; }
+.hung { position: relative; }
+.hung::before, .hung::after { content: ''; position: absolute; z-index: 2; top: -11px; width: 9px; height: 26px; border-radius: 2px 2px 3px 3px; background: linear-gradient(90deg, oklch(.70 .07 75), oklch(.58 .07 70)); }
+.hung::before { left: 1.4%; } .hung::after { right: 1.4%; }
+
+/* Moths */
+.moth { display: block; width: 100%; height: auto; overflow: visible; }
+.moth .wl, .moth .wr { transform-origin: 100px 70px; transform-box: view-box; }
+.flap .wl, .flap .wr { animation: flap .11s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.28); } }
+@media (prefers-reduced-motion: reduce) { .flap .wl, .flap .wr { animation: none; } .btn, .btn:active { transition: background-color .15s; transform: none; } }

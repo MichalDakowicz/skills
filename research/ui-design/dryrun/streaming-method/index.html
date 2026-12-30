@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-light="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamp Street: short shows, and the light stays on where you stopped</title>
+<meta name="description" content="A tiny streaming service with twelve films and series. Leave at any second and go on from there. No account.">
+<meta name="theme-color" content="#151c38">
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/truculenta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="landing.css">
+<script>try { const p = JSON.parse(localStorage.getItem('lamp-street.v1'))?.prefs?.light; document.documentElement.dataset.light = p === 'day' || p === 'night' ? p : matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'; } catch { /* landing.js sets it a moment later */ }</script>
+<script type="module" src="landing.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="moon"></span><svg viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice"><path d="M0 138h1600v12H0zM120 150V70h96v80zM108 60h120v13H108zM140 36h16v26h-16zM176 28h16v34h-16zM930 150V84h150v66zM918 74h174v13H918zM946 48h18v28h-18zM992 40h18v36h-18zM1038 48h18v28h-18zM1440 150V96h62v54zM1430 86h82v13h-82z"/><path d="M610 150V20M556 34h108M568 52h84M580 70h60M1290 150V46M1246 60h88M1258 78h64M470 142c34-46 66-46 100-10" fill="none" stroke-width="5"/></svg></div>
+<header class="roof"><a class="plate" href="./" aria-label="Lamp Street">Lamp Street <span>12</span></a><button class="quiet-btn" id="pause" aria-pressed="false">Pause the windows</button><a class="quiet-btn" href="app/">Open the app</a></header>
+<main>
+  <section class="hero">
+    <h1><span class="painted">Short shows.</span> <span class="claim">The light stays on where you stopped.</span></h1>
+    <div class="hero-text"><p>Lamp Street is a tiny streaming service for the last minutes of the day. Twelve films and series live in one house. Nothing runs longer than 2:14 at a stretch, and you can leave in the middle of any of it.</p>
+      <p class="acts"><a class="btn go" href="app/">Look inside</a><a class="btn bare" href="#leave">Try leaving first</a></p></div>
+    <div class="hero-wins" id="hero-wins"></div>
+  </section>
+
+  <section class="room" id="leave" aria-labelledby="leave-h">
+    <div class="room-win" id="demo"></div>
+    <div class="room-text"><p class="when" id="when" role="status">Tuesday, 23:10</p><h2 id="leave-h">Go to bed. It will wait.</h2>
+      <p id="demo-say">Salt Moon is playing. Get up in the middle of a sentence if you like.</p>
+      <div class="acts"><button class="btn go" id="demo-btn">Leave now</button><a class="btn" id="demo-go" href="app/#/watch/salt-moon/1" hidden>Go on in the app</a></div></div>
+  </section>
+
+  <section class="house" aria-labelledby="house-h">
+    <div class="house-top"><h2 id="house-h">This is all of it.</h2><p>Twelve windows, three floors, no second page. Nothing is hidden further to the right, and nothing moves to the top because somebody paid for it. Pick by the picture, or by how long you have.</p></div>
+    <div id="floors"></div>
+  </section>
+
+  <section class="stairs" aria-labelledby="stairs-h">
+    <h2 id="stairs-h">Some switches in this house do not work.</h2>
+    <p class="stairs-sub">Go ahead, try them.</p>
+    <ul class="switches" id="switches"></ul>
+    <p class="note">One does: <strong>Play the next episode by itself</strong>. It is off when you arrive, and it sits on the screen where an episode ends, so you can change your mind there.</p>
+  </section>
+
+  <section class="sill" aria-labelledby="sill-h">
+    <div class="sill-text"><h2 id="sill-h">In your hand, or on the desk.</h2>
+      <p>Held upright, the picture stays on top, the words sit under it in large type, and the buttons are where your thumb is. Nothing covers the film.</p>
+      <p>On a computer you never need the mouse. Arrows walk from window to window, Enter goes in, and the player keeps the keys you know.</p>
+      <p class="keys" aria-label="Player keys"><kbd>Space</kbd> play <kbd>Left</kbd> <kbd>Right</kbd> 10 seconds <kbd>C</kbd> captions <kbd>F</kbd> full screen <kbd>0</kbd> to <kbd>9</kbd> jump</p></div>
+    <img class="phone" src="shared/phone.webp" width="585" height="1266" alt="The Lamp Street player on a phone: the picture above, the caption in large type, the controls below." loading="lazy">
+    <img class="desk" src="shared/desk.webp" width="1280" height="800" alt="The Lamp Street player on a computer, with the seek bar and captions." loading="lazy">
+  </section>
+
+  <section class="street" aria-labelledby="street-h">
+    <a class="entrance" href="app/" aria-label="Come in: open the app"><span class="hall"></span><span class="leaf"><b>12</b><i></i></span></a>
+    <div class="street-text"><h2 id="street-h">The door is open.</h2>
+      <p class="acts"><a class="btn go" href="app/">Come in</a></p>
+      <dl><div><dt>What does it cost?</dt><dd>Nothing. This is a demonstration, not a business.</dd></div><div><dt>Do I need an account?</dt><dd>No. Your place and your list stay in this browser. Clear it and they are gone.</dd></div><div><dt>Is any of it real?</dt><dd>The player is. The shows, the people in the credits and every picture are invented and drawn by code while you watch.</dd></div></dl></div>
+  </section>
+</main>
+</body>
+</html>

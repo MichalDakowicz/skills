@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stop Press: notes that set themselves big</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A notes app to move to from Google Keep. A few words fill the whole note, a long note stays small. No account, works offline, kept on your device.">
+<meta name="theme-color" content="#ffa7b4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#721c36" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="site.css">
+<script src="look.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header id="hero" data-colour="pink">
+  <div class="top">
+    <span class="name fit"><span class="bill" data-bill="Stop Press" data-tall="1.1" data-most="1">Stop Press</span></span>
+    <a class="word" href="app/">Open the app</a>
+  </div>
+  <div class="shout fit"><h1 id="claim">Write it short.
+It sets itself big.</h1></div>
+  <form id="try">
+    <label class="off" for="mine">Write a note</label>
+    <input id="mine" autocomplete="off" placeholder="Type a note, watch it set" enterkeyhint="go">
+    <button class="do" type="submit" id="go">Open Stop Press</button>
+  </form>
+  <p class="lede">Stop Press is a notes app to move to from Google Keep. It opens ready to write. A few words fill the whole note; a long note stays small and readable. No account. Works offline after the first visit. Kept on your own device.</p>
+  <p id="oops" role="alert"></p>
+</header>
+
+<main>
+<section id="rule">
+  <h2>Four notes, one size of paper. You never pick a font.</h2>
+  <ul id="four"></ul>
+</section>
+
+<section id="shop" data-colour="canary">
+  <div class="say">
+    <div class="fit"><h2 data-bill="Tick it in the shop" data-tall=".9">Tick it in the shop</h2></div>
+    <p>Lists tick right on the wall, without opening the note. A ticked item stays where it is until your thumb stops, then it steps aside and what is left grows.</p>
+    <p>Next week it is still there. Start typing “cand” and the candles come back.</p>
+    <p class="small">Go on, this list works. It is only for show and forgets everything.</p>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="whole">
+  <h2>The whole app. The pink part is always blank, waiting for the next note.</h2>
+  <picture>
+    <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="app-phone-dark.png" width="780" height="1500">
+    <source media="(max-width: 760px)" srcset="app-phone.png" width="780" height="1500">
+    <source media="(prefers-color-scheme: dark)" srcset="app-dark.png" width="2160" height="1200">
+    <img src="app.png" width="2160" height="1200" loading="lazy" alt="Stop Press with example notes: a blank pink sheet on the left, a wall of notes on the right. Short notes such as “Oven is broken” fill their paper in heavy type.">
+  </picture>
+</section>
+
+<section id="brief">
+  <h2>In brief</h2>
+  <dl>
+    <div><dt>Nothing to choose first</dt><dd>No title, no “note or list?”. Start a line with a dash and it is a tick box, in the middle of any note.</dd></div>
+    <div><dt>Pinned means wider</dt><dd>A pinned note takes two columns. On a phone that is the whole screen, which is what a shopping list wants.</dd></div>
+    <div><dt>Find it by what you remember</dt><dd>The green one. The one with a list. The one you have not finished. Or half a word, with or without the accents.</dd></div>
+    <div><dt>Your fingers already know it</dt><dd>C to write, / to search, J and K to move, F to pin, E to archive, # to delete. Same as Keep. Z takes back what you just did.</dd></div>
+    <div><dt>Stays put</dt><dd>Changing an old note does not move it. The wall is only laid out again when you put something up.</dd></div>
+    <div><dt>Leaves when you do</dt><dd>One button saves everything as a file, another as plain text.</dd></div>
+  </dl>
+</section>
+
+<section id="corrections">
+  <h2>Corrections and clarifications</h2>
+  <div>
+    <p>Stop Press is not Google Keep. It has <b>no reminders, no shared lists, no pictures, no drawings and no voice notes.</b> If your week hangs on one of those, stay where you are.</p>
+    <p>Notes do <b>not travel between your devices.</b> The phone has its own and the laptop has its own. A backup file carries them across by hand.</p>
+    <p>“Kept on your device” cuts both ways. Clear the browser’s site data and the notes go with it. Safari may do that by itself after a week without a visit. Save a backup now and then.</p>
+    <p>Moving from Keep takes a detour: ask Google Takeout for your Keep notes, unzip the file, and bring the .json files in under Settings. Colours, pins, ticks and dates come along. Pictures, labels and reminders do not.</p>
+    <p>Every note on this page is made up. There is no party. There is no goat.</p>
+  </div>
+</section>
+
+<section id="end" data-colour="pink">
+  <div class="fit"><h2 data-bill="Right. Write it down." data-tall=".4">Right. Write it down.</h2></div>
+  <a class="do" href="app/">Open Stop Press</a>
+  <p>Set in Archivo by Omnibus-Type, under the Open Font License.</p>
+</section>
+</main>
+</body>
+</html>

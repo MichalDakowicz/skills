@@ -1,0 +1,40 @@
+/* S2 tokens + press / hover / focus */
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --t-press: 100ms; --t-fast: 150ms; --t-base: 220ms; --t-large: 320ms; --shift: 8px;
+}
+@media (prefers-reduced-motion: reduce) { :root { --shift: 0px; } }
+.btn { transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease; touch-action: manipulation; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background-color: #ffd84d; transition-duration: 0ms, 0ms; } }
+.btn:active { transform: scale(.97); transition-duration: var(--t-press); }
+.btn:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+
+/* S3 popover: enter + exit, origin from trigger side, exit faster */
+.pop { opacity: 0; transform: translateY(calc(var(--shift) * -1)) scale(.96); transform-origin: top left;
+  transition: opacity 120ms ease-in, transform 120ms ease-in, display 120ms allow-discrete, overlay 120ms allow-discrete; }
+.pop:popover-open { opacity: 1; transform: none;
+  transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out), display var(--t-base) allow-discrete, overlay var(--t-base) allow-discrete; }
+@starting-style { .pop:popover-open { opacity: 0; transform: translateY(calc(var(--shift) * -1)) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .pop, .pop:popover-open { scale: 1; transform: none; } }
+
+/* S6 height to auto, works everywhere */
+.acc > .body { display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows var(--t-base) var(--ease-out), visibility var(--t-base); }
+.acc > .body > div { overflow: hidden; min-height: 0; }
+.acc.open > .body { grid-template-rows: 1fr; visibility: visible; }
+
+/* S7 scroll-driven reveal: content is visible without support or with reduced motion */
+@keyframes reveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+/* S9 digits */
+.num { display: inline-flex; font-variant-numeric: tabular-nums; line-height: 1; }
+.num .d { height: 1em; overflow: hidden; }
+.num .r { display: flex; flex-direction: column; transition: transform 450ms var(--ease-out); }
+.num i { font-style: normal; height: 1em; }
+@media (prefers-reduced-motion: reduce) { .num .r { transition: none; } }

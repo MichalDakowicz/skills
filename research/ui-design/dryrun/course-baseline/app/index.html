@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnibus</title>
+<link rel="icon" href="../shared/icon.svg">
+<link rel="preload" href="../fonts/sofiaxcond.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../shared/theme.js"></script>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to the lesson</a>
+<header class="bar">
+  <a class="logo" href="../index.html" aria-label="Omnibus, home page">Omnibus</a>
+  <button class="bar-btn" id="open-map" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14" /><circle cx="5" cy="4" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="5" cy="16" r="2.2"/><path d="M10.5 4H18M10.5 10H18M10.5 16H18"/></svg><span id="map-label">Line map</span></button>
+  <button class="bar-btn" id="open-settings" type="button">Settings</button>
+</header>
+<p class="warn" id="warn" role="alert" hidden></p>
+
+<div class="shell">
+  <nav class="map" id="map" aria-label="Line map"></nav>
+  <main id="lesson" tabindex="-1">
+    <noscript><p class="warn">This course needs JavaScript. It is what you learn here, and it also runs your code.</p></noscript>
+    <div class="stage" id="stage" hidden>
+      <div class="top">
+        <p class="stop"><span id="stop-name"></span></p>
+        <h1 id="title" tabindex="-1"></h1>
+        <div class="prose" id="text"></div>
+      </div>
+      <section class="work" aria-label="Sign and code">
+        <div id="sign"></div>
+        <div class="card">
+          <div class="card-body">
+            <div id="editor"></div>
+            <pre class="still" id="still" tabindex="0" aria-label="Code to read"></pre>
+          </div>
+          <div class="keys" id="keys" role="group" aria-label="Characters for the code"></div>
+          <div class="tools" id="tools">
+            <button class="btn" id="run" type="button"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>Run</button>
+            <p class="tab-note" id="tab-note"><kbd>Ctrl</kbd> <kbd>Enter</kbd> runs. <kbd>Tab</kbd> indents; press <kbd>Esc</kbd> first to move on.</p>
+            <button class="link" id="reset" type="button">Start over</button>
+          </div>
+        </div>
+        <p class="undo" id="undo" hidden><span id="undo-text"></span> <button class="link" type="button" id="undo-btn">Bring my code back</button></p>
+        <div class="out" id="out" aria-live="polite"></div>
+      </section>
+      <div class="after" id="after"></div>
+    </div>
+    <div class="arrive" id="arrive" hidden></div>
+  </main>
+</div>
+
+<nav class="go" id="go" aria-label="Steps of this stop">
+  <button class="btn quiet" id="back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6"/></svg><span>Back</span></button>
+  <ol class="ticks" id="ticks"></ol>
+  <button class="btn" id="next" type="button">Continue</button>
+</nav>
+
+<dialog class="sheet" id="map-sheet" aria-label="Line map"><button class="link close" type="button">Close</button><div id="map-copy"></div></dialog>
+
+<dialog class="sheet" id="settings" aria-labelledby="set-h">
+  <button class="link close" type="button">Close</button>
+  <h2 id="set-h">Settings</h2>
+  <fieldset class="seg"><legend>Colours</legend>
+    <label><input type="radio" name="theme" value="auto"><span>Like my device</span></label>
+    <label><input type="radio" name="theme" value="day"><span>Day</span></label>
+    <label><input type="radio" name="theme" value="night"><span>Night</span></label>
+  </fieldset>
+  <h3>Your progress</h3>
+  <p>Your code and your finished steps are kept in this browser, on this device. They are not sent anywhere. To carry on somewhere else, save a copy and load it there.</p>
+  <div class="row"><button class="btn quiet" id="save-copy" type="button">Save a copy</button><button class="btn quiet" id="load-copy" type="button">Load a copy</button><input type="file" id="file" accept="application/json,.json" hidden></div>
+  <p class="note" id="copy-note" role="status"></p>
+  <h3>Shared computer?</h3>
+  <p>Delete everything you did here before someone else uses it.</p>
+  <div class="row"><button class="btn quiet danger" id="erase" type="button">Delete my progress</button></div>
+  <div class="row confirm" id="confirm" hidden><p>All your code and progress on this device will be gone. This cannot be undone.</p><button class="btn danger-full" id="erase-yes" type="button">Delete it all</button><button class="btn quiet" id="erase-no" type="button">Keep it</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

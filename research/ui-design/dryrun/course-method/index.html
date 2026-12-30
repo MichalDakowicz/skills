@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mothlight: learn JavaScript and get to know your bugs</title>
+<meta name="description" content="A free JavaScript course that runs in your browser. Short lessons, real exercises, and twelve moths that show you where your code broke and why.">
+<meta name="theme-color" content="#1d2011">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/grenze-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/base.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to the page</a>
+<header>
+  <a class="mark" href="#top"><span class="m" data-m="bracket"></span>Mothlight</a>
+  <nav aria-label="On this page"><a href="#moths">The moths</a><a href="#lesson">A lesson</a><a href="#course">The course</a></nav>
+  <a class="btn" href="app/">Open the course</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="words">
+    <h1><span>Learn to code.</span> <span>Meet your bugs.</span></h1>
+    <p>A free JavaScript course for complete beginners. When your code breaks, a moth lands on the line and tells you what happened.</p>
+    <p class="act"><a class="btn big" href="app/#/l/say/1">Start with lesson 1</a><span>No account. Nothing to install.</span></p>
+  </div>
+  <div class="hung try">
+    <div class="sheet paper">
+      <p class="ask" id="ask">This line is broken. Can you make it leave?</p>
+      <div id="ed" class="edwrap"></div>
+      <div class="told" id="told" role="status"></div>
+      <div class="go"><button class="btn" id="run" type="button">Run</button><span class="quietly" id="tip">Change the code, then run it.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="moths" id="moths">
+  <div class="intro"><h2>Twelve moths for the mistakes everybody makes</h2>
+  <p>Each has its mistake drawn on its wings, so after a while you know it before you have read a word. Pick one.</p></div>
+  <div class="cabinet paper">
+    <div class="picker" role="radiogroup" aria-label="Kinds of mistake" id="pick"></div>
+    <div class="shown" id="shown" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="lesson" id="lesson">
+  <h2>Read a little, guess, then write it yourself</h2>
+  <ol class="line">
+    <li class="hung"><div class="sheet paper"><h3>Read</h3><p>One idea at a time, with code you can change and run.</p><pre id="l1"></pre></div></li>
+    <li class="hung"><div class="sheet paper"><h3>Guess</h3><p>What will this print? A wrong guess teaches as much as a right one.</p><pre id="l2"></pre>
+      <div class="gs" id="gs" role="group" aria-label="What will this print?"><button type="button">10</button><button type="button">55</button></div><p id="gr" role="status"></p></div></li>
+    <li class="hung"><div class="sheet paper"><h3>Write</h3><p>Your code really runs, with other values too, so a typed-in answer does not pass.</p><pre id="l3"></pre>
+      <ul><li>At 3 it prints Take a coat</li><li>At 22 it prints No coat needed</li><li>At exactly 10 it prints No coat needed</li></ul></div></li>
+  </ol>
+  <p class="aside">Stuck? There are two or three hints for every exercise, and after them a solution. Nobody counts how often you look.</p>
+</section>
+
+<section class="course" id="course">
+  <div><h2>From one printed word to a program of your own</h2><p>Unit 1 is complete: eight lessons, 43 steps. The other four units are planned and not written yet.</p></div>
+  <ol id="lessons"></ol>
+</section>
+
+<section class="log">
+  <div class="page-log">
+    <p class="cap">A drawing of the page, not a photo</p>
+    <span class="taped" data-m="quiet"></span>
+    <p class="quote">First actual case of bug being found.</p>
+  </div>
+  <div class="tale"><h2>The first one was real</h2>
+    <p>In 1947 the people running the Harvard Mark II, a computer the size of a room, traced a fault to a moth stuck in a relay. They taped it into the logbook and wrote this line beside it.</p>
+    <p>Engineers had been saying “bug” since at least the 1870s. That is the joke in the word “actual”. The page is kept at the Smithsonian in Washington.</p></div>
+</section>
+
+<section class="never">
+  <h2>What is not in here</h2>
+  <ul>
+    <li><strong>No account.</strong> It never asks for a name, an email or an age. Your code stays in your browser.</li>
+    <li><strong>No streaks and no ranking.</strong> Come back tomorrow or in three weeks. You start where you stopped.</li>
+    <li><strong>No endless next.</strong> Every lesson ends with a place to stop.</li>
+  </ul>
+</section>
+
+<section class="last" id="last">
+  <span class="bulb" aria-hidden="true"></span>
+  <h2>Leave the light on.</h2>
+  <p>Something will land. That is how it starts.</p>
+  <a class="btn big" href="app/#/l/say/1">Start with lesson 1</a>
+  <div class="around" aria-hidden="true" id="around"></div>
+</section>
+</main>
+<footer><p>Mothlight. Fonts: Grenze, Atkinson Hyperlegible Next and Mono, under the SIL Open Font License.</p></footer>
+<script type="module" src="landing.js"></script>
+</body>
+</html>
