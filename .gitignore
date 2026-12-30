@@ -6,3 +6,5 @@ Thumbs.db
 *.original.md
 .claude/settings.local.json
 mods/*/.claude-plugin/types/
+research/**/_captures/
+.claude/worktrees/
