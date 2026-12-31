@@ -17,6 +17,10 @@
 
 - 2026-12-30: no invented twist or feature unless the user asks for one. The UI of the notes retest is what the skills should reach.
 
+- 2026-12-30: fewer and calmer colours. Alive, but for adults, not "for kids", unless the product is for children or the user asks for bright.
+
+- 2026-12-30: more animation, in the simple places too (tabs, switches, lists), short and never in the way.
+
 ## Decided by me
 - The dry run is built twice by the same model: once from the method, once from the bare request. Without the second one nobody can say what the method adds.
 - Local data only, sharing simulated and labelled: accounts are expensive and test nothing about design.

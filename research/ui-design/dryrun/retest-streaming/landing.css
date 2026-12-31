@@ -1,0 +1,99 @@
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+section { padding: clamp(3rem, 6.5vw, 8.5rem) var(--edge) }
+h2 { font-size: clamp(2.25rem, 1rem + 4.2vw, 7rem); letter-spacing: -.03em; line-height: 1 }
+p { text-wrap: pretty }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem }
+.btn.main { min-height: 3.75rem; padding-inline: 1.9rem; font-size: 1.1875rem }
+.btn.second { min-height: 3.75rem }
+/* the one deep ground of the page: the night of the hand-painted prints */
+.open { background: var(--night); color: oklch(.96 .008 90); color-scheme: dark; --glow: var(--lamp) }
+
+.open { padding-top: 0; padding-bottom: 0; display: flex; flex-direction: column; gap: clamp(1rem, 2vw, 2.5rem) }
+.open header { display: flex; justify-content: space-between; align-items: center; min-height: 4.5rem }
+.open nav { display: flex; gap: .25rem }
+.open nav a { font-weight: 600; min-height: 2.75rem; display: inline-flex; align-items: center; padding: 0 .75rem }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 6rem); align-items: end }
+.open h1 { font-size: clamp(3rem, .6rem + 8.1vw, 14rem); line-height: .93; letter-spacing: -.045em }
+.say { display: grid; gap: 1.25rem; padding-bottom: .5vw }
+.say p { font-size: clamp(1.125rem, .95rem + .55vw, 1.75rem); line-height: 1.4; font-weight: 550; max-width: 30em }
+.screening { display: grid; grid-template-columns: minmax(0, 1fr) clamp(7rem, 11vw, 18rem); gap: clamp(.5rem, .8vw, 1.25rem); margin-inline: calc(var(--edge) * -1) 0; align-items: stretch }
+.screen { position: relative; aspect-ratio: 21 / 9; background: #000; overflow: hidden }
+.screen img, .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.05 }
+.screen video { opacity: 0; transition: opacity 250ms }
+.screen video[data-on] { opacity: 1 }
+.screen .round { position: absolute; right: 1rem; bottom: 1rem; background: oklch(.15 .02 252 / .85); color: #fff }
+.reelstrip { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / 1fr 1fr; gap: inherit; padding-bottom: clamp(.5rem, .8vw, 1.25rem) }
+.reelstrip button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: pointer; position: relative; background: #000; min-height: 0 }
+.reelstrip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.reelstrip { position: relative }
+.reelstrip .marker { background: none; border-radius: 8px; box-shadow: 0 0 0 3px var(--night), 0 0 0 6px #fff; z-index: 1 }
+.reelstrip button { transition: scale 120ms var(--out) }
+:is(.reelstrip button, .wall a, .hits a, .plain a):active { scale: .98 }
+.frame img, .reelstrip img { transition: scale 260ms var(--out) }
+.wall a, .hits a { transition: scale 120ms var(--out) }
+@media (hover: hover) { :is(.wall a, .hits a, .reelstrip button):hover img { scale: 1.09 } }
+/* the opening: the round shutter of a silent film. The words are there at once. */
+.screen { animation: iris 650ms cubic-bezier(.3, 0, .2, 1) backwards }
+@keyframes iris { from { clip-path: circle(0 at 50% 50%) } to { clip-path: circle(75% at 50% 50%) } }
+@media (prefers-reduced-motion: reduce) { .screen { animation-name: soft } }
+@keyframes soft { from { opacity: 0 } }
+
+.frame { display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--raised) }
+.frame img { width: 100%; height: 100%; object-fit: cover; scale: 1.05 }
+.wall a, .hits a { text-decoration: none; display: block }
+.wall b, .hits b { display: block; margin-top: .6rem; font-weight: 650; line-height: 1.25 }
+.meta { font-size: .9375rem; font-variant-numeric: tabular-nums; color: var(--quiet) }
+.len { color: var(--ink); font-weight: 700; margin-right: .5rem }
+.wall a:hover b, .hits a:hover b { text-decoration: underline; text-decoration-thickness: 1px }
+
+.films > p { font-size: clamp(1.125rem, 1rem + .5vw, 1.625rem); margin: 1rem 0 2.5rem; color: var(--quiet) }
+.films .wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem 1rem }
+@media (min-width: 130rem) { .films .wall { grid-template-columns: repeat(9, minmax(0, 1fr)) } }
+
+.find { background: var(--raised); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 8rem); align-items: center }
+.find h2 + p { font-size: clamp(1.125rem, 1rem + .4vw, 1.5rem); margin: 1.25rem 0 1.75rem; max-width: 32em }
+.find label { font-weight: 650; display: block; margin-bottom: .5rem }
+.find input { width: 100%; height: clamp(4rem, 5vw, 6.5rem); border: 2.5px solid var(--ink); border-radius: 99px; background: none; padding: 0 1.75rem; font: 400 clamp(1.5rem, 1rem + 1.6vw, 3rem)/1 var(--display) }
+.hits { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; min-height: 26vw; align-content: center }
+.hits a:only-child { grid-column: 1 / -1 }
+
+.stop { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 7rem); align-items: center; padding-left: 0; padding-block: 0; }
+.stop > div:last-child { padding-block: 3rem }
+.stop .pic { position: relative; align-self: stretch; min-height: clamp(20rem, 42vw, 74rem) }
+.stop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40% }
+.stop .bar-t { position: absolute; inset: auto 0 0; height: 10px; background: oklch(.15 .02 252 / .75) }
+.stop .bar-t i { display: block; height: 100%; width: 38%; background: var(--lamp) }
+.stop p { font-size: clamp(1.125rem, 1rem + .4vw, 1.5rem); margin-top: 1.1rem; max-width: 32em }
+.stop .btn { margin-top: 1.75rem }
+
+.plain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(1.5rem, 4vw, 6rem) }
+.plain h2 { font-size: clamp(2rem, 1rem + 2.6vw, 4.5rem) }
+.plain img { width: 100%; height: auto; border-radius: 8px; margin: 1.5rem 0 .6rem }
+.plain dl { align-self: center }
+.plain dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: .25rem 2rem; padding: 1.25rem 0; border-top: 1.5px solid var(--line) }
+.plain dt { font-weight: 700; font-size: clamp(1.0625rem, 1rem + .3vw, 1.375rem) }
+.plain dd { font-size: clamp(1.0625rem, 1rem + .3vw, 1.375rem); max-width: 38em }
+
+.close { padding-bottom: 1.25rem; color-scheme: dark; --glow: var(--lamp); background: oklch(.155 .018 252); color: oklch(.95 .006 250) }
+.close h2 { font-size: 12.4vw; white-space: nowrap; line-height: .95; letter-spacing: -.045em; margin-bottom: clamp(1.5rem, 3vw, 4rem) }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: clamp(3rem, 7vw, 8rem) }
+footer a { min-height: 2.75rem; display: inline-flex; align-items: center }
+
+@media (max-width: 60rem) {
+  .pitch { grid-template-columns: 1fr }
+  .screening { grid-template-columns: 1fr; margin-inline: calc(var(--edge) * -1) }
+  .screen { aspect-ratio: 16 / 10 }
+  .reelstrip { grid-template: auto / repeat(8, minmax(4.5rem, 1fr)); overflow-x: auto; padding: 5px var(--edge) 1rem; scrollbar-width: none }
+  .reelstrip button { aspect-ratio: 4 / 3 }
+  .films .wall { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .find, .stop, .plain { grid-template-columns: 1fr }
+  .stop { padding: 0 }
+  .stop > div:last-child { padding: 0 var(--edge) 3rem }
+  .stop .pic { min-height: 0; aspect-ratio: 16 / 10 }
+}
+@media (max-width: 40rem) {
+  .films .wall { grid-template-columns: 1fr 1fr }
+  .plain dl > div { grid-template-columns: 1fr }
+  .open .acts .btn { flex: 1 1 100% }
+}

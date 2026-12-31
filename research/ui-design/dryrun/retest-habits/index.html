@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redletter - the habit tracker that won’t tell you off</title>
+<meta name="description" content="Tick off what you did today, and yesterday if you fell asleep. A free habit tracker in your browser, without an account.">
+<meta property="og:title" content="Redletter, the habit tracker that won’t tell you off">
+<meta property="og:description" content="Tick off what you did today, and yesterday if you fell asleep. Free, without an account.">
+<meta property="og:image" content="share.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = JSON.parse(localStorage.getItem('redletter')).prefs.theme; if (t !== 'system') document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Redletter</a><a class="btn" href="app/">Open the app</a></header>
+<main>
+  <section class="hero">
+    <div class="say">
+      <h1>The habit tracker that won’t tell you off</h1>
+      <p>Tick off what you did today, and yesterday if you fell asleep. That’s all it wants from your evening.</p>
+      <p class="acts"><a class="btn main" href="app/">Tick off your first day</a><a class="more" href="app/?demo">See a year of sample data</a></p>
+    </div>
+    <div class="board" id="try" aria-label="The app, with sample habits. You can tick them." role="group"></div>
+  </section>
+
+  <section class="yesterday">
+    <h2>Fell asleep? Yesterday is right next to today.</h2>
+    <div>
+      <div class="board one" id="late" role="group" aria-label="One habit. Yesterday is still open."></div>
+      <p>One tap for last night, one for tonight. And the day lasts until three in the morning, so a tick at half past twelve lands on the evening it belongs to.</p>
+    </div>
+  </section>
+
+  <section class="often">
+    <h2>Not everything is every day.</h2>
+    <dl id="often"></dl>
+  </section>
+
+  <section class="missed bleed">
+    <div class="in">
+      <div><h2>A missed day is just a number.</h2>
+        <p>Days you did it are filled in. The others stay what they were: a date. No broken streak in flames, no sad face, no “you were doing so well”.</p>
+        <p>Ill, or on holiday? Mark a day off, or pause the habit. Neither counts against you.</p></div>
+      <figure><div class="month-frame" id="missed"></div><figcaption id="missed-says" role="status"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="terms">
+    <h2>What it costs, and what it can’t do.</h2>
+    <div class="cols">
+      <div><h3>Free, and yours</h3><ul>
+        <li>No price, no account, no advertising.</li>
+        <li>Your habits are stored in your browser and sent nowhere.</li>
+        <li>Save a copy as a file or a spreadsheet whenever you like.</li>
+        <li>Once you have opened it, it works without a connection.</li></ul></div>
+      <div><h3>Know before you start</h3><ul>
+        <li>It doesn’t sync. Phone and laptop each keep their own list.</li>
+        <li>If you clear your browser’s data, the list goes too, unless you saved a copy.</li>
+        <li>It can’t wake your phone. It gives you a calendar file, and your calendar does the reminding.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div id="date"></div>
+    <div><h2 id="ask">So, what did you do today?</h2><a class="btn main" href="app/">Tick off your first day</a></div>
+  </section>
+</main>
+<footer><span class="brand">Redletter</span><p>Set in <a href="fonts/OFL-abril-fatface.txt">Abril Fatface</a> by TypeTogether and <a href="fonts/OFL-libre-franklin.txt">Libre Franklin</a>, both under the SIL Open Font License.</p></footer>
+<noscript><style>.board, figure, #often, #date { display: none }</style></noscript>
+<script type="module" src="page.js"></script>
+</body>
+</html>

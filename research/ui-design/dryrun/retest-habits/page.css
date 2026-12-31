@@ -1,0 +1,66 @@
+body { display: grid; grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 84rem) minmax(1.25rem, 1fr); overflow-x: clip }
+body > * { grid-column: 2 } main { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid } main > * { grid-column: 2 } main > .bleed { grid-column: 1 / -1 }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 }
+.top .brand { font-size: 1.75rem; padding: .5rem 0 }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance }
+h1 { font-size: clamp(3rem, 1.1rem + 7.3vw, 11rem); line-height: .92; letter-spacing: -.035em }
+h2 { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 5rem); line-height: 1; letter-spacing: -.025em }
+h3 { font-size: 1.125rem; font-weight: 700 }
+.say p, .yesterday p, .missed p { font-size: clamp(1.125rem, 1rem + .4vw, 1.5rem); line-height: 1.45; max-width: 32em; text-wrap: pretty }
+main > section { padding-block: clamp(4rem, 8vw, 9rem) }
+
+main > .hero { display: grid; gap: 2rem clamp(2.5rem, 5vw, 6rem); padding-top: 1rem; align-items: center }
+.say p { margin-top: 1.6rem }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center }
+.btn.main { min-height: 56px; padding-inline: 1.5rem; font-size: 1.125rem }
+.more { padding: .7rem 0; font-size: 1.0625rem; transition: text-decoration-thickness var(--short) } .more:hover { text-decoration-thickness: 2px }
+.board { background: var(--raised); border-radius: 12px; padding: 1.1rem 1.25rem 1.25rem; box-shadow: 0 0 0 1px var(--line) }
+.board .sheet { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem; align-content: end; border-top: 4px solid; padding-top: .9rem; margin-bottom: 1.25rem }
+.board .num { grid-row: 1 / 5; font-size: 8.25rem; align-self: end } .board .wd { border: 0; padding: 0; font-size: 1.5rem } .board .mo { border: 0; padding: 0; font-weight: 400; color: var(--quiet) }
+.board .left { font-size: 1.375rem; margin-top: .5rem; min-height: 2.3em }
+.board .row { z-index: 0 }
+
+.yesterday > div { display: grid; gap: 1.5rem }
+main > .yesterday { display: grid; gap: 2rem clamp(2.5rem, 6vw, 7rem); border-top: 4px solid; padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 8vw, 9rem) }
+
+.often dl { margin-top: clamp(2rem, 4vw, 4rem) }
+.often dl > div { display: grid; gap: .25rem 3rem; border-top: 1px solid var(--line); padding: 1.25rem 0 .75rem }
+.often dl > div:last-child { border-bottom: 1px solid var(--line) }
+.often dt { font: clamp(1.5rem, 1.2rem + 1vw, 2.5rem)/1.1 var(--display); text-wrap: balance }
+main > .often { padding-top: 0 }
+.often .board { background: none; box-shadow: none; padding: 0 } .often .board h2 { display: none } .often .list .row { border: 0 !important }
+
+.missed { color-scheme: dark; background: var(--deep); color: var(--ink); --ink: oklch(.96 .012 40); --quiet: oklch(.82 .035 35); --mark: oklch(.44 .09 25); --edge: oklch(.68 .05 27); --red-fill: oklch(.57 .2 27); --ground: var(--deep) }
+.missed .in { max-width: 86.5rem; margin: auto; padding-inline: 1.25rem; display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 7rem); align-items: center }
+.missed p { margin-top: 1.25rem; color: var(--quiet) }
+.month-frame h3 { font: 1.75rem/1 var(--display); border-top: 4px solid; padding: .8rem 0 1rem }
+.missed .month button { font-size: clamp(1.4rem, 1rem + 1.2vw, 2.4rem) } .missed .month button:disabled { font-size: 1.1rem; opacity: .75 }
+.missed .month > span { color: var(--quiet) }
+.missed .month [aria-pressed]:not(:focus-visible) { outline-color: transparent } .missed .month button[aria-pressed]:focus-visible { outline: 3px solid var(--ink) }
+figcaption { color: var(--quiet); margin-top: 1rem; font-variant-numeric: tabular-nums }
+
+.cols { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 7rem); margin-top: clamp(2rem, 4vw, 4rem) }
+.cols h3 { border-top: 4px solid; padding: .9rem 0 .5rem; font-size: 1.25rem }
+.cols li { border-top: 1px solid var(--line); padding: .85rem 0; font-size: 1.125rem; line-height: 1.4 }
+
+main > .end { display: grid; gap: 1.5rem 3rem; border-top: 4px solid; padding-block: 1.5rem 3rem; align-items: end }
+.big { font: min(68vw, 21rem)/.8 var(--display); letter-spacing: -.045em; margin-left: -.03em; padding: .04em 0 }
+.end .btn { margin-top: 1.75rem }
+footer { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--quiet); font-size: .9375rem }
+footer .brand { color: var(--ink) } footer a { display: inline-block; padding: .3rem 0 }
+
+@media (min-width: 640px) { .board .num { font-size: 11.5rem } .board .wd { font-size: 2.25rem } .board .left { font-size: 1.75rem } .board { padding: 1.5rem 1.75rem 1.75rem } }
+@media (min-width: 1000px) {
+  main > .hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(calc(100vh - 6rem), 62rem); padding-block: 1rem 4rem }
+  .yesterday { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .yesterday h2 { grid-row: span 1 }
+  .often dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; padding-block: 1rem }
+  .missed .in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  main > .end { grid-template-columns: auto minmax(0, 1fr); padding-block: 2rem 4rem } .big { font-size: 34rem } .end h2 { font-size: clamp(3rem, 5.4vw, 7rem) }
+}
+@media (min-width: 1000px) and (max-width: 1500px) { .big { font-size: 36vw } }
+@media (min-width: 1200px) { #try .num { font-size: 17rem } #try .wd { font-size: 2.75rem; margin-top: .3rem } #try .left { font-size: 2.125rem } .say p { margin-top: 2.25rem } }
+@media (min-width: 1800px) { #try .num { font-size: 21rem } #try .wd { font-size: 3.5rem } #try .left { font-size: 2.6rem } body { grid-template-columns: minmax(2rem, 1fr) minmax(0, 112rem) minmax(2rem, 1fr); font-size: 1.125rem } .missed .in { max-width: 116rem; padding-inline: 2rem } .board { --t: 52px; --now: 76px } .board .row { min-height: 78px } .board .name b { font-size: 1.25rem } .board .name small, .board .heads { font-size: 1rem } .board .num { font-size: 15rem } .board .wd { font-size: 3rem } .board .left { font-size: 2.25rem } }
+/* the opening: the date is printed */
+#try .num span:first-child { animation: print var(--print) cubic-bezier(.5, 0, .2, 1) }
+@keyframes print { from { clip-path: inset(0 0 100% 0) } }

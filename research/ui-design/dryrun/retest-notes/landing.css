@@ -1,0 +1,46 @@
+:root { --pad: clamp(1.1rem, 4.2vw, 6rem) }
+html { scroll-behavior: smooth } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { font-size: clamp(1.06rem, 1rem + .28vw, 1.35rem); overflow-x: clip }
+h1, h2, .stairs ul { font-family: var(--display); font-weight: 400; letter-spacing: -.005em; text-wrap: balance }
+h2 { font-size: clamp(2.3rem, 1.4rem + 3.5vw, 6rem); line-height: 1.04 }
+section, .hero, footer { padding-inline: var(--pad) }
+.btn { font-size: 1.05rem; min-height: 48px; padding: .6rem 1.35rem }
+.lead { max-width: 38em; margin-top: 1rem }
+.center { text-align: center; margin-top: 1.5rem }
+
+.hero { --logo-comma: oklch(.47 .17 5); background: var(--pink); color: var(--on-pink); padding-bottom: clamp(2.5rem, 5vw, 6rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.4rem, 2.4vw, 3.5rem) clamp(2rem, 5vw, 7rem) }
+.hero :focus-visible { outline-color: var(--on-pink) }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; padding-block: 1rem 0 } .bar .logo { margin-right: auto; font-size: clamp(1.9rem, 1.6rem + .8vw, 2.8rem) } .bar .btn { background: none; box-shadow: inset 0 0 0 2px var(--on-pink) } .bar .plain { font-weight: 600; text-underline-offset: 4px; padding: .6rem 0 }
+h1 { grid-column: 1 / -1; font-size: clamp(2.1rem, 11.5vw, 6.4rem); line-height: 1.06; margin: 0; text-wrap: wrap }
+@media (min-width: 900px) { h1 { font-size: calc(.2rem + 8.7vw) } } @media (max-width: 899px) { h1 br { display: none } }
+h1 span { background: linear-gradient(#fff, #fff) no-repeat 0 84% / 100% .17em; box-decoration-break: clone; -webkit-box-decoration-break: clone } @media (min-width: 900px) { h1 span { white-space: nowrap } }
+.say-it { align-self: start } .say-it p:first-child { max-width: 30em } .do { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.5rem } .hero .btn.main, .stairs .btn.main { font-size: 1.15rem; min-height: 58px; padding: .8rem 1.8rem } .hero .btn.main { background: var(--on-pink); color: #fff } .second { font-weight: 600; text-underline-offset: 4px; padding: .5rem 0 }
+
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--raised); color: var(--ink); border-radius: 22px; overflow: hidden; font-size: 1.05em; min-height: 16.5em; align-self: start } .try :focus-visible { outline-color: var(--ink) }
+.try > div { padding: clamp(1.1rem, 1.8vw, 2.2rem); min-width: 0 } .try .paper { display: flex; flex-direction: column; gap: .8rem; background: var(--raised) } .try .paper .hl { flex: 1; line-height: 1.75 } .paper:has(textarea:focus) { box-shadow: inset 0 0 0 3px var(--ink); border-radius: 22px 0 0 22px }
+.try .who { background: var(--hover) } .try .label { font-size: .92rem; font-weight: 600; color: var(--quiet) }
+.offer { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px 4px 10px; border: 0; border-radius: 99px; background: var(--pink); color: var(--on-pink); align-self: start; font-size: 1rem }
+.tabs { display: flex; flex-wrap: wrap; gap: .1em .5em; font: 400 1.45em/1.3 var(--display) } .tabs button { font: inherit; border: 0; padding: .2em .1em; background: linear-gradient(var(--pink), var(--pink)) no-repeat 0 88% / 100% .12em; border-radius: 4px } .tabs button[aria-pressed="true"] { background-size: 100% 100%; color: var(--on-pink); padding-inline: .3em } .tabs sup { font: 700 .5em/1 var(--text); vertical-align: .8em; margin-left: .15em }
+.who .kicker { margin-top: 1rem; font-size: .92rem; font-weight: 600; color: var(--quiet) } .who .name { font: 400 clamp(3rem, 1.6rem + 3.4vw, 6.5rem)/1.05 var(--display); overflow-wrap: anywhere } .who .name b { font-weight: inherit } .who .name span { color: var(--pink-text) }
+.who .say { list-style: none; margin-top: .6rem } .who .say label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: .8rem; padding: .65rem 0; border-top: 1px solid var(--line); cursor: pointer; line-height: 1.35; overflow-wrap: anywhere } .who .said label { text-decoration: line-through; color: var(--quiet) }
+.who input { appearance: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--edge); border-radius: 50%; background: var(--raised); cursor: pointer } .who input:checked { border-color: var(--ink); background: radial-gradient(var(--ink) 52%, transparent 56%) }
+
+.whole { padding-block: clamp(4rem, 8vw, 9rem) clamp(3rem, 6vw, 7rem); background: light-dark(#fff, oklch(.16 .025 165)) }
+.window { margin-top: clamp(1.8rem, 3vw, 3.5rem); border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--line), var(--shadow); background: var(--ground) } .window iframe { display: block; width: 100%; height: clamp(600px, 52vw, 1080px); border: 0 }
+.window .wall { columns: 2; column-gap: 8px; padding: 12px } .window .cut { max-height: 620px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent) } .window .wall .card { position: relative; break-inside: avoid; margin-bottom: 8px; width: 100% } .window .wall .card:has(.card-pic) { padding-top: 14px }
+
+.ways { padding-block: clamp(4rem, 7vw, 8rem); background: var(--hover) }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.6vw, 3rem); margin-top: clamp(1.8rem, 3vw, 3.5rem) } .way { display: grid; grid-template-rows: auto 1fr auto; gap: .8rem } .way h3 { margin: 0; font: 700 1.25em/1.2 var(--text) } .way .slip { background: var(--raised); border-radius: 18px; padding: 1.2rem 1.3rem; box-shadow: inset 0 0 0 1.5px var(--edge); min-height: 9.4em; line-height: 1.7 } .way .slip:focus-within { box-shadow: inset 0 0 0 3px var(--ink) } .way .ed-title { font-weight: 700; margin-bottom: .2rem } .way .result b { background: var(--pink); color: var(--on-pink); border-radius: 5px; padding: 0 .3em }
+
+.facts { padding-block: clamp(4rem, 7vw, 8rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 8vw, 11rem) } .facts h2 { font-size: clamp(2.1rem, 1.3rem + 2.5vw, 4.4rem) } .facts > div > * + * { margin-top: 1.3rem } .facts li + li { margin-top: .9rem } .facts ol { padding-left: 1.4em } .facts ol li::marker { font-weight: 700 } .facts ul { list-style: none } .facts li { max-width: 34em } .facts p { max-width: 34em }
+
+.stairs { background: var(--green); color: var(--on-green); padding-block: clamp(4.5rem, 9vw, 10rem) } .stairs h2 { font-size: clamp(2.4rem, .3rem + 11.4vw, 21rem) } .stairs :focus-visible { outline-color: var(--on-green) }
+.stairs ul { list-style: none; margin: clamp(2rem, 4vw, 5rem) 0; font-size: clamp(1.7rem, 1rem + 2.6vw, 4.6rem); line-height: 1.15; letter-spacing: 0; color: var(--pink) } .stairs li { margin-left: calc(var(--i) * clamp(1.1rem, 15.5vw, 26rem) * var(--k, 1)); border-top: 3px solid; padding: .18em 0 .5em; width: fit-content; min-width: clamp(8rem, 26vw, 36rem) } .stairs li:nth-child(1) { --i: 0 } .stairs li:nth-child(2) { --i: 1 } .stairs li:nth-child(3) { --i: 2 } .stairs li:nth-child(4) { --i: 3 }
+.stairs p { font-size: 1.2em; margin-bottom: 1.2rem } @media (min-width: 900px) { .stairs .end { margin-left: calc(3 * clamp(1.1rem, 15.5vw, 26rem)) } } .stairs .btn.main { background: var(--pink); color: var(--on-pink) }
+footer { --logo-comma: var(--pink); background: var(--green); color: var(--on-green); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.4rem 2rem; border-top: 1px solid oklch(.45 .06 165); font-size: .95rem } footer :focus-visible { outline-color: var(--on-green) } footer a { text-underline-offset: 3px }
+
+@media (max-width: 899px) {
+  .hero { grid-template-columns: minmax(0, 1fr) } .try { grid-template-columns: minmax(0, 1fr) } .paper:has(textarea:focus) { border-radius: 22px 22px 0 0 }
+  .three, .facts { grid-template-columns: minmax(0, 1fr) } .facts { gap: 4rem } .way .slip { min-height: 6.4em } .three { gap: 2.2rem }
+}
+@media (max-width: 599px) { .bar .plain { display: none } .bar { padding-top: .7rem; gap: 1rem } .bar .btn { min-height: 44px; font-size: 1rem; padding: .4rem 1rem } .hero .btn.main { width: 100% } .do { margin-top: 1.1rem } .stairs li { --k: .75 } .hero { gap: 1.2rem } }

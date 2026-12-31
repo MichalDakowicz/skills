@@ -1,0 +1,238 @@
+body { min-height: 100dvh; padding-bottom: 2rem; overflow-x: clip }
+body.watching { overflow: hidden }
+.skip { position: absolute; left: 1rem; top: -9rem; background: var(--ink); color: var(--ground); padding: .75rem 1rem; z-index: 9; border-radius: 8px }
+.skip:not(:focus) { clip-path: inset(50%) }
+.skip:focus { top: 1rem }
+.head { display: flex; align-items: center; gap: .25rem 1rem; padding: .75rem var(--edge); position: sticky; top: 0; z-index: 5; background: var(--ground) }
+.head nav { display: flex; gap: .25rem; margin-left: .75rem }
+.head nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: 99px; text-decoration: none; font-weight: 600; color: var(--quiet) }
+.head nav .i { display: none }
+.head nav a { transition: color 200ms }
+.head nav a[aria-current] { color: var(--ink) }
+.head nav .marker { background: var(--raised) }
+.find { position: relative; margin-left: auto; width: min(19rem, 32vw) }
+.find input { width: 100%; height: 2.75rem; border-radius: 99px; border: 1.5px solid var(--line); background: none; padding: 0 1rem 0 2.7rem }
+.find input::placeholder { color: var(--quiet); opacity: 1 }
+.find .i { position: absolute; left: .85rem; top: .7rem; pointer-events: none; color: var(--quiet) }
+.head > .round + .round { margin-left: -.75rem }
+.warn { margin: 0 var(--edge) .75rem; padding: .75rem 1rem; background: var(--raised); border-radius: 8px }
+main { padding-inline: var(--edge); min-height: 70vh }
+main > h1, .narrow h1 { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 4rem); margin: 1rem 0 1.25rem }
+h2 { font-size: clamp(1.375rem, 1.2rem + .5vw, 1.875rem) }
+
+/* films */
+:root { --cols: 2.25 }
+@media (min-width: 40rem) { :root { --cols: 4 } }
+@media (min-width: 64rem) { :root { --cols: 5 } }
+@media (min-width: 80rem) { :root { --cols: 6 } }
+@media (min-width: 105rem) { :root { --cols: 8 } }
+.row { margin-top: 2.25rem }
+.row-head { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; margin-bottom: .4rem }
+.arrows .round:disabled { opacity: .3 }
+.rail { --g: 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols)); gap: var(--g); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 4px; margin: -4px; scroll-padding: 4px }
+.rail::-webkit-scrollbar { display: none }
+.rail > * { scroll-snap-align: start }
+.wall { --g: 1rem; display: grid; grid-template-columns: repeat(round(down, var(--cols), 1), minmax(0, 1fr)); gap: 1.75rem var(--g) }
+.card { position: relative; min-width: 0; align-self: start; container-type: inline-size }
+.card > a { display: block; text-decoration: none }
+.card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .6rem; font-weight: 650; line-height: 1.25; padding-right: 2.4rem }
+.frame { display: block; position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--raised) }
+.frame img, .frame video, .poster img { width: 100%; height: 100%; object-fit: cover; scale: 1.05 }   /* old prints have dark edges */
+.frame video { position: absolute; inset: 0; opacity: 0; transition: opacity 200ms }
+.frame video[data-on] { opacity: 1 }
+.frame img, .poster img { transition: scale 260ms var(--out) }
+.card > a { transition: scale 120ms var(--out) }
+.card > a:active { scale: .985 }
+@media (hover: hover) { :is(.card > a, .eps li > a, .poster, .more button):hover img { scale: 1.09 } }
+.card > a:focus-visible { outline: none }
+.card > a:focus-visible .frame { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px }
+@media (hover: hover) { .card > a:hover b { text-decoration: underline; text-decoration-thickness: 1px } }
+.meta { display: flex; flex-wrap: wrap; gap: 0 .75rem; color: var(--quiet); font-size: .9375rem; font-variant-numeric: tabular-nums; margin-top: .1rem }
+.len { color: var(--ink); font-weight: 700 }
+.seen { display: inline-flex; align-items: center; gap: .2rem; color: var(--ink); font-weight: 600 }
+.seen .i { width: 1.05rem; height: 1.05rem; stroke-width: 2.6 }
+.card > .round { position: absolute; right: 0; top: calc(75cqi + .35rem); width: 2.1rem; height: 2.1rem }
+.card > .round::after { content: ""; position: absolute; inset: -5px }
+.card > .round .i { width: 1.3rem; height: 1.3rem }
+.card.open > .round { top: calc(75cqi + 1rem) }
+:is(.card, .acts) > .round[aria-pressed="true"] { color: var(--ground); background: var(--ink) }
+.bar-t { display: block; height: 5px; border-radius: 9px; background: var(--raised); margin-top: .5rem; overflow: hidden }
+.bar-t i { display: block; height: 100%; background: var(--glow); border-radius: 9px }
+.go-on { position: absolute; left: .5rem; bottom: .5rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--lamp); color: var(--on-lamp) }
+.end { margin: 3rem 0 1rem; font-size: 1.125rem }
+
+.filters { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem }
+.chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--line); text-decoration: none; font-weight: 600; cursor: pointer }
+.chip .i { width: 1.1rem; height: 1.1rem; stroke-width: 2.4 }
+.chip { transition: color 180ms, box-shadow 180ms, scale 120ms var(--out), background-color 150ms }
+.chip[aria-current], .chip:has(:checked) { color: var(--ground); box-shadow: inset 0 0 0 1.5px transparent }
+@media (hover: hover) { .chip:not([aria-current]):not(:has(:checked)):hover { background: color-mix(in oklab, currentColor 10%, transparent) } .head nav a:hover { color: var(--ink) } .find input:hover, .sort select:hover { border-color: var(--ink) } }
+.chip:has(:focus-visible) { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px }
+.chip input { position: absolute; opacity: 0; pointer-events: none }
+.sort { margin-left: auto; display: inline-flex; align-items: center; gap: .6rem; font-weight: 600 }
+.sort select { height: 2.75rem; border-radius: 99px; border: 1.5px solid var(--line); background: var(--ground); padding: 0 .9rem }
+.count { color: var(--quiet); margin: 1rem 0 1rem }
+.none { padding: clamp(2rem, 8vh, 6rem) 0; display: grid; gap: 1rem; justify-items: start; max-width: 40rem }
+.none h1, .none h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem) }
+.none .i { vertical-align: -.35em }
+main > section > h2 { margin: 3rem 0 1rem }
+
+/* a colour from the film: old prints were tinted, and each scene had its own */
+.film, .feature { --tint: light-dark(oklch(.935 .026 var(--h)), oklch(.255 .052 var(--h))); background: var(--tint); --quiet: light-dark(oklch(.42 .03 var(--h)), oklch(.80 .022 var(--h))); --line: light-dark(oklch(.57 .035 var(--h)), oklch(.62 .035 var(--h))) }
+:is(.film, .feature) .btn.main { font-size: 1.125rem; min-height: 3.5rem; padding-inline: 1.6rem }
+
+/* the feature */
+.feature { margin-inline: calc(var(--edge) * -1); display: grid; grid-template: "about screen" 1fr "picks screen" auto / minmax(0, 1fr) minmax(0, 1.25fr); min-height: clamp(36rem, 38.6vw, 62rem); transition: background-color 280ms var(--out) }
+.feature .screen { grid-area: screen; position: relative }
+.feature .screen { overflow: hidden }
+.feature .frame { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: none }
+.feature .about { grid-area: about; align-self: center; padding: clamp(1.25rem, 2.4vw, 3.5rem) clamp(1.25rem, 3vw, 4rem) .5rem var(--edge) }
+.about { container-type: inline-size }
+.feature h1 { font-size: min(clamp(2.5rem, 1rem + 5vw, 8rem) * var(--k), 100cqi / (var(--long) * .69)); line-height: .98; letter-spacing: -.03em }
+.feature .meta { font-size: 1.0625rem; margin: 1rem 0; gap: 0 1.25rem }
+.picks { grid-area: picks; display: flex; align-items: center; gap: .75rem; padding: .5rem 1rem clamp(1.25rem, 2vw, 2.5rem) var(--edge) }
+.picks > div { display: flex; gap: .5rem; min-width: 0 }
+.picks [data-feature] { width: clamp(3rem, 4.6vw, 7rem); aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none }
+.feature .btn { white-space: nowrap }
+.picks img { width: 100%; height: 100%; object-fit: cover }
+.picks img { transition: scale 200ms var(--out); scale: 1.02 }
+.picks [data-feature]:hover img { scale: 1.12 }
+.picks .marker { border-radius: 6px; background: none; box-shadow: 0 0 0 3px var(--tint), 0 0 0 6px var(--ink); z-index: 1 }
+
+/* one title */
+.film { margin-inline: calc(var(--edge) * -1); padding: clamp(1rem, 2.4vw, 3rem) var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center }
+.film .poster { order: 2; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; max-height: min(68vh, 62rem); width: 100%; background: #000 }
+.film h1 { font-size: min(clamp(2.25rem, 1.2rem + 3.6vw, 6rem) * var(--k), 100cqi / (var(--long) * .69)); line-height: 1 }
+.film .meta { font-size: 1.0625rem; margin: .9rem 0 1.1rem; gap: 0 1.25rem }
+.lead { font-size: clamp(1.125rem, 1rem + .4vw, 1.5rem); line-height: 1.45; max-width: 36em; text-wrap: pretty }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.4rem 0 }
+.film dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1.25rem; font-size: .9375rem; max-width: 44rem }
+.film dt { color: var(--quiet) }
+.eps ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: .75rem 2rem }
+.eps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 12px }
+.eps li > a { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; align-items: center; text-decoration: none; padding: .5rem; border-radius: 12px }
+.eps li[aria-current] { background: var(--raised) }
+.eps li > .round { margin-right: .5rem }
+.eps li > .round[aria-pressed="true"] { background: var(--ink); color: var(--ground) }
+.eps .ep { display: grid; gap: .1rem }
+@media (hover: hover) { .eps li > a:hover b { text-decoration: underline } }
+
+.narrow { max-width: 46rem }
+.narrow h2 { margin: 2.25rem 0 .5rem }
+fieldset { border: 0; padding: 0; margin: 1.5rem 0 }
+legend { font: 400 1.375rem/1.2 var(--display); margin-bottom: .75rem; padding: 0 }
+.credits { list-style: none; padding: 0; display: grid; gap: 1rem; margin: 1.5rem 0 }
+kbd { font: 600 .875rem/1 Hanken, sans-serif; border: 1.5px solid var(--line); border-radius: 6px; padding: .2rem .45rem; display: inline-block; min-width: 1.75rem; text-align: center }
+.help { margin: auto; border: 0; border-radius: 16px; background: var(--ground); color: var(--ink); padding: 1.75rem; max-height: 90dvh; width: min(26rem, 92vw) }
+.help, .help::backdrop { transition: opacity 180ms var(--out), translate 180ms var(--out), display 180ms allow-discrete, overlay 180ms allow-discrete; opacity: 0 }
+.help { translate: 0 10px }
+.help[open] { opacity: 1; translate: 0 0 }
+.help[open]::backdrop { opacity: 1 }
+@starting-style { .help[open] { opacity: 0; translate: 0 10px } .help[open]::backdrop { opacity: 0 } }
+.help::backdrop { background: oklch(.1 .02 252 / .7) }
+.help h3 { margin: 1.25rem 0 .5rem; font-size: 1rem }
+.help dl { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem 1rem; align-items: center }
+.help .btn { margin-top: 1.5rem }
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 20; display: flex; align-items: center; gap: .5rem; max-width: 92vw }
+.toast { opacity: 0; visibility: hidden; transition: opacity 150ms, visibility 150ms; pointer-events: none }
+.toast[data-on] { opacity: 1; visibility: visible; pointer-events: auto }
+.toast { background: var(--ink); color: var(--ground); --focus: var(--ground); border-radius: 16px; padding: .5rem .6rem .5rem 1.25rem; min-height: 3.25rem; width: max-content }
+
+/* player */
+.player { position: fixed; inset: 0; z-index: 10; background: #000; color: #fff; --focus: #fff; --glow: var(--lamp); --line: oklch(1 0 0 / .5); color-scheme: dark; overflow: hidden; outline: none; user-select: none; -webkit-user-select: none }
+.player > video { width: 100%; height: 100%; object-fit: contain }
+.player[data-idle] { cursor: none }
+.player .bar { position: absolute; inset-inline: 0; padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); transition: opacity 180ms, translate 180ms var(--out) }
+.player[data-idle] .bar { opacity: 0; pointer-events: none; translate: 0 10px }
+.player[data-idle] .top { translate: 0 -10px }
+.top { top: 0; padding-block: max(.75rem, env(safe-area-inset-top)) 3rem; display: flex; gap: .5rem; align-items: flex-start; background: linear-gradient(oklch(0 0 0 / .82), oklch(0 0 0 / .6) 55%, transparent); pointer-events: none }
+.top > * { pointer-events: auto }
+.top h1 { font-size: clamp(1.125rem, 1rem + .7vw, 1.75rem); padding-top: .55rem }
+.top p { font-variant-numeric: tabular-nums; margin-top: .2rem; line-height: 1.4 }
+.low { bottom: 0; padding-block: 3rem max(.6rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, oklch(0 0 0 / .6) 40%, oklch(0 0 0 / .85)) }
+.seek { position: relative }
+.seek input { --fill: var(--lamp); --bar: oklch(1 0 0 / .25); --bar2: oklch(1 0 0 / .3) }
+.peek { position: absolute; bottom: 2.6rem; left: clamp(5.5rem, calc(var(--x) * 100%), calc(100% - 5.5rem)); margin-left: -5.5rem; width: 11rem; background: #000; border-radius: 8px; overflow: hidden; text-align: center; pointer-events: none; font-weight: 650; font-variant-numeric: tabular-nums }
+.peek video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain }
+.keys { display: flex; align-items: center; gap: .15rem; flex-wrap: nowrap }
+.time { font-variant-numeric: tabular-nums; padding: 0 .75rem; white-space: nowrap }
+.gapfill { flex: 1 }
+.sound { display: flex; align-items: center }
+.sound input { width: 6rem; color: #fff }
+.silent { padding: 0 .5rem; color: oklch(.85 0 0); white-space: nowrap }
+.menu { position: relative }
+.word { font-weight: 700; width: auto; min-width: 2.75rem; padding: 0 .4rem }
+.menu [data-on], .menu [data-on].round:not(:disabled):hover { background: #fff; color: #000 }
+.sheet { position: absolute; bottom: 3.25rem; right: 0; background: oklch(.24 .02 252); border-radius: 14px; padding: .4rem; min-width: 8rem }
+.sheet > span { display: grid }
+.sheet .marker { border-radius: 9px; background: var(--lamp) }
+.sheet button { min-height: 2.75rem; border: 0; background: none; text-align: left; padding: 0 1rem; border-radius: 9px; cursor: pointer; font-weight: 600 }
+.sheet button { transition: color 160ms, background-color 150ms }
+.sheet button[aria-pressed="true"] { color: var(--on-lamp) }
+.sheet button:not([aria-pressed="true"]):hover { background: oklch(1 0 0 / .12) }
+.sheet hr { border: 0; border-top: 1px solid oklch(1 0 0 / .25); margin: .35rem .5rem }
+.caps { position: absolute; inset-inline: 4vw; bottom: 1.5rem; text-align: center; pointer-events: none; transition: bottom 150ms var(--out); font-size: clamp(1.125rem, 2.5vmin + .35rem, 2.5rem) }
+.caps[data-size="s"] { font-size: clamp(1rem, 1.9vmin + .3rem, 1.9rem) }
+.caps[data-size="l"] { font-size: clamp(1.5rem, 3.6vmin + .4rem, 3.5rem) }
+.player:not([data-idle]) .caps { bottom: 8.25rem }
+.player:has(.peek:not([hidden])) .caps { bottom: 15rem }
+.caps span { display: inline-block; white-space: pre-line; background: oklch(0 0 0 / .85); padding: .2em .6em; border-radius: 6px; line-height: 1.35 }
+.big { position: absolute; inset: 0; margin: auto; width: 6rem; height: 6rem; border: 0; border-radius: 50%; background: var(--lamp); color: var(--on-lamp); display: grid; place-items: center; cursor: pointer; opacity: 0; visibility: hidden; scale: .85; transition: opacity 160ms, scale 160ms var(--out), visibility 160ms }
+.big .i { width: 3rem; height: 3rem }
+.player[data-state="paused"] .big { opacity: 1; visibility: visible; scale: 1 }
+.player:has(.over:not([hidden])) .big { opacity: 0; visibility: hidden }
+/* hidden by visibility, not by display: only Chromium can fade something out on its way to display none */
+.sheet, .peek, .wait, .over { display: block; transition: opacity 160ms, translate 160ms var(--out), visibility 0s }   /* visible at once, so that it can take the focus */
+:is(.sheet, .peek, .wait, .over)[hidden] { opacity: 0; visibility: hidden; transition-duration: 160ms }
+:is(.sheet, .over.card)[hidden] { translate: 0 8px }
+.wait { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; padding: .6rem 1.2rem; border-radius: 99px; background: oklch(0 0 0 / .8); font-weight: 650 }
+.over.card { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; position: absolute; right: max(1rem, 3vw); bottom: 9rem; width: min(34rem, calc(100vw - 2rem)); padding: 1rem; background: oklch(.24 .02 252); border-radius: 16px }
+.over.card img { width: 11rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px }
+.over.card > div { flex: 1 1 13rem; display: grid; gap: .3rem }
+.over .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem }
+.over.done { position: absolute; inset: 0; background: var(--night); display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: 4rem max(1.25rem, 7vw); overflow: auto }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: 1rem }
+.more button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; display: grid; gap: .3rem; align-content: start; font-variant-numeric: tabular-nums }
+.more b { line-height: 1.25 }
+.over.done h2 { font-size: clamp(2.75rem, 1rem + 7.6vw, 11rem); line-height: .98; letter-spacing: -.035em; max-width: 11em }
+.over.done p { font-size: clamp(1.125rem, 1rem + .7vw, 1.75rem) }
+
+@media (max-width: 52rem) {
+  body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) }
+  .head { gap: .25rem; padding-block: .5rem }
+  .head nav { position: fixed; inset: auto 0 0; margin: 0; z-index: 6; background: var(--ground); border-top: 1px solid color-mix(in oklab, var(--line) 50%, transparent); justify-content: space-around; padding: .3rem .5rem calc(.3rem + env(safe-area-inset-bottom)) }
+  .head nav a { flex-direction: column; gap: .1rem; font-size: .8125rem; padding: .35rem 1.1rem; min-height: 3.25rem; justify-content: center; border-radius: 14px; flex: 1 }
+  .head nav .i { display: block }
+  .find { flex: 1; width: auto; margin-left: .5rem; min-width: 0 }
+  .find input { padding-right: .5rem }
+  .head > .round + .round { margin-left: -.5rem }
+  .toast { bottom: calc(5.5rem + env(safe-area-inset-bottom)) }
+  .feature { grid-template: "screen" auto "about" auto "picks" auto / minmax(0, 1fr); min-height: 0 }
+  .feature .screen { aspect-ratio: 4 / 3; max-height: 46vh; width: 100% }
+  .feature .about { padding-right: var(--edge); min-height: 23rem }
+  .feature .acts { gap: .5rem }
+  .feature .acts .btn { padding-inline: 1rem }
+  .feature .acts .main { flex: 1 }
+  .film { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 0 }
+  .film .poster { order: 0; margin-inline: calc(var(--edge) * -1); width: auto; border-radius: 0; max-height: 50vh }
+  .film .acts .main { flex: 1 1 100% }
+  .film dl { grid-template-columns: 1fr; gap: 0 }
+  .film dd { margin-bottom: .6rem }
+  .sort { margin-left: 0 }
+  .sound input, .player [data-do="pip"] { display: none }
+  .eps li > a { grid-template-columns: 7rem minmax(0, 1fr) }
+  .arrows { display: none }
+}
+@media (max-width: 30rem) {
+  .keys { gap: 0; flex-wrap: wrap }
+  .time { order: -1; flex: 0 0 100%; padding: 0 .3rem; font-size: .9375rem }   /* its own line: up to eight buttons need the rest */
+  .gapfill { display: none }
+  .keys > :is(.round, .sound, .menu) { flex: 1 1 0; min-width: 0 }
+  .keys :is(.sound, .menu) > .round { width: 100%; min-width: 0 }
+  .player:not([data-idle]) .caps { bottom: 9.5rem }
+  .silent { display: none }
+  .over.card { bottom: 8rem }
+  .over.card img { display: none }
+}
+@media (max-height: 30rem) { .over.card { bottom: 1rem; z-index: 2 } .over.done { gap: .75rem; padding-block: 1.5rem } .over.done h2 { font-size: clamp(2rem, 12vh, 4rem) } }

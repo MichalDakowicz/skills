@@ -92,6 +92,10 @@ The bare version (Omnibus) had no functional failure. The method version (Mothli
 ## The user on "Oh, and" (notes, with the finished skills), 2026-12-30
 "This actually looks amazing for the UI, the idea is also there", but: **if the user did not ask the AI to come up with a twist or a feature, it should not happen automatically.** This replaces the rule taken from Dogwatch ("ask for a purpose, turn it into a function"): that method applies only when the user asks for something new. Default: what was asked, plus the expected functions, with a bold and specific look. New ideas go into the report as proposals.
 
+Later the same day, on the designs in general: colour makes them alive, **but there are too many colours and they are too bright, "like the design is for kids"**. Cause: the skills recommend a new full ground per section, give values for bright fills and ask for a stronger colour field in every critique, without any limit. Default from now on: few hues, bright only in small areas, large areas neutral, pale or deep. Still not grey or timid. Seen at the same time: two agents chose the same pink (hue 5) with deep green (hue 165) for two unrelated products.
+
+And: **"the design still lacks animation, even in simple places like changing the tab in settings".** Cause: `motion.md` says when not to animate and never what has to move. Default from now on: every visible change the user causes is shown as a change; what jumps needs a reason. The motion list becomes an output, with tested recipes.
+
 ## From the retests with the finished skills (builder's words), to fix in the skills
 Notes ("Oh, and"), built and self-checked:
 - `look.mjs` reports everything behind an open dialog or menu (119 contrast lines). It should skip what is inert or covered by a modal.
@@ -102,6 +106,42 @@ Notes ("Oh, and"), built and self-checked:
 - Moving the dragged element in the document loses the pointer.
 - Store pictures as bytes, not Blobs: private WebKit windows refuse Blobs.
 - Rules that changed the build: type at once and with a slow start, what a line can turn into, the object never becomes the layout, one job per colour, one push.
+
+### Independent check of "Oh, and" (2026-12-30, Chromium, desktop and phone sizes)
+Holds: title and text told apart, bullets and tick lists as two things, pinned section, hover menus as paths, search with a typo, no console errors, no sideways scroll at 320 or 390.
+
+Faults, and the rule each one becomes in the skills:
+| Fault | Rule, file |
+|---|---|
+| Search field on a phone is 7 px wide at 320 and 77 px at 390 once text is in it | An opened search takes the whole row. Type into every field at 320 and read back what you typed. `controls.md`, `check.md` |
+| Pressing "Tick list" and leaving saves a blank note after a reload | An item with only a type, colour or format chosen is still empty, also after a reload. `controls.md` |
+| Focus lands on another button after choosing a colour or a reminder; on the page body after Undo and after Delete | Focus returns to the control that opened the menu, even if the item was drawn again; after Undo to the restored item; after Delete to the neighbour. `controls.md` |
+| `- red` and `[ ] pack` pasted as plain text into a new note stay literal | The parser also reads plain-text lists, in a new item too. `controls.md` |
+| The title field appears only after the first letter of the text | Every named part can be filled first. `controls.md` |
+| Two pinned notes leave seven of nine columns empty at 2560 | A short group above a long one needs an answer for wide screens. `type-colour-space.md` |
+| "Hardwa / re shop" at 320 | The longest real word fits the display size at 320. `type-colour-space.md` |
+
+The prototype itself stays as it is: it is a test, not a product.
+
+### Independent check of "Bobine" (streaming, 2026-12-30, Chromium)
+Look: neutrals, one brass accent, the films bring the colour. Six frames in a row at 1440, eight at 1920. Search with typos, My list, going back to the same place and speed with 500 titles hold. No invented function of weight.
+
+Faults: the resume place moves back 4 s with every reload; segmented controls in Settings jump, because the rule for the theme change replaces the marker's transition; the first navigation after opening jumps and loses the focus; focus leaves the player into the hidden page; two controls off the screen at 320; two licences not confirmed by the linked page; play discs over faces; films shown at up to 2.7 times their size.
+
+Recheck after the fixes (2026-12-31): resume time stable, Settings markers travel, first navigation moves and keeps the focus, player keeps the focus, all controls reachable at 320, play marks off faces. Left as known limits of the prototype: a jump to 98% followed by leaving marks a film as seen; the linked page of Gran Dillama shows no licence text, only the end card of the film does (CC BY 3.0, according to the builder).
+
+### "Redletter" (habit tracker), built from the final skills with the user's sentence only: the builder's notes on the skill text
+- `look.mjs` counts colour fringes of text as hues (3 instead of 1 at 390 px).
+- `motion.js`: an empty `textarea` with `data-move` counts as a marker; no word on two areas changing at once; a slide-in can widen the page at 320 px.
+- The second half of a double click on Save hits what lies under the closing dialog.
+- Safari does not focus clicked buttons, so focus cannot return to them by itself.
+- "All of today's items without scrolling, up to eight" ignores headings.
+- Archive and reorder are not on marketing pages: use help pages, or the skeleton list.
+- App plus page needs nearly all reference files.
+
+Independent check (Chromium): nothing invented, nothing basic missing, one hue plus small dots, every segment in Settings slides, fast double presses lose nothing, export and import give identical data. Faults: the label on a chosen segment vanishes for a moment during a theme change; missed, not due, paused and "before it existed" look too much alike; Settings leaves 44% empty at 2560; focus is lost after Undo from the detail view and after the last "Month after"; "Nothing planned today." while a weekly habit is open.
+
+All three retests chose a fat high-contrast display face (Shrikhand, Chonburi, Abril Fatface).
 
 ## Open conflict
 The Stop Press log says: prefer a concept that is a rule for the content. The user found the result too much. Working answer: a concept may be a rule for the content on the landing page. In the app it must leave size, order and emphasis to meaning.
