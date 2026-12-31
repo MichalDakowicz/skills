@@ -85,11 +85,11 @@ Hover and selection appear at once and fade in about 150 ms.
 ## Dialogs
 `<dialog>` with `showModal()` holds the focus and closes on Esc. Check that focus returns to the opener. Safari does not focus a clicked button, so keep the opener yourself and call `opener.focus()` after closing. For something destructive the focus starts on the safe button. A click outside does not close a form that has input in it.
 
-**A double click on the button that closes it** must not hit what lies underneath: for 300 ms after closing, swallow a click at the same spot. Let clicks by key through (`event.detail === 0`).
+**A double click on the button that closes it** must not hit what lies underneath: for 300 ms after closing, swallow a click at the same spot. Let clicks by key through (`event.detail === 0`). Many people double click a row: the second click must not close what the first one opened.
 
 ## Lists and selection
 - The whole row opens the item, and it is a link if the item has an address.
-- Where the focus goes: after a choice in a menu, back to the control that opened it, even if the item was drawn again. After delete or archive, to the next item. After undo, to the item that came back. Never to the page itself.
+- Where the focus goes: after a choice in a menu, back to the control that opened it, even if the item was drawn again. After delete or archive, to the next item. After undo, to the item that came back. After "Clear filters", to the filter button or the search field. After the last item of a result is gone, to the search field or heading. After an empty start or an import, to the heading or first item. After a switch from board to list, to the same item. Never to the page itself.
 - A button that its own press switches off ("Next month" in the last month, "Send" while it works) loses the focus if it gets `disabled`. Use `aria-disabled="true"` and ignore further presses, or move the focus on.
 - Several items: click selects, Shift+click a range, Ctrl/Cmd+click adds, Esc clears. On touch, tick boxes appear after "Select" or a long press. Say what happened to all, with one undo. If some failed, they stay selected.
 - Anything that replaces a person's own work (a template, a solution, an import) offers it back, also after a reload.

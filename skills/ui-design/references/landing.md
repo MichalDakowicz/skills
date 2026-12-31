@@ -46,7 +46,7 @@ Write the sequence before building: light or dark, density, layout and picture p
 - No proof? Leave the section out and show more of the product.
 - Show what the product does today. Your own ideas for it are not on the page, not even as "soon".
 - Say what it does not do. A short "not included" list wins more trust than another promise.
-- Sample content is one believable story: same people, dates and sums that add up. Label a demo as a demo.
+- Sample content is one believable story: same people, dates and sums that add up. Label a demo as a demo. A live demo or form that keeps nothing says so beside it, or hands what was typed over to the app.
 - Test each claim on a phone **and** on a desktop. "The cursor is already in the field" is false on a phone.
 - If you need a fact, write a visible `TODO(user)` and list it in the report.
 

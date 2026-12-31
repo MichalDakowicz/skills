@@ -56,7 +56,7 @@ The app's own back arrow goes back in history if the last entry is yours. If the
 With routing in the client, three things are lost and must be rebuilt:
 
 1. **Scroll.** Forward: to the top. Back: to the old position, after the data is there. Remember loaded pages as well as the offset. Areas that scroll by themselves need their own memory.
-2. **Focus.** New page: the heading, with `tabindex="-1"`. Closed overlay: the control that opened it. Deleted item: the next one in the list, never the empty page.
+2. **Focus.** New page: the heading, with `tabindex="-1"`. Closed overlay: the control that opened it. Deleted item: the next one in the list, never the empty page. Item opened with Enter in a side panel: its title or the panel's heading, and Esc goes back to the row.
 3. **Title.** Change `document.title` with the screen.
 
 Each area keeps its own place. Leaving a tab and coming back shows it as it was. A second tap on the active tab goes to its top.

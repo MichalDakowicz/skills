@@ -149,5 +149,18 @@ Independent check (Chromium): nothing invented, nothing basic missing, one hue p
 
 All three retests chose a fat high-contrast display face (Shrikhand, Chonburi, Abril Fatface).
 
+### "Snag" (issue tracker), built from one sentence: the independent check
+Passed: nothing invented or missing, 0% strong colour, round by role, no one-pixel faults, no errors, 600 issues load in 181 ms, the page tells the truth. The agent chose the quiet register by itself; rounder shapes and the zoom hints came to it as messages.
+
+Faults, general ones went into the skills (5p):
+- The sliding marker in the navigation covers the labels it passes: the hover fill needed `isolation` on the link, against our own rule.
+- The theme change passes a grey frame with weak text, as in Redletter.
+- Focus falls to the page after clearing filters, deleting the only result, an empty start, and once after board to list.
+- Enter opens an issue, but the title is 12 Tabs away. A double click on a row opens and closes it.
+- The navigation says 19, the board 24, because the board adds finished issues.
+- 320 px: number and "Blocked by" touch. The form on the landing page keeps nothing and does not say so.
+
+Not checked: touch, Firefox and Safari, screen reader, saved views, people, two tabs.
+
 ## Open conflict
 The Stop Press log says: prefer a concept that is a rule for the content. The user found the result too much. Working answer: a concept may be a rule for the content on the landing page. In the app it must leave size, order and emphasis to meaning.

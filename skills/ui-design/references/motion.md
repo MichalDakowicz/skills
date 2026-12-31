@@ -29,7 +29,7 @@ An output, like the list of expected functions. Go through the **finished** app,
 
 ```
 change                          from -> to                            moves                 how long
-theme, settings                 "Light" -> "Dark"                     marker travels, colours fade   long
+theme, settings                 "Light" -> "Dark"                     marker travels, colours fade   long, short
 note archived                   in the list -> gone                   it fades, neighbours close gap short, long
 arrow keys in the list          one row -> the next                   jumps, because: keys           -
 ```

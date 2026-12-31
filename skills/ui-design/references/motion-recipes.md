@@ -47,7 +47,7 @@ The marker lies in the chosen tab, in plain CSS. It is always right, also after 
 ```js
 tabs(document.querySelector('.tabs'));
 ```
-- **No `isolation`, `z-index` or `scale` on the single tab.** Each makes a layer of its own, and the marker then slides over the old label instead of under it. Press feedback here is colour.
+- **No `isolation`, `z-index` or `scale` on the single tab.** Each makes a layer of its own, and the marker then slides over the labels it passes instead of under them. The trap: a hover fill in `::before` with `z-index: -2` needs `isolation` on the link. Make the fill the link's own background instead, translucent: `color-mix(in oklab, var(--ink) calc(var(--hover) * .08), transparent)` (section 7). Press feedback here is colour.
 - A choice without panels (theme, view, unit) is the same with `aria-pressed` and without `arrive`.
 - The chosen entry in the **navigation** too: marker in the link, `move(nav, change)`, then `arrive(main, 0, side)`. Change the links that are there. If they are drawn anew, their focus is lost and the label colours jump.
 
@@ -122,12 +122,12 @@ Closed content is out of the Tab order. Borders and padding belong to the innerm
 @property --ink { syntax: '<color>'; inherits: true; initial-value: black }
 @property --quiet { syntax: '<color>'; inherits: true; initial-value: gray }
 @property --on-main { syntax: '<color>'; inherits: true; initial-value: white }
-:root { --flip: var(--long) steps(2, jump-none);
-  transition: --ground var(--long) linear, --main var(--long) linear, --ink var(--flip), --quiet var(--flip), --on-main var(--flip) }
+:root { --flip: var(--short) steps(2, jump-none);
+  transition: --ground var(--short) linear, --main var(--short) linear, --ink var(--flip), --quiet var(--flip), --on-main var(--flip) }
 ```
 - **Nothing that uses these tokens has a `color` or `background-color` transition of its own.** It would start again with every step of the token and lag behind: the label is then missing on its marker. Fade a percentage instead, as in `--on` and `--hover`.
 - No extra rule for the time of the change (`.theming * { transition: ... }`): it replaces the marker's own transition, and the marker jumps.
-- Known limit: quiet text is weak for about 100 ms.
+- Known limit: quiet text is under 4.5:1 for about 90 ms, other text under 20 ms (measured with a warm light and dark pair).
 ```js
 count.textContent = n; arrive(count, 0, n > old ? .5 : -.5, '--short');        // a number, and "Save" to "Saved"
 const seen = new Set();                                                        // pictures: only the first time. Not on window, load never gets there

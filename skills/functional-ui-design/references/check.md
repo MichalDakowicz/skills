@@ -23,7 +23,7 @@ Walk every item a second time after it is finished, and after leaving and coming
 
 For a capture app this is the first test: load the page, type a sentence **at once** without clicking, and compare every letter. Repeat with a slow start.
 
-At 320 px type a sentence into every field, search included, and read it back on the screen.
+At 320 px type a sentence into every field, search included, and read it back on the screen. Look for two texts in one row that touch.
 
 Search for something with one letter wrong.
 
