@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Today - Redletter</title>
+<meta name="description" content="Tick off what you did today.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#140f0e">
+<script>try { const t = JSON.parse((new URLSearchParams(location.search).has('demo') ? sessionStorage : localStorage).getItem('redletter')).prefs.theme; if (t !== 'system') document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#/">Redletter</a><nav><a class="btn quiet" id="gear" href="#/settings">Settings</a></nav></header>
+<div id="bar" role="alert"></div>
+<main>
+  <section id="sheet" aria-label="Today"></section>
+  <section id="today" aria-label="Habits">
+    <div class="list" id="frame"><div id="rows"></div></div>
+    <div id="none" hidden></div>
+    <form id="add" autocomplete="off">
+      <label class="sr" for="new">New habit</label>
+      <input id="new" name="name" maxlength="120" placeholder="Add a habit" enterkeyhint="done">
+      <button class="btn">Add</button>
+      <button class="btn quiet" type="button" id="more">More options</button>
+    </form>
+    <p id="ideas" hidden></p>
+    <button class="btn quiet" id="order" aria-pressed="false">Change order</button>
+  </section>
+  <section id="pane"></section>
+  <section id="settings" hidden></section>
+</main>
+<dialog id="edit" aria-labelledby="edit-title"></dialog>
+<dialog id="wipe" aria-labelledby="wipe-title"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<noscript><p style="padding:1rem">Redletter runs in your browser and needs JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

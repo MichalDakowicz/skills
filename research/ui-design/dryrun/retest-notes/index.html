@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oh, and: notes that wait for the right person</title>
+<meta name="description" content="A free notes app in place of Google Keep. Write “Mum: return the ladder” in any note. Next time you are with Mum, one tap shows everything you meant to say.">
+<meta property="og:title" content="Oh, and: notes that wait for the right person">
+<meta property="og:description" content="Write “Mum: return the ladder”. Next time you are with Mum, one tap shows everything you meant to say.">
+<meta property="og:image" content="share.png">
+<meta name="theme-color" content="#ff9eb0">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="landing.css">
+<script type="module" src="landing.js"></script>
+</head>
+<body>
+<header class="hero">
+  <nav class="bar" aria-label="Main">
+    <a class="logo" href="./" aria-label="Oh, and">Oh<i>,</i> and</a>
+    <a class="plain" href="#keep">Coming from Keep</a>
+    <a class="btn" href="app/">Open the notes</a>
+  </nav>
+  <h1>Notes that wait for<br> <span>Mum</span>, <span>Ewa</span> and <span>the dentist.</span></h1>
+  <div class="say-it">
+    <p>A notes app like Google Keep, with one thing more. Write “Mum: return the ladder” in any note. Next time you are with Mum, one tap shows everything you meant to say.</p>
+    <p class="do"><a class="btn main" href="app/">Write your first note</a><a class="second" href="app/?demo">Look around with sample notes</a></p>
+  </div>
+  <div class="try" id="try" role="group" aria-label="Try it: a note, and who it waits for"><noscript>Try it in a browser with JavaScript.</noscript></div>
+</header>
+
+<main>
+  <section class="whole">
+    <h2>Everything else is where you expect it.</h2>
+    <p class="lead">Pins, colours, labels, tick lists, pictures, reminders, archive, bin, undo, and a search that forgives a typo. Here it is, with invented notes.</p>
+    <div class="window" id="window"></div>
+    <p class="center"><a class="btn" href="app/?demo">Open the demo on its own</a></p>
+  </section>
+
+  <section class="ways">
+    <h2>You already write like this.</h2>
+    <p class="lead">A name and a colon. Nothing to choose, nothing to file. Change the lines and see.</p>
+    <div class="three" id="ways"></div>
+  </section>
+
+  <section class="facts" id="keep">
+    <div>
+      <h2>Your Keep notes come along.</h2>
+      <ol>
+        <li>Open <a href="https://takeout.google.com" target="_blank" rel="noopener">Google Takeout</a>, choose only Keep and download the zip.</li>
+        <li>In Oh, and, open Settings and choose that zip.</li>
+        <li>Lists, ticks, labels, colours, pins, archive and pictures are there. Not happy? The message that follows has an Undo.</li>
+      </ol>
+      <p>Reminders, sharing and voice notes do not come along.</p>
+      <p><a class="btn" href="app/#/settings">Bring my notes</a></p>
+    </div>
+    <div>
+      <h2>What it does not do.</h2>
+      <ul>
+        <li><b>No sync.</b> Your notes are in this browser, on this device. A backup file moves them to another one.</li>
+        <li><b>No shared notes.</b> You can send a note as text.</li>
+        <li><b>No alarm when it is closed.</b> A reminder shows while the app is open. For a real alarm it hands the note to your calendar.</li>
+        <li><b>No drawing, no voice notes, no bold.</b></li>
+      </ul>
+      <p>It costs nothing, asks for no account and sends nothing anywhere. It works without a network once you have opened it.</p>
+    </div>
+  </section>
+
+  <section class="stairs">
+    <h2>You always remember it on the stairs.</h2>
+    <ul aria-label="Things people remember too late">
+      <li>the ladder,</li><li>her umbrella,</li><li>the night guard,</li><li>how long the dumplings boil.</li>
+    </ul>
+    <div class="end"><p>Next time, look before the door closes.</p>
+    <a class="btn main" href="app/">Write your first note</a></div>
+  </section>
+</main>
+<footer>
+  <a class="logo" href="./" aria-label="Oh, and">Oh<i>,</i> and</a>
+  <p>Typefaces: <a href="fonts/Figtree-OFL.txt">Figtree</a>, <a href="fonts/Shrikhand-OFL.txt">Shrikhand</a>. Icons: <a href="app/js/icons-LICENSE.txt">Lucide</a>. <a href="app/img/CREDITS.txt">Photos in the demo</a>.</p>
+</footer>
+</body>
+</html>

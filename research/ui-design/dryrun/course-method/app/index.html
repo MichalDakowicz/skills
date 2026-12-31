@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-light="lamp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Mothlight</title>
+<meta name="description" content="A free JavaScript course that runs in your browser.">
+<meta name="theme-color" content="#1d2011">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/grenze-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<script>try { const l = JSON.parse(localStorage.getItem('mothlight:v1') || '{}').light; if (['dark', 'day'].includes(l)) document.documentElement.dataset.light = l; } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top">
+  <a class="mark" href="#/"><span class="pin"></span>Mothlight</a>
+  <nav aria-label="Main"><a href="#/course">Course</a><a href="#/moths">Moths</a><a href="#/sheet">Blank sheet</a></nav>
+  <button class="quiet settings" type="button" id="open-settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg><span>Settings</span></button>
+  <button class="lamp" type="button" id="lamp"><svg viewBox="0 0 44 74" aria-hidden="true"><path class="cord" d="M22 -10V34"/><path class="shade" d="M10 48Q12 34 22 34T34 48Z"/><circle class="bulb" cx="22" cy="51" r="7"/><path class="pull" d="M31 48V62"/><circle class="knob" cx="31" cy="64" r="2.6"/></svg><span class="vh" id="lamp-say"></span></button>
+</header>
+<p class="trouble" id="trouble" role="alert" hidden>This browser is not saving anything right now. Copy code you want to keep before you close the page. Private windows and full disks cause this.</p>
+<main id="main" tabindex="-1"><noscript><p class="plain">This course runs your code in the browser, so it needs JavaScript to be switched on.</p></noscript></main>
+<p class="vh" id="live" role="status"></p>
+
+<dialog id="settings" aria-labelledby="set-h">
+  <form method="dialog">
+    <h2 id="set-h">Settings</h2>
+    <fieldset><legend>Light</legend>
+      <label><input type="radio" name="light" value="lamp"> Lamp on, dark room</label>
+      <label><input type="radio" name="light" value="dark"> Lamp off, all dark</label>
+      <label><input type="radio" name="light" value="day"> Daylight</label>
+    </fieldset>
+    <fieldset><legend>Tab key</legend>
+      <label><input type="checkbox" name="tab"> Tab leaves the code instead of indenting</label>
+      <p>Without this, press Escape and then Tab to leave.</p>
+    </fieldset>
+    <fieldset><legend>Your work</legend>
+      <p>Your code and progress are kept in this browser only. Take a copy to move to another computer.</p>
+      <div class="row"><button class="quiet" type="button" id="copy-out">Save a copy</button><button class="quiet" type="button" id="copy-in">Load a copy</button><button class="quiet" type="button" id="wipe">Erase everything</button></div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <div id="wipe-ask" hidden><p>Erase all your code and progress in this browser? This cannot be undone.</p><div class="row"><button class="quiet" type="button" id="wipe-no">Keep it</button><button class="quiet" type="button" id="wipe-yes">Erase everything</button></div></div>
+      <p id="set-say" role="status"></p>
+    </fieldset>
+    <button class="btn" value="ok">Close</button>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

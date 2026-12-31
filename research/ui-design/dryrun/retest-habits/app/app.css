@@ -1,0 +1,143 @@
+body { min-height: 100vh; min-height: 100dvh; padding: 0 max(1rem, env(safe-area-inset-right)) calc(5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); max-width: 170rem; margin: auto; overflow-x: clip }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 60px }
+.top .brand { padding: .6rem 0 }
+.btn.quiet { box-shadow: none; color: var(--quiet); padding-inline: .6rem }
+@media (hover: hover) { .btn.quiet:hover { color: var(--ink); background: color-mix(in oklab, var(--mark) 45%, transparent) } }
+.top .btn { margin-right: -.6rem }
+.btn:disabled { opacity: .4; cursor: default }
+#bar p { font-size: .875rem; line-height: 1.35; color: var(--quiet); padding: .25rem 0 .75rem }
+#bar:not(.loud) p { display: flex; align-items: center; gap: .5rem } #bar:not(.loud) .btn { flex: none }
+#bar .btn { min-height: 32px; padding: .2rem .7rem; margin-left: .35rem; color: var(--ink) }
+#bar.loud p { background: var(--ink); color: var(--ground); padding: .9rem 1rem; border-radius: 6px; font-weight: 600; margin-bottom: 1rem }
+#bar.loud .btn { color: var(--ground); box-shadow: inset 0 0 0 1.5px var(--ground); min-height: 40px }
+#bar.loud .btn:hover { color: var(--ink) }
+@media (pointer: coarse) { #bar .btn { min-height: 44px } }
+
+main { display: grid; gap: 1.25rem; max-width: 46rem; margin: auto }
+[data-view=settings] :is(#today, #pane), [data-view=today] #pane, [data-view=habit] #today { display: none }
+/* phone: the date beside its words */
+.sheet { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-content: end; border-top: 4px solid; padding-top: .7rem }
+.sheet .num { grid-row: 1 / 6; font-size: 8.25rem; align-self: end }
+.sheet .wd { border: 0; padding: 0; font-size: 1.5rem }
+.sheet .mo { border: 0; padding: 0; font-size: .9375rem; color: var(--quiet); font-weight: 400 }
+.sheet .left { font-size: 1.375rem; margin-top: .55rem; min-height: 2.3em }
+:is([data-view=habit], [data-view=settings]) #sheet { display: none }
+
+#order { margin-top: .5rem; margin-left: -.6rem }
+#add { display: flex; gap: .5rem; align-items: center; margin-top: .9rem; flex-wrap: wrap }
+#add input { flex: 1 1 10rem; min-width: 0; min-height: 52px; font-size: 1.0625rem; border: 0; border-radius: 4px; background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--edge); padding: 0 .9rem }
+#add input::placeholder, textarea::placeholder, dialog input::placeholder { color: var(--quiet); opacity: 1 }
+#add #more { margin-left: -.1rem }
+[data-empty=true] #add .btn:not(.quiet) { background: var(--ink); color: var(--ground); box-shadow: none; min-height: 52px }
+#none h1 { font: 2.25rem/1.08 var(--display); letter-spacing: -.02em; text-wrap: balance; max-width: 14em }
+#none p { color: var(--quiet); margin-top: .75rem }
+#ideas { margin-top: 1rem; color: var(--quiet) }
+#ideas .btn { color: var(--ink); text-decoration: underline; text-decoration-color: var(--edge); font-weight: 400; min-height: 44px }
+
+[data-ordering] .days, [data-ordering] .heads, [data-ordering] .rate { display: none !important }
+[data-ordering] .shift { display: flex; gap: 6px; position: relative; z-index: 1; grid-column: 3; margin-left: 1rem }
+.shift button { width: 48px; height: 44px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--edge); font-weight: 600; transition: background-color var(--short), scale var(--short) var(--out) }
+.shift button:active { scale: .94 }
+.shift button:hover { background: var(--mark) }
+.row:first-child [data-shift="-1"], .row:last-child [data-shift="1"] { visibility: hidden }
+
+/* one habit */
+#pane { min-width: 0 }
+#pane h2 { font: 2.125rem/1.05 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; margin-top: .5rem }
+#pane h2 .dot { display: inline-block; margin-right: .5rem; vertical-align: .2em }
+h1:focus, h2:focus { outline: 0 }
+#pane h3 { font-weight: 600; font-size: 1rem }
+.about { color: var(--quiet); margin-top: .4rem; overflow-wrap: anywhere }
+.note { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; background: color-mix(in oklab, var(--mark) 50%, var(--ground)); border-radius: 6px; padding: .75rem 1rem; margin-top: 1rem }
+.bar-top { display: flex; gap: .25rem; align-items: center; position: relative }
+.back { margin-right: auto; margin-left: -.6rem }
+.month-top { display: flex; align-items: center; margin-top: 1.25rem; gap: .25rem }
+.month-top h3 { margin-right: auto }
+.month-top .btn { width: 44px; padding: 0; font-size: 1.125rem }
+#month { overflow: visible }
+.chosen { display: grid; gap: .6rem; justify-items: start; margin-top: 1.25rem }
+.chosen label { font-size: .875rem; color: var(--quiet); margin-bottom: -.35rem }
+.count { display: flex; align-items: center; gap: 1rem; font-size: 1.125rem }
+.count b { min-width: 7.5em; text-align: center; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+.count small { font-weight: 400; font-size: .875rem; color: var(--quiet) }
+.count .btn, .stepper .btn { width: 44px; padding: 0; font-size: 1.25rem }
+textarea { display: block; width: 100%; margin-top: .6rem; border: 0; border-radius: 4px; background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--edge); padding: .65rem .8rem; resize: vertical; field-sizing: content; min-height: 4.4rem; max-height: 16rem }
+#pane dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin: 1.5rem 0; padding: .9rem 0; border-block: 1px solid var(--line) }
+dt { font-size: .875rem; color: var(--quiet) }
+#pane dd { font: 2.25rem/1.1 var(--display) }
+#pane dd small { margin-left: .3em; font: 400 .875rem var(--text); color: var(--quiet) }
+.year { margin-top: .6rem }
+
+.pop { margin: 0; inset: auto; position-area: bottom span-left; position-try-fallbacks: flip-block; border: 0; padding: 6px; border-radius: 8px; background: var(--raised); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgb(0 0 0 / .18); min-width: 13rem; transition: opacity var(--short) var(--out), translate var(--short) var(--out) }
+@supports not (position-area: bottom) { .pop { position: absolute; top: 100%; right: 0 } }
+.pop button { display: block; width: 100%; min-height: 44px; padding: 0 .8rem; text-align: left; border-radius: 4px; transition: background-color var(--short) }
+.pop button:hover { background: color-mix(in oklab, var(--mark) 60%, transparent) }
+.pop hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0 }
+@starting-style { .pop:popover-open, dialog[open] { opacity: 0; translate: 0 calc(var(--way) / -2) } }
+
+/* settings */
+#settings { max-width: 44rem }
+#settings h1 { font: 2.75rem/1 var(--display); letter-spacing: -.02em; margin: .75rem 0 1.25rem }
+#settings h2 { font: 1.5rem/1.2 var(--display); margin: 2.25rem 0 .5rem }
+.set { display: flex; flex-wrap: wrap; gap: .6rem 2rem; align-items: center; justify-content: space-between; padding: .85rem 0; border-top: 1px solid var(--line) }
+.set > :first-child { flex: 1 1 14rem; min-width: 0; text-decoration: none }
+.set b { display: block; font-weight: 600; overflow-wrap: anywhere } .set small { display: block; color: var(--quiet); font-size: .875rem; line-height: 1.4 }
+@media (hover: hover) { a:hover > b { text-decoration: underline } }
+.hint { color: var(--quiet); max-width: 60ch; font-size: .9375rem }
+.buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem }
+.buttons.end { justify-content: flex-end; margin-top: 1.5rem }
+.buttons .quiet { margin-left: -.6rem }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.25rem } .keys dt { color: var(--ink); font-weight: 600; font-size: 1rem } .keys dd { color: var(--quiet) }
+#settings .hint a { display: inline-block; padding: .6rem 0 }
+
+/* dialogs and messages */
+dialog { border: 0; padding: clamp(1.1rem, 4vw, 1.75rem); border-radius: 10px; width: min(30rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); background: var(--raised); color: var(--ink); box-shadow: 0 24px 64px rgb(0 0 0 / .3); transition: opacity var(--long) var(--out), translate var(--long) var(--out) }
+dialog::backdrop { background: rgb(20 12 10 / .5); transition: background-color var(--long) }
+@starting-style { dialog[open]::backdrop { background: transparent } }
+dialog h2 { font: 1.75rem/1.1 var(--display); margin-bottom: 1rem }
+dialog label[for], legend { font-weight: 600; font-size: .9375rem; padding: 0; margin-bottom: .4rem; display: block }
+dialog input:is(:not([type]), [type=number], [type=time]) { width: 100%; min-height: 46px; border: 0; border-radius: 4px; background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--edge); padding: 0 .8rem; transition: box-shadow var(--short) }
+fieldset { border: 0; padding: 0; margin: 1.15rem 0 0; min-width: 0 }
+.error { font-weight: 600; font-size: .9375rem } .error:not(:empty) { padding-top: .4rem } .error:not(:empty)::before { content: '! ' }
+.radios, .week, .tints { display: flex; flex-wrap: wrap; gap: 6px }
+dialog label:has(> input:is([type=radio], [type=checkbox])) { position: relative; display: block; cursor: pointer }
+dialog input:is([type=radio], [type=checkbox]) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1 }
+.radios span, .week label > span { display: grid; place-items: center; min-height: 44px; padding: 0 clamp(.5rem, 2.4vw, .9rem); border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--edge); font-weight: 600; font-size: .9375rem; transition: background-color var(--short), color var(--short), box-shadow var(--short) }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px } .week label > span { padding: 0 }
+:is(.radios, .week) :checked + span { background: var(--ink); color: var(--raised); box-shadow: none }
+dialog input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px }
+.tints { gap: 0 } .tints label { width: 44px; height: 44px } .tints label > span { position: absolute; inset: 9px; border-radius: 50%; background: var(--tint, transparent); box-shadow: 0 0 0 0 var(--ink); transition: box-shadow var(--short) }
+.tints [data-tint="0"] > span { box-shadow: inset 0 0 0 1.5px var(--edge) }
+.tints :checked + span { box-shadow: 0 0 0 3px var(--raised), 0 0 0 5px var(--ink) !important }
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--long) var(--out), visibility var(--long) }
+.fold > div { min-height: 0; overflow: hidden; margin: 0 -5px; padding: 0 5px } .fold > div > * { margin: 10px 0 5px }
+.fold[data-open] { grid-template-rows: 1fr; visibility: visible }
+.stepper { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap } .stepper input { width: 4.2rem !important; text-align: center; appearance: textfield } .stepper input::-webkit-inner-spin-button { display: none } .stepper span { color: var(--quiet) }
+.two { display: flex; gap: .75rem; flex-wrap: wrap } .two > label { flex: 1 1 8rem }
+dialog .hint { font-size: .875rem; margin-top: .5rem }
+#toast { position: fixed; z-index: 5; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); display: grid; justify-content: center; pointer-events: none }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 1rem; background: var(--ink); color: var(--ground); border-radius: 8px; padding: .5rem .5rem .5rem 1.1rem; min-height: 56px; box-shadow: 0 10px 30px rgb(0 0 0 / .25); max-width: 34rem }
+.toast span { overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden } .toast span:last-child { padding-right: .6rem }
+.toast .btn { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ground) 55%, transparent) }
+.toast .btn:hover { color: var(--ink) }
+
+@media (min-width: 600px) { .sheet .num { font-size: 11rem } .sheet .wd { font-size: 2.25rem } .sheet .left { font-size: 1.75rem } }
+@media (min-width: 1100px) {
+  body { padding-inline: 2.5rem }
+  main { max-width: none; grid-template-columns: clamp(15rem, 20vw, 32rem) minmax(0, 1fr) clamp(21rem, 25vw, 34rem); gap: clamp(2.5rem, 3.2vw, 5rem); align-items: start; padding-top: .75rem }
+  [data-view] #sheet { display: block; position: sticky; top: 1.5rem }
+  .sheet { display: block; border: 0; padding: 0 }
+  .sheet .wd { font-size: clamp(1.9rem, 2.3vw, 3.4rem); border-bottom: 4px solid; padding-bottom: .5rem } .sheet .num { font-size: 94cqi; margin-top: .06em } .sheet .mo { color: inherit; font-weight: 600; font-size: 1.0625rem; border-top: 1px solid; padding-top: .6rem; margin-top: .75rem } .sheet .left { font-size: clamp(1.6rem, 1.9vw, 2.8rem); margin-top: 1.25rem }
+  [data-view]:not([data-view=settings]) :is(#today, #pane) { display: block }
+  [data-view=settings] #settings { grid-column: 2 / 4 }
+  [data-chosen] a.name::before { background: color-mix(in oklab, var(--mark) 45%, transparent) }
+  .back { visibility: hidden }
+  #pane { background: var(--raised); border-radius: 10px; padding: 1rem 1.5rem 1.5rem }
+  [data-empty=true] main { grid-template-columns: clamp(15rem, 20vw, 32rem) minmax(0, 44rem) }
+  [data-empty=true]:not([data-view=habit]) #pane { display: none !important }
+  [data-empty=true] #none h1 { font-size: 3.5rem }
+}
+@media (min-width: 1800px) { :root { font-size: 112.5% } .month button { font-size: 1.6rem } }
+@media (min-width: 2400px) { .list { --t: 52px; --now: 76px } .list .row { min-height: 80px } .list .name b { font-size: 1.25rem } .list .day { height: 52px } .list .day.now { height: 62px } }
+@media (max-width: 420px) { .radios { gap: 4px } .radios span { font-size: .875rem; padding: 0 .5rem } }
+@media (hover: none) { .keys, h2:has(+ .keys) { display: none } }

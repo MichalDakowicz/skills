@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Course check</title><body style="font:16px/1.5 system-ui;margin:2rem">
+<h1>Course check</h1><p>Runs every step. A solution must meet its goals, a starter must not, a marked guess must be what is really printed.</p><ul id="o"></ul>
+<script type="module">
+import { LESSONS } from './course.js'; import { judge } from './judge.js'; import { run } from './runner.js';
+const bad = []; let n = 0;
+for (const s of LESSONS.flatMap(l => l.steps)) { n++;
+  if (s.k === 'write') { if (!(await judge(s, s.sol)).ok) bad.push(s.id + ': the solution does not pass'); if ((await judge(s, s.code)).ok) bad.push(s.id + ': the starter passes already'); }
+  else { const r = await run(s.code); if (r.status !== 'ok') bad.push(s.id + ': does not run'); if (s.k === 'guess' && ![r.out.at(-1), r.out.join(', ')].includes(s.opts[s.a])) bad.push(s.id + ': marked answer is not what is printed'); } }
+document.title = bad.length ? 'FAILED' : 'OK';
+o.innerHTML = (bad.length ? bad : [`All ${n} steps are right.`]).map(x => `<li>${x}</li>`).join('');
+</script></body></html>

@@ -1,0 +1,153 @@
+/* Tokens and the parts that the app and the landing page share. */
+@font-face { font-family: Abril; src: url(fonts/abril-fatface.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Abril; src: url(fonts/abril-fatface-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0 }
+@font-face { font-family: Franklin; src: url(fonts/libre-franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Franklin; src: url(fonts/libre-franklin-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0 }
+
+@property --ground { syntax: '<color>'; inherits: true; initial-value: white }
+@property --raised { syntax: '<color>'; inherits: true; initial-value: white }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: black }
+@property --quiet { syntax: '<color>'; inherits: true; initial-value: gray }
+@property --line { syntax: '<color>'; inherits: true; initial-value: gray }
+@property --mark { syntax: '<color>'; inherits: true; initial-value: gray }
+@property --red { syntax: '<color>'; inherits: true; initial-value: red }
+:root {
+  --h: 27;
+  color-scheme: light dark;
+  --ground: light-dark(oklch(.972 .004 var(--h)), oklch(.17 .012 var(--h)));
+  --raised: light-dark(oklch(.995 .001 var(--h)), oklch(.215 .014 var(--h)));
+  --ink: light-dark(oklch(.21 .02 var(--h)), oklch(.93 .008 var(--h)));
+  --quiet: light-dark(oklch(.47 .016 var(--h)), oklch(.73 .012 var(--h)));
+  --line: light-dark(oklch(.88 .006 var(--h)), oklch(.31 .014 var(--h)));
+  --edge: light-dark(oklch(.6 .014 var(--h)), oklch(.56 .014 var(--h)));
+  --mark: light-dark(oklch(.872 .006 var(--h)), oklch(.37 .016 var(--h)));   /* a day that is done and over */
+  --red: light-dark(oklch(.54 .205 var(--h)), oklch(.655 .2 var(--h)));      /* done today, and nothing else */
+  --red-fill: light-dark(oklch(.54 .205 var(--h)), oklch(.57 .2 var(--h)));
+  --deep: oklch(.27 .075 24);
+  --display: Abril, "Bodoni 72", Didot, serif;
+  --text: Franklin, "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --short: 140ms; --long: 240ms; --print: 700ms; --way: 14px;
+  transition: --ground var(--long), --raised var(--long), --ink var(--long), --quiet var(--long), --line var(--long), --mark var(--long), --red var(--long);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+@media (prefers-reduced-motion: reduce) { :root { --way: 0px; --print: 0ms } }
+
+* { box-sizing: border-box }
+html { overflow-x: clip; background: var(--ground); -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.5 var(--text); -webkit-tap-highlight-color: transparent }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0 }
+ul { list-style: none }
+button, input, textarea { font: inherit; color: inherit }
+button { cursor: pointer; border: 0; background: none; padding: 0; touch-action: manipulation }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.brand { font: 1.5rem/1 var(--display); letter-spacing: -.01em; text-decoration: none }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.1rem; border-radius: 4px; font-weight: 600; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--edge); transition: scale var(--short) var(--out), background-color var(--short), box-shadow var(--short) }
+.btn.main { background: var(--ink); color: var(--ground); box-shadow: none }
+.btn:active { scale: .97; transition-duration: 60ms }
+@media (hover: hover) { .btn:hover { background: var(--mark) } .btn.main:hover { background: color-mix(in oklab, var(--ink) 82%, var(--ground)) } }
+
+/* the day sheet */
+.sheet { container-type: inline-size; position: relative }
+.num { position: relative; font: 94cqi/.8 var(--display); letter-spacing: -.045em; white-space: nowrap; user-select: none; margin-left: -.03em }
+.num span { display: block; padding: .035em .06em .035em .02em }
+.num span + span { position: absolute; inset: 0; color: var(--red); clip-path: inset(0 0 100% 0); transition: clip-path var(--long) var(--out) }
+[data-all] .num span + span { clip-path: inset(0); transition: clip-path var(--print) cubic-bezier(.5, 0, .2, 1) }
+.wd { font: 1.75rem/1.1 var(--display); border-bottom: 4px solid; padding-bottom: .5rem }
+.mo { font-weight: 600; border-top: 1px solid; padding-top: .5rem }
+.left { font: 1.5rem/1.15 var(--display); margin-top: 1.25rem; text-wrap: balance }
+.late { color: var(--quiet); font-size: .875rem; margin-top: .35rem }
+
+/* rows */
+.list { container-type: inline-size; --t: 40px; --now: 60px }
+.list h2 { font: 600 .875rem/1.2 var(--text); color: var(--quiet); padding: 1.35rem 0 .45rem }
+.row, .heads { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; position: relative }
+.row { min-height: 64px; border-top: 1px solid var(--line) }
+.list section:last-child .row:last-child { border-bottom: 1px solid var(--line) }
+.name { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .5rem; align-items: center; padding: .4rem 0; text-decoration: none; align-content: center; min-height: 63px }
+a.name::before { content: ''; position: absolute; inset: 0 -.75rem; border-radius: 4px; transition: background-color var(--short); z-index: -1 }
+a.name::after { content: ''; position: absolute; inset: 0 }
+@media (hover: hover) { a.name:hover::before { background: color-mix(in oklab, var(--mark) 45%, transparent) } }
+.name:focus-visible { outline-offset: 0 }
+.name b { font-weight: 600; font-size: 1.0625rem; line-height: 1.2; grid-column: 2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.name:not(:has(.dot)) b, .name small { grid-column: 1 / -1 }
+.name small { color: var(--quiet); font-size: .8125rem; line-height: 1.35 }
+.dot { width: .625rem; height: .625rem; border-radius: 50%; background: var(--tint) }
+[data-tint="1"] { --tint: light-dark(oklch(.58 .08 250), oklch(.7 .07 250)) }
+[data-tint="2"] { --tint: light-dark(oklch(.58 .07 160), oklch(.7 .065 160)) }
+[data-tint="3"] { --tint: light-dark(oklch(.66 .09 80), oklch(.76 .08 80)) }
+[data-tint="4"] { --tint: light-dark(oklch(.58 .08 310), oklch(.7 .07 310)) }
+[data-tint="5"] { --tint: light-dark(oklch(.58 .08 200), oklch(.7 .065 200)) }
+[data-tint="6"] { --tint: light-dark(oklch(.52 .02 60), oklch(.68 .02 60)) }
+.rate { grid-column: 2; margin-left: 1rem; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; min-width: 4.6em; font-size: .9375rem }
+.rate small, .heads .rate { font-weight: 400; color: var(--quiet); font-size: .8125rem }
+.days { grid-column: 3; margin-left: 1rem; display: flex; gap: 4px; align-items: center; position: relative; z-index: 1 }
+.heads + section h2 { margin-top: -1.65rem; padding-top: 0; position: relative; width: max-content }
+.heads { height: 1.65rem; align-items: start; font-size: .8125rem; color: var(--quiet) }
+.heads .days span { width: var(--t); text-align: center }
+.heads .days .now { width: var(--now); color: var(--ink); font-weight: 700; margin-left: 4px }
+.day { position: relative; width: var(--t); height: 44px; border-radius: 4px; color: var(--quiet); font-variant-numeric: tabular-nums; font-size: .9375rem; isolation: isolate; transition: color var(--short), scale var(--short) var(--out), box-shadow var(--short) }
+.day::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--mark); clip-path: inset(0 0 100% 0); transition: clip-path var(--short) var(--out) }
+.day[data-state=done] { color: var(--ink); font-weight: 700 }
+.day[data-state=done]::before { clip-path: inset(0) }
+.day::after, .month button::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--ink); scale: 0 1; transform-origin: left; transition: scale var(--short) var(--out) }
+.day[data-state=part]::after, .month [data-state=part]::after { scale: var(--part) 1 }
+.day:active { scale: .92; transition-duration: 60ms }
+.day:focus-visible { z-index: 1 }
+@media (hover: hover) { .day:not(.now):hover { box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink) } .day.now:not([data-state=done]):hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 99px color-mix(in oklab, var(--mark) 60%, transparent) } }
+.day.now { width: var(--now); height: 52px; margin-left: 4px; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); font-weight: 600; font-size: 1.0625rem }
+.day.now small { font-weight: 400; font-size: .8125rem }
+.day.now::before { background: var(--red-fill) }
+.day.now::after { background: var(--red); left: 9px; right: 9px; bottom: 7px }
+.day.now[data-state=rest], .day.now[data-state=off] { box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--quiet) }
+.day.now[data-state=done] { box-shadow: inset 0 0 0 2px transparent }
+.day svg { display: none }
+.day.now svg { display: block; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset var(--short) var(--out), opacity 60ms }
+.day.now span { transition: opacity var(--short) }
+.day.now[data-state=done] svg { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--long) var(--out) 60ms, opacity 1ms 60ms }
+.day.now[data-state=done] span { opacity: 0 }
+.day[data-note] span::after, .month [data-note] span::after { content: ''; position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor }
+.shift { display: none }
+/* extra width shows more days */
+.list [data-back] { display: none }
+.list :is([data-back="0"], [data-back="1"], [data-back="2"]) { display: block }
+.list .rate { display: none }
+@container (min-width: 340px) { .list [data-back="3"] { display: block } }
+@container (min-width: 500px) { .list :is([data-back="4"], [data-back="5"], [data-back="6"]) { display: block } }
+@container (min-width: 640px) { .list .rate { display: block } }
+@container (min-width: 760px) { .list :is([data-back="7"], [data-back="8"]) { display: block } }
+@container (min-width: 815px) { .list :is([data-back="9"], [data-back="10"]) { display: block } }
+@container (min-width: 950px) { .list :is([data-back="11"], [data-back="12"], [data-back="13"]) { display: block } }
+@container (min-width: 1520px) { .list :is([data-back="14"], [data-back="15"], [data-back="16"], [data-back="17"], [data-back="18"], [data-back="19"], [data-back="20"]) { display: block } }
+
+/* month and year */
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px }
+.month > span { text-align: center; font-size: .8125rem; color: var(--quiet); padding-bottom: .25rem }
+.month button { position: relative; aspect-ratio: 1 / .92; min-height: 44px; width: 100%; border-radius: 4px; font: 1.375rem/1 var(--display); color: var(--quiet); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--short), background-color var(--short), color var(--short), box-shadow var(--short), scale var(--short) var(--out) }
+.month [data-state=done] { background: var(--mark); color: var(--ink) }
+.month .now { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink) }
+.month .now[data-state=done] { background: var(--red-fill); color: #fff; box-shadow: none }
+.month [data-state=off] span { text-decoration: line-through 2px }
+.month [data-state=rest]:not(.now) { font-size: 1rem }
+.month button:disabled { color: var(--edge); font-size: 1rem; cursor: default }
+.month [aria-pressed=true] { outline-color: var(--ink) }
+.month button:focus-visible { outline: 3px solid var(--ink) }
+.month button:not(:disabled):active { scale: .94 }
+@media (hover: hover) { .month button:not(:disabled, [data-state=done]):hover { background: color-mix(in oklab, var(--mark) 45%, transparent) } }
+.year { display: block; width: 100%; height: auto; overflow: visible }
+.year text { font: 7.5px var(--text); fill: var(--quiet) }
+.year rect { transition: fill var(--long); fill: transparent; stroke: var(--line); stroke-width: 1 }
+.year .done { fill: var(--quiet); stroke: none } .year .part { fill: var(--mark); stroke: none } .year .now { fill: var(--red); stroke: none } .year .rest { stroke: none; fill: color-mix(in oklab, var(--line) 45%, transparent) }
+
+/* one of a few */
+.seg { display: inline-flex; padding: 3px; border-radius: 6px; background: color-mix(in oklab, var(--mark) 60%, var(--ground)); isolation: isolate; max-width: 100% }
+.seg button { position: relative; min-height: 38px; padding: 0 .9rem; font-weight: 600; font-size: .9375rem; color: var(--quiet); transition: color var(--short) }
+.seg [aria-pressed=true] { color: var(--ground) }
+.seg i { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; border-radius: 4px; background: var(--ink) }
+@media (hover: hover) { .seg [aria-pressed=false]:hover { color: var(--ink) } }
+@media (pointer: coarse) { .seg button { min-height: 44px } }

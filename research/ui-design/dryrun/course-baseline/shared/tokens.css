@@ -1,0 +1,106 @@
+@font-face { font-family: "Sofia Sans"; src: url(../fonts/sofiasans.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Sofia Sans"; src: url(../fonts/sofiasans-ext.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: "Sofia XCond"; src: url(../fonts/sofiaxcond.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Red Hat Mono"; src: url(../fonts/redhatmono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --text: "Sofia Sans", system-ui, sans-serif;
+  --display: "Sofia XCond", "Arial Narrow", sans-serif;
+  --mono: "Red Hat Mono", ui-monospace, Consolas, monospace;
+
+  --livery: #00573f;      /* the bus */
+  --on-livery: #ffffff;
+  --sky: #f7bfd1;         /* pink behind the bus */
+  --on-sky: #0c211a;
+  --dot: #f0ea3a;         /* a lit disc */
+  --board: #131512;
+
+  --ground: #edf2ee;
+  --panel: #ffffff;
+  --ink: #0c211a;
+  --muted: #4b6058;
+  --rule: #cbd7d0;
+  --edge: #7d9389;         /* outlines of controls */
+  --act: #00573f;         /* buttons and links */
+  --on-act: #ffffff;
+  --act-hover: #007253;
+  --tint: #dcebe3;
+  --alert: #a93208;
+  --alert-tint: #fde8de;
+  --focus: #0b57d0;
+
+  --code-ink: #0c211a;
+  --code-key: #8a1f63;
+  --code-str: #00664a;
+  --code-num: #a03a00;
+  --code-note: #5d6f67;
+  --code-call: #1b4fa8;
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --livery: #003d2c;
+  --sky: #5b2a3d;
+  --on-sky: #fbe9ef;
+  --ground: #0d1613;
+  --panel: #15211d;
+  --ink: #e7f0eb;
+  --muted: #a0b3aa;
+  --rule: #2d3d37;
+  --edge: #647b71;
+  --act: #74dcb2;
+  --on-act: #06231a;
+  --act-hover: #98ebc9;
+  --tint: #1d342b;
+  --alert: #ff9e78;
+  --alert-tint: #3a2017;
+  --focus: #8ab8ff;
+  --code-ink: #e7f0eb;
+  --code-key: #f3a0cb;
+  --code-str: #86dfb6;
+  --code-num: #ffb27d;
+  --code-note: #93a69d;
+  --code-call: #9cc3ff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.125rem/1.5 var(--text); color: var(--ink); background: var(--ground); }
+h1, h2, h3, p, ul, ol, dl, dd, pre, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--act); text-underline-offset: .18em; }
+code, pre, kbd, textarea { font-family: var(--mono); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .5rem 1.25rem; border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--act); color: var(--on-act); touch-action: manipulation; }
+.btn:active { translate: 0 1px; }
+.btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--edge); }
+@media (hover: hover) { .btn:hover { background: var(--act-hover); } .btn.quiet:hover { background: var(--tint); } }
+
+/* flip-dot board */
+.sign { display: block; background: var(--board); border-radius: 10px; padding: 10px 12px; }
+.sign canvas { display: block; width: 100%; aspect-ratio: 96 / 19; }
+
+/* editor: a real textarea over a coloured copy of its text */
+.ed { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); font: 500 1rem/1.6 var(--mono); color: var(--code-ink); font-variant-ligatures: none; }
+.ed-nums { padding: .75rem .5rem .75rem .75rem; text-align: right; color: var(--code-note); user-select: none; white-space: pre; min-width: 2.75rem; }
+.ed-nums .bad { color: #fff; background: #c23c0d; border-radius: 4px; padding: 0 .3rem; margin-right: -.3rem; }
+.ed-scroll { position: relative; overflow-x: auto; overflow-y: hidden; }
+.ed-in { position: relative; display: grid; min-width: 100%; width: max-content; min-height: 100%; }
+.ed-in > * { grid-area: 1 / 1; margin: 0; padding: .75rem 1.5rem .75rem .5rem; font: inherit; letter-spacing: 0; white-space: pre; tab-size: 2; min-height: 100%; }
+.ed-paint { pointer-events: none; }
+.ed-in textarea { width: 100%; resize: none; overflow: hidden; border: 0; outline: 0; background: transparent; color: transparent; caret-color: var(--ink); }
+.ed-in textarea::selection { background: rgb(11 87 208 / .25); color: transparent; }
+.ed:has(textarea:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: inherit; }
+.t-key { color: var(--code-key); }
+.t-str { color: var(--code-str); }
+.t-num { color: var(--code-num); }
+.t-note { color: var(--code-note); font-style: italic; }
+.t-call { color: var(--code-call); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

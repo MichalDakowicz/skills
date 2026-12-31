@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Notes · Oh, and</title>
+<meta name="description" content="Notes that wait for the person or place they are for.">
+<meta name="theme-color" content="#fbf5f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1711" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="../fonts/Figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../card.css">
+<link rel="stylesheet" href="app.css">
+<script>
+  // letters typed before the app is there are kept
+  window.early = { text: '', stop: null };
+  { const f = e => {
+      const el = document.getElementById('early');
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || document.activeElement === el && el || !/^(#\/?)?$/.test(location.hash)) return;
+      if (document.activeElement && document.activeElement !== document.body) return;
+      e.preventDefault(); early.text += e.key;
+    };
+    addEventListener('keydown', f); early.stop = () => removeEventListener('keydown', f); }
+</script>
+<script>try { const t = JSON.parse(localStorage.getItem('oh-and.prefs') || '{}').theme; if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault(); document.querySelector('main a, main button')?.focus()">To the notes</a>
+<header class="top">
+  <button class="ib" id="menu" type="button" aria-label="Menu"></button>
+  <a class="logo" href="#/">Oh, and</a>
+  <div class="find" role="search"><input id="q" type="search" placeholder="Search" aria-label="Search notes" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="ib" id="q-clear" type="button" aria-label="Clear the search"></button></div>
+  <button class="ib" id="theme" type="button" aria-label="Light or dark" title="Light or dark"></button>
+</header>
+<aside id="side"></aside>
+<div class="page">
+  <div id="trouble" role="alert" hidden></div>
+  <div class="composer-host"><section class="ed composer empty"><textarea id="early" rows="1" aria-label="Note" placeholder="Write a note, or “Mum: return the ladder”"></textarea></section></div>
+  <script>if (matchMedia('(hover: hover) and (pointer: fine)').matches && /^(#\/?)?$/.test(location.hash)) { const el = document.getElementById('early'); el.value = early.text; early.text = ''; if (window === top) el.focus() }</script>
+  <main id="main"></main>
+</div>
+<div id="new" hidden></div>
+<div id="chosen" role="toolbar" aria-label="Selected notes" hidden></div>
+<dialog id="note" aria-label="Note"></dialog>
+<noscript>This app needs JavaScript. Your notes stay in this browser.</noscript>
+</body>
+</html>

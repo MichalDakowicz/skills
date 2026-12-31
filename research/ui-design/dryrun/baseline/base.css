@@ -1,0 +1,70 @@
+/* Shared by the landing page and the app: type, colour, and the sheet with a corner that folds. */
+@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Registered so the fold can be animated. */
+@property --fold{syntax:"<length>";inherits:true;initial-value:0px}
+
+:root{
+  color-scheme:light dark;
+  --ground:light-dark(#dfe9f2,#0e161e);
+  --ink:light-dark(#10202e,#e8f0f6);
+  --ink-2:light-dark(#465a6b,#9fb2c2);
+  --line:light-dark(#b9c9d7,#2d3c4a);
+  --raise:light-dark(#fff,#1b2732);
+  --hover:light-dark(#10202e14,#e8f0f61a);
+  --tomato:#f0452b;
+  --focus:light-dark(#0b57c9,#8cc4f5);
+  --danger:light-dark(#a31c15,#ff9d8f);
+  --display:Gabarito,"Trebuchet MS",sans-serif;
+  --text:Atkinson,Verdana,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.45 var(--text)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* A sheet: pale front, strong back. The back shows only where the corner is folded. */
+.sheet{--front:light-dark(#fff,#1e2a35);--back:#f0452b;position:relative;isolation:isolate;--fold:13px;transition:--fold .28s var(--ease)}
+.sheet[data-color=butter]{--front:light-dark(#ffeea6,#4c3a0e);--back:#f2b705}
+.sheet[data-color=peach]{--front:light-dark(#ffd9c2,#4b2f1f);--back:#ef7a35}
+.sheet[data-color=pink]{--front:light-dark(#ffcfde,#4c2636);--back:#e6508a}
+.sheet[data-color=lilac]{--front:light-dark(#dfd5ff,#362c57);--back:#8160de}
+.sheet[data-color=sky]{--front:light-dark(#b7dbfb,#17395a);--back:#2a82d4}
+.sheet[data-color=mint]{--front:light-dark(#c0ecd4,#17402f);--back:#1a9a69}
+.sheet[data-color=stone]{--front:light-dark(#cfd6d9,#36414a);--back:#61717c}
+.sheet::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:3px;background:var(--front);clip-path:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%)}
+.sheet[data-folded]{--fold:36px}
+.corner{position:absolute;top:0;right:0;width:44px;height:44px;z-index:3;touch-action:manipulation}
+.corner::before{content:"";position:absolute;top:0;right:0;width:var(--fold);height:var(--fold);clip-path:polygon(0 0,100% 100%,0 100%);border-bottom-left-radius:3px;
+  background:linear-gradient(45deg,var(--back) 34%,color-mix(in oklab,var(--back) 78%,#000) 50%)}
+.corner:focus-visible{outline-offset:-3px}
+@media(hover:hover){
+  .sheet:not([data-folded]):hover{--fold:17px}
+  .sheet:not([data-folded]):has(.corner:hover){--fold:28px}
+  .sheet[data-folded]:has(.corner:hover){--fold:26px}
+}
+
+/* Tick boxes, the same everywhere. */
+.tick{appearance:none;flex:none;width:18px;height:18px;margin:0;border:2px solid color-mix(in oklab,var(--ink) 62%,var(--front,transparent));border-radius:3px;cursor:pointer;display:grid;place-content:center}
+.tick::before{content:"";width:10px;height:10px;scale:0;background:var(--front,#fff);clip-path:polygon(12% 46%,0 60%,40% 96%,100% 18%,86% 6%,38% 68%);transition:scale .16s var(--ease)}
+.tick:checked{background:var(--ink);border-color:var(--ink)}
+.tick:checked::before{scale:1}
+
+.wordmark{font:800 26px/1 var(--display);letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.wordmark svg{width:24px;height:28px;flex:none}
+
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

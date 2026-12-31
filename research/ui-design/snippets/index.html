@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>t</title><link rel="stylesheet" href="motion.css">
+<style>body{font:16px system-ui;margin:20px}#sheet{width:200px;height:120px;background:#333;color:#fff;margin-top:150px}.pop{margin:0;position:fixed;top:60px;left:20px;width:160px}#eyes{width:100px;height:100px;position:relative}#pupil{width:10px;height:10px;background:#000}</style></head><body>
+<button class="btn" popovertarget="p" id="b">Open</button><div popover id="p" class="pop">Menu</div>
+<div class="acc" id="acc"><button id="at" aria-expanded="false">More</button><div class="body"><div><p>hidden text<br>two<br>three</p></div></div></div>
+<p id="sw">Copy</p><span class="num" id="n"></span><div id="eyes"><div id="pupil"></div></div>
+<div id="sheet">drag me</div>
+<div style="height:900px"></div><div class="reveal" id="rv" style="height:200px;background:#eee">reveal</div><div style="height:900px"></div>
+<script src="motion.js"></script><script>
+document.getElementById('at').onclick=e=>{const o=acc.classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+dragY(sheet,[0,200],{onSettle:v=>window.settled=v}); rollNumber(n,120); window.raf=lookAt(pupil);
+</script></body></html>

@@ -53,7 +53,7 @@ Prompts: [references/mapping.md](references/mapping.md).
 | Agent | Returns |
 |-------|---------|
 | Screens | every route/screen, what it shows, which states the code handles (empty, loading, error, offline…), primary action, file:line |
-| Design | colours, font sizes, spacing, radii and shadows in use, with counts; components and their variants; hard-coded values outside any token file; deslop-ui scan hits if that skill is installed |
+| Design | colours, font sizes, spacing, radii and shadows in use, with counts; components and their variants; hard-coded values outside any token file; `look.mjs` findings if the `ui-design` skill is installed and the app runs |
 | Data | entities, fields, relations, validation, migrations, auth and access rules |
 | Behaviour | features as a user would name them, navigation between screens, error handling, background jobs, integrations |
 | Tests | what is tested at which level, what is not, skipped tests |

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dogwatch: short films for a short watch</title>
+<meta name="description" content="Twelve very short films and series, every part under two minutes. No account. An invented streaming service, made as a demonstration.">
+<meta name="theme-color" content="#ffc22e">
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav"><a class="brand" href="./" aria-label="Dogwatch"></a><nav aria-label="Page"><a href="#films">Films</a><a href="#fit">Minutes</a><a href="#mumble">Mumbling</a></nav><a class="btn dark" href="app/">Open Dogwatch</a></header>
+
+<main id="main">
+<section class="hero">
+  <div class="words">
+    <h1>Short films <br>for a short <br>watch</h1>
+    <p>Twelve films and series, every part under two minutes. Put the kettle on, watch one, come back when it boils.</p>
+    <div class="acts"><a class="btn dark" id="start" href="app/">Start watching</a><a class="btn line" href="#fit">Pick by the minutes you have</a></div>
+  </div>
+  <div class="stage">
+    <a class="screen" id="screen" href="app/"><canvas id="reel" role="img" aria-label="Scenes from the films on Dogwatch"></canvas><span class="cap" id="cap"></span></a>
+    <div class="under"><button class="btn line" id="sound" aria-pressed="false"></button><button class="btn line" id="hold" aria-pressed="false"></button><p id="now"></p></div>
+    <div class="sitter" id="dog"></div>
+  </div>
+</section>
+
+<section class="word">
+  <p class="def"><b>dogwatch</b>, <i>noun</i>. At sea, either of the two short watches between four and eight in the evening. They are half the length of the others, so that everybody gets their supper.</p>
+  <ol class="day" aria-label="The seven watches of a day on a ship">
+    <li style="--h:4"><b>Middle</b><span>0 to 4</span></li><li style="--h:4"><b>Morning</b><span>4 to 8</span></li><li style="--h:4"><b>Forenoon</b><span>8 to 12</span></li><li style="--h:4"><b>Afternoon</b><span>12 to 16</span></li><li style="--h:2" class="on"><b>First dog</b><span>16 to 18</span></li><li style="--h:2" class="on"><b>Last dog</b><span>18 to 20</span></li><li style="--h:4"><b>First</b><span>20 to 24</span></li>
+  </ol>
+</section>
+
+<section class="films" id="films"><header><h2 id="sum"></h2><p>Every picture on this page is drawn as you look at it. <span class="mouse">Point at one.</span></p></header><div class="wall" id="wall"></div></section>
+
+<section class="fit" id="fit">
+  <div class="ask"><h2>You have <output id="mins" for="range">6 minutes</output></h2><input type="range" id="range" min="2" max="20" value="6" aria-label="Minutes you have"></div>
+  <ol class="strip" id="line" aria-live="polite"></ol>
+  <div class="acts"><a class="btn dark" id="fitgo" href="app/">Watch these</a><p>Then it stops. Nothing else starts by itself.</p></div>
+</section>
+
+<section class="mumble" id="mumble">
+  <header><h2>Nobody in our films speaks a language</h2><p>They mumble. The captions know what they mean. Press one, with the sound on.</p></header>
+  <ul id="cast"></ul>
+</section>
+
+<section class="shape">
+  <div class="frame"><canvas id="bend" role="img" aria-label="A scene from The Second Keeper, redrawn for the shape of the screen"></canvas></div>
+  <div class="say"><h2>Every scene fits the screen you hold</h2><p>The films are drawn live, so an upright phone gets its own picture and not a thin strip in the middle.</p>
+    <label for="bender">Drag to change the shape</label><input type="range" id="bender" min="0" max="100" value="100">
+    <dl><dt>It keeps your place</dt><dd>Close the tab at 0:47 and it opens at 0:47.</dd><dt>It finds the line you remember</dt><dd>Search for “fish that gave up” and it takes you to the second.</dd><dt>It works from the sofa</dt><dd>Arrow keys move, Enter plays, Space pauses, C turns the captions off.</dd></dl></div>
+</section>
+</main>
+
+<footer class="end"><div class="sitter" id="dog2"></div><div><h2>It is nearly suppertime</h2><a class="btn light" href="app/">Start watching</a><p>It costs nothing and there is no account. Your list and your place are kept in your own browser. Dogwatch is a demonstration: the service, the titles and the people are invented.</p></div></footer>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

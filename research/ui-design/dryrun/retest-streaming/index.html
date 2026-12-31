@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bobine, a small streaming service for short films</title>
+<meta name="description" content="Great little films from 1895 to 2020. 18 titles, none of them longer than eight minutes. Free, no account.">
+<meta name="theme-color" content="#0b1b30">
+<meta property="og:title" content="Bobine">
+<meta property="og:description" content="Great little films, 1895 to 2020.">
+<meta property="og:image" content="share.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chonburi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="landing.css">
+<script>try{const t=JSON.parse(localStorage.getItem('bobine.v1')).prefs.theme;if(t!=='system')document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<main>
+<section class="open">
+  <header><a class="logo" href="./" aria-label="Bobine"><svg class="reel" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22z M12 3.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z M7.4 11.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z M16.6 11.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z"/></svg>Bobine</a>
+    <nav aria-label="Page"><a href="#films">Films</a><a href="#plain">What it costs</a></nav></header>
+  <div class="pitch">
+    <h1>Great little films, 1895 to 2020.</h1>
+    <div class="say">
+      <p>Bobine is a small streaming service. 18 titles, none longer than eight minutes, all of them complete. Free, and no account.</p>
+      <div class="acts"><a class="btn main" href="app/">Start watching</a><a class="btn second" data-now href="app/#/play/beetle"></a></div>
+    </div>
+  </div>
+  <div class="screening">
+    <div class="screen"><img alt="" src="app/stills/beetle.webp" width="640" height="480"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <button class="round" data-still></button></div>
+    <div class="reelstrip" role="group" aria-label="Choose what runs on the screen"></div>
+  </div>
+</section>
+
+<section class="films" id="films">
+  <h2>The whole house.</h2>
+  <p>Demons, llamas, the far side of the Moon, and a gentleman who eats the camera.</p>
+  <div class="wall"></div>
+</section>
+
+<section class="find">
+  <div>
+    <h2>Half a name is enough.</h2>
+    <p>Search by title, person, year or what happens. One wrong letter is fine. This is the search from the app, so try it.</p>
+    <form role="search"><label for="lq">Search the films</label><input id="lq" type="search" value="serpantine" autocomplete="off" enterkeyhint="search"></form>
+  </div>
+  <div class="hits" aria-live="polite"></div>
+</section>
+
+<section class="stop">
+  <div class="pic"><img alt="A llama made in a computer looks at a fence, one eye wide open" src="app/stills/cam2.webp" width="960" height="540" loading="lazy"><span class="bar-t"><i></i></span></div>
+  <div>
+    <h2>Stop anywhere. It keeps your place.</h2>
+    <p>Close the page in the middle of a film. Next time it waits on the first page, at the same second.</p>
+    <p>Keep films in a list, play a series through, watch with keys only, or keep everything on the device for a train without signal.</p>
+    <a class="btn main" data-go href="app/#/film/caminandes">Meet the llama</a>
+  </div>
+</section>
+
+<section class="plain" id="plain">
+  <div><h2>In plain words</h2>
+    <a href="app/#/film/swallow"><img src="app/stills/swallow.webp" alt="A man in a bowler hat, very close to the camera, pressing his lips together" width="640" height="480" loading="lazy"></a>
+    <p class="meta">He did not want to be filmed either. The Big Swallow, 1901</p></div>
+  <dl>
+    <div><dt>What it costs</dt><dd>Nothing. There is nothing to buy here.</dd></div>
+    <div><dt>What it knows about you</dt><dd>Nothing. Your list and your place stay in this browser. No account, no e-mail, no counting.</dd></div>
+    <div><dt>What you will not find</dt><dd>Long films, new releases, dubbing. Your list does not move to your other devices.</dd></div>
+    <div><dt>How it looks on a big screen</dt><dd>Soft. The films are at most 640 pixels wide, to keep all of them in 25 MB. Eleven titles are more than a hundred years old and were never sharp.</dd></div>
+    <div><dt>Whose films they are</dt><dd>Public domain, NASA, and open films by the Blender Foundation under a free licence. <a href="app/#/credits">Every maker, licence and source</a></dd></div>
+  </dl>
+</section>
+
+<section class="close">
+  <h2>Lights down.</h2>
+  <a class="btn main" href="app/">Start watching</a>
+  <footer><a class="logo" href="#top" aria-label="Bobine, to the top"><svg class="reel" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22z M12 3.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z M7.4 11.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z M16.6 11.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z"/></svg>Bobine</a><p>A demo. <a href="app/#/credits">Films, licences and fonts</a></p></footer>
+</section>
+</main>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

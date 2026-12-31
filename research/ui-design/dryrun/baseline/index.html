@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dogear: a notes app with corners you can fold</title>
+<meta name="description" content="Write it down, fold the corner of what matters, and it stays on top. Your notes stay on your device. Brings your Google Keep notes along.">
+<meta name="theme-color" content="#8cc4f5">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<section class="page hero" id="top">
+  <header class="top">
+    <a class="wordmark" href="#top"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0h13l11 11v17H0z" fill="#fff"/><path d="M13 0v11h11z" fill="#f0452b"/></svg>Dogear</a>
+    <nav aria-label="Page"><a href="#keep">Coming from Keep</a><a href="#answers">Straight answers</a><a class="go" href="app/index.html">Open Dogear</a></nav>
+  </header>
+  <main id="main" class="wrap heroin">
+    <div class="say">
+      <h1><span>Fold a corner.</span> <span>Find it again.</span></h1>
+      <p class="lead">Dogear is a notes app for shopping lists, door codes and half-ideas. Write it down, fold the corner of what matters, and it stays on top.</p>
+      <p class="cta"><a class="btn" href="app/index.html">Open Dogear</a><a class="under" href="#keep">Bring your Google Keep notes</a></p>
+      <p class="fine">Free. No account. Your notes stay on this device.</p>
+    </div>
+    <form class="sheet live" id="live" data-color="plain">
+      <label for="livetext">This note works. Try it.</label>
+      <textarea id="livetext" rows="5" placeholder="Something you must not forget"></textarea>
+      <div class="papers" role="group" aria-label="Paper colour" id="papers"></div>
+      <div class="livefoot"><button class="btn" type="submit" disabled>Keep this note</button><p id="livesay" role="status">It will be in the app when you open it.</p></div>
+      <button type="button" class="corner" id="livecorner" aria-pressed="false" aria-label="Fold the corner: keep this note at the top"></button>
+    </form>
+  </main>
+</section>
+
+<section class="page fold-demo" aria-labelledby="h-fold">
+  <i class="flap"></i>
+  <div class="wrap">
+    <div class="duo">
+      <h2 id="h-fold">One habit instead of a system</h2>
+      <p>Most notes matter for a day. A few matter for a year. Fold the corner of those and they move to the front. Unfold one and it goes back to where it was. Go on, press a corner.</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<section class="page shots" aria-labelledby="h-shots">
+  <i class="flap"></i>
+  <div class="wrap">
+    <h2 id="h-shots">All of it in sight</h2>
+    <p class="sub">Your notes hang on one wall in the colours you gave them. What is due today comes first, then what you folded, then the rest in the order you left it.</p>
+    <figure>
+      <img class="desk" src="shots/desk.webp" width="2560" height="1600" alt="Dogear on a computer: a wall of coloured notes with a writing box above it and labels on the left" loading="lazy">
+      <img class="phone" src="shots/phone.webp" width="780" height="1600" alt="Dogear on a phone, in dark colours, with the writing box at the bottom under the thumb" loading="lazy">
+      <figcaption>The app itself, with made-up notes. Dark colours follow your device.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="page works" aria-labelledby="h-works">
+  <i class="flap"></i>
+  <div class="wrap">
+    <h2 id="h-works">Quick enough to use in a queue</h2>
+    <div class="benches">
+      <div class="bench wide">
+        <div><h3>Type it plainly</h3><p>Start a line with a dash and it becomes a tick box. End with a hashtag and the note gets that label. Change the text and watch the note.</p>
+          <label class="vh" for="quick">Quick note</label><textarea id="quick" rows="6" spellcheck="false">Saturday market
+- Beetroot
+- Eggs, a dozen
+- That cheese from last time
+#home</textarea></div>
+        <div id="quickout" class="out"></div>
+      </div>
+      <div class="bench"><h3>Tick it off</h3><p>Ticked things sink to the bottom, so the next thing to pick up is always at the top. No need to open the note.</p><div id="tickout"></div></div>
+      <div class="bench"><h3>Find it by any word</h3><p>Search looks in titles, text, lists, labels and the archive.</p>
+        <label class="vh" for="find">Search these notes</label><input id="find" type="search" value="key" autocomplete="off"><ul id="findout" aria-live="polite"></ul></div>
+    </div>
+    <p class="also">Also here: reminders, pictures, archive, a bin that waits 30 days, undo, keyboard shortcuts, and a wall that opens without a connection once you have been there.</p>
+  </div>
+</section>
+
+<section class="page keep" id="keep" aria-labelledby="h-keep">
+  <i class="flap"></i>
+  <div class="wrap">
+    <h2 id="h-keep">Moving out of Google Keep</h2>
+    <ol class="steps">
+      <li><h3>Ask Google for your notes</h3><p>Open <a href="https://takeout.google.com" target="_blank" rel="noopener noreferrer">takeout.google.com</a>, untick everything, tick Keep. Google makes a zip file for you to download.</p></li>
+      <li><h3>Give the zip to Dogear</h3><p>In the app, open Backup and settings and choose the file. It is read on your device and sent nowhere.</p></li>
+      <li><h3>Carry on</h3><p>Changed your mind? One press on Undo takes them all out again. Your notes in Keep are not touched.</p></li>
+    </ol>
+    <div class="moves">
+      <div><h3>Comes with you</h3><ul><li>Titles, text and links</li><li>Lists, with their ticks</li><li>Labels and colours</li><li>Pinned notes, as folded ones</li><li>Pictures</li><li>The archive</li></ul></div>
+      <div><h3>Stays behind</h3><ul><li>Reminders</li><li>Voice recordings</li><li>Who a note was shared with</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="page answers" id="answers" aria-labelledby="h-answers">
+  <i class="flap"></i>
+  <div class="wrap">
+    <h2 id="h-answers">Straight answers</h2>
+    <dl>
+      <div><dt>Where are my notes?</dt><dd>In this browser, on this device. No server has a copy, which also means nobody can recover them for you. If you clear the browser's data, they are gone.</dd></div>
+      <div><dt>So how do I keep them safe?</dt><dd>Save a backup: one file with every note and picture. The app always shows when you last did it.</dd></div>
+      <div><dt>Does it sync to my phone?</dt><dd>No. Each device has its own wall. You can carry a backup file across, and if both have the same note, the newer one wins.</dd></div>
+      <div><dt>Can I share a list?</dt><dd>Not a live one. You can copy a note as text and send it to anyone. If you shop from one shared list every day, Keep does that and Dogear does not.</dd></div>
+      <div><dt>Will reminders wake me?</dt><dd>Only while Dogear is open. Otherwise the note waits at the top of the wall for the next time you look. Set an alarm for the train.</dd></div>
+      <div><dt>Can I leave again?</dt><dd>Yes. Save everything as plain text at any time and take it wherever you like.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="page last">
+  <i class="flap"></i>
+  <div class="wrap"><h2>Write it down.</h2><a class="btn" href="app/index.html">Open Dogear</a></div>
+</section>
+
+<footer class="wrap"><p>Dogear. Every note on this page is made up.</p><p>Set in Gabarito and Atkinson Hyperlegible Next, whose 0 never looks like an O. Both are free under the Open Font License (<a href="fonts/LICENSE-Gabarito.txt">Gabarito</a>, <a href="fonts/LICENSE-AtkinsonHyperlegibleNext.txt">Atkinson</a>).</p></footer>
+
+<script src="store.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>
