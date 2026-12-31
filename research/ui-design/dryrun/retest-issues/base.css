@@ -1,0 +1,130 @@
+/* Tokens and the parts that the app and the page share: type, colour, buttons, one row of the list. */
+@font-face { font-family: Schibsted; src: url(fonts/schibsted.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: Schibsted; src: url(fonts/schibsted-ext.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF }
+@font-face { font-family: Commit; src: url(fonts/commit-mono.woff2) format('woff2'); font-weight: 400; font-display: swap }
+
+@property --side { syntax: '<color>'; inherits: true; initial-value: #f6f6f6 }
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #fff }
+@property --raised { syntax: '<color>'; inherits: true; initial-value: #fff }
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #f0f0f0 }
+@property --chosen { syntax: '<color>'; inherits: true; initial-value: #e6e6e6 }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #e0e0e0 }
+@property --edge { syntax: '<color>'; inherits: true; initial-value: #868686 }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #181818 }
+@property --second { syntax: '<color>'; inherits: true; initial-value: #535353 }
+@property --third { syntax: '<color>'; inherits: true; initial-value: #6a6a6a }
+@property --on-ink { syntax: '<color>'; inherits: true; initial-value: #fff }
+@property --signal { syntax: '<color>'; inherits: true; initial-value: #b93815 }
+@property --hover { syntax: '<percentage>'; inherits: false; initial-value: 0% }
+@property --on { syntax: '<percentage>'; inherits: false; initial-value: 0% }
+
+:root {
+  color-scheme: light dark;
+  --side: light-dark(oklch(.972 .001 250), oklch(.145 .003 250));
+  --ground: light-dark(oklch(1 0 0), oklch(.178 .003 250));
+  --raised: light-dark(oklch(1 0 0), oklch(.215 .003 250));
+  --tint: light-dark(oklch(.955 .001 250), oklch(.232 .003 250));
+  --chosen: light-dark(oklch(.93 .002 250), oklch(.268 .004 250));
+  --line: light-dark(oklch(.915 .002 250), oklch(.268 .004 250));
+  --edge: light-dark(oklch(.62 .003 250), oklch(.54 .004 250));
+  --ink: light-dark(oklch(.21 .003 250), oklch(.95 .002 250));
+  --second: light-dark(oklch(.44 .003 250), oklch(.78 .003 250));
+  --third: light-dark(oklch(.515 .003 250), oklch(.665 .003 250));
+  --on-ink: light-dark(oklch(1 0 0), oklch(.19 .003 250));
+  --signal: light-dark(oklch(.52 .165 34), oklch(.755 .135 36));      /* someone has to act: late, blocked, urgent */
+  --veil: light-dark(rgb(20 20 22 / .22), rgb(0 0 0 / .5));
+  --shade: 0 1px 2px light-dark(rgb(0 0 0 / .05), rgb(0 0 0 / .3)), 0 12px 40px -8px light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .7));
+
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --short: 120ms;
+  --long: 200ms;
+  --moment: 320ms;                      /* only for the written line that becomes its row */
+  --way: 8px;
+  --flip: var(--long) steps(2, jump-none);
+  transition: --side var(--long) linear, --ground var(--long) linear, --raised var(--long) linear, --tint var(--long) linear, --chosen var(--long) linear, --line var(--long) linear,
+    --ink var(--flip), --second var(--flip), --third var(--flip), --on-ink var(--flip), --edge var(--flip), --signal var(--flip);
+
+  --control: 9px; --menu: 14px; --card: 14px; --sheet: 16px; --window: 20px;
+  --mono: Commit, ui-monospace, Consolas, monospace;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+@media (prefers-reduced-motion: reduce) { :root { --way: 0px } }
+
+*, ::before, ::after { box-sizing: border-box }
+body { margin: 0; background: var(--side); color: var(--ink); font: 400 14px/1.5 Schibsted, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; text-size-adjust: 100% }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit }
+button { border: 0; background: none; padding: 0; cursor: pointer; text-align: inherit }
+a { color: inherit; text-decoration: none }
+[hidden] { display: none !important }
+:focus { outline: none }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+::selection { background: var(--ink); color: var(--on-ink) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+svg { display: block; flex: none }
+.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+kbd { font: 11px/18px var(--mono); min-width: 18px; padding: 0 4px; border-radius: 5px; text-align: center; color: var(--third); box-shadow: inset 0 0 0 1px var(--line); display: inline-block }
+
+/* the name: the cursor block stands behind it */
+.name { display: inline-flex; align-items: baseline; gap: .1em; font-weight: 700; letter-spacing: -.035em }
+.name::after, .cursor { content: ''; display: inline-block; width: .46em; height: .74em; background: currentColor; border-radius: .06em; translate: 0 .02em }
+
+/* buttons */
+.b { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: var(--control); font-weight: 500; font-size: 13px; white-space: nowrap; color: var(--second);
+  background: color-mix(in oklab, var(--tint) var(--hover), transparent); transition: --hover 150ms, scale var(--short) var(--out) }
+.b:active { scale: .97; transition-duration: 60ms }
+.b[aria-expanded=true] { --hover: 100%; color: var(--ink) }
+.b.line { box-shadow: inset 0 0 0 1px var(--line); color: var(--ink) }
+.b.main { background: color-mix(in oklab, var(--second) calc(var(--hover) * .6), var(--ink)); color: var(--on-ink); border-radius: 99px; padding: 0 15px; font-weight: 600 }
+.b.main kbd { color: inherit; box-shadow: inset 0 0 0 1px currentColor; opacity: .62 }
+.b.icon { width: 32px; padding: 0 }
+.b.danger { color: var(--signal) }
+@media (hover: hover) { .b:hover { --hover: 100%; transition-duration: 0s, var(--short) } }
+
+/* one row of the list */
+.row { position: relative; display: grid; align-items: center; min-height: 34px; padding: 0 10px 0 0; border-radius: 10px; font-size: 13px; cursor: default;
+  grid-template-columns: 30px var(--num, 62px) 24px 26px minmax(80px, auto) auto 1fr auto auto 86px 32px;
+  grid-template-areas: 'pick num prio state title sub block proj labels due who';
+  background: color-mix(in oklab, var(--tint) var(--hover), transparent); transition: --hover 150ms }
+.row.cur { --hover: 100%; transition-duration: 0s }
+.row.open, .row.picked { background: var(--chosen) }
+.row > * { min-width: 0 }
+.row .pick { grid-area: pick; justify-self: center }
+.row .pick::after { content: ''; position: absolute; inset: -7px }
+.row .num { grid-area: num; font: 12px/1 var(--mono); letter-spacing: -.02em; color: var(--third); white-space: nowrap }
+.row .prio { grid-area: prio } .row .state { grid-area: state }
+.row .title { grid-area: title; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 34px; outline: none }
+.row .title::before { content: ''; position: absolute; inset: -1px 0 }      /* the whole row opens it */
+.row:has(.title:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px }
+.row > :is(button, .pick) { position: relative; z-index: 1 }
+.row .sub { grid-area: sub; display: flex; align-items: center; gap: 4px; color: var(--third); font-size: 12px; font-variant-numeric: tabular-nums }
+.row .labels { grid-area: labels; display: flex; gap: 10px; color: var(--second); font-size: 12px; white-space: nowrap }
+.row .when { display: none }
+.row .proj { grid-area: proj; color: var(--third); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.row :is(.block, .sub) { min-width: max-content }
+.row .block { grid-area: block; color: var(--signal); font-size: 12px; white-space: nowrap }
+.row :is(.sub, .proj, .labels, .block):not(:empty) { margin-left: 14px }
+.row .due { grid-area: due; justify-self: end; font-size: 12px; color: var(--third); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; min-height: 26px; min-width: 26px; padding: 0 6px; border-radius: 7px }
+.row .due.late { color: var(--signal) }
+.row .who { grid-area: who; justify-self: end }
+.row.done .title, .row.done .prio { color: var(--third) } .row.done .pr-1 { color: inherit }
+.ib { display: grid; place-items: center; width: 24px; height: 26px; border-radius: 7px; color: var(--second); background: color-mix(in oklab, var(--chosen) var(--hover), transparent); transition: --hover 150ms }
+.ib[aria-expanded=true] { --hover: 100% }
+.due { background: color-mix(in oklab, var(--chosen) var(--hover), transparent); transition: --hover 150ms }
+@media (hover: hover) { .ib:hover, button.due:hover { --hover: 100%; transition-duration: 0s } }
+.dot { display: inline-flex; align-items: center; gap: 6px }
+.dot::before { content: ''; width: 7px; height: 7px; border-radius: 99px; background: var(--dot); flex: none }
+.grey { --dot: light-dark(oklch(.68 0 0), oklch(.62 0 0)) } .brick { --dot: light-dark(oklch(.6 .11 25), oklch(.68 .1 25)) } .ochre { --dot: light-dark(oklch(.7 .1 80), oklch(.75 .09 80)) } .moss { --dot: light-dark(oklch(.6 .075 135), oklch(.7 .07 135)) }
+.teal { --dot: light-dark(oklch(.6 .06 200), oklch(.7 .06 200)) } .slate { --dot: light-dark(oklch(.57 .065 255), oklch(.69 .06 255)) } .plum { --dot: light-dark(oklch(.55 .075 330), oklch(.68 .07 330)) }
+.face { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 99px; font-size: 9.5px; font-weight: 650; letter-spacing: 0; line-height: 1; background: var(--chosen); color: var(--second); box-shadow: 0 0 0 1px var(--line) }
+.row:is(.open, .picked) .face { background: var(--ground) }
+.face.me, .row:is(.open, .picked) .face.me { background: var(--ink); color: var(--on-ink); box-shadow: none }
+.face.none svg { margin: auto } .face.none { background: none; box-shadow: inset 0 0 0 1px var(--edge); opacity: .55; color: var(--third) }
+.st-doing, .st-review { color: var(--ink) } .st-done, .st-canceled, .st-backlog { color: var(--third) }
+.pr-1 { color: var(--signal) } .pr-0 { color: var(--edge) }
+input[type=checkbox] { appearance: none; margin: 0; width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--edge); display: grid; place-items: center; cursor: pointer; background: color-mix(in oklab, var(--ink) var(--on), transparent); transition: --on var(--short); flex: none }
+input[type=checkbox]::before { content: ''; width: 10px; height: 8px; background: var(--on-ink); clip-path: polygon(0 52%, 14% 38%, 38% 64%, 86% 8%, 100% 22%, 38% 94%); scale: 0; transition: scale var(--short) var(--out) }
+input[type=checkbox]:checked { --on: 100%; box-shadow: none } input[type=checkbox]:checked::before { scale: 1 }
+@media (prefers-reduced-motion: reduce) { input[type=checkbox]::before { transition: none } }

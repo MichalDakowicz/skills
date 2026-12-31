@@ -1,0 +1,55 @@
+/* The page of Snag. Same tokens as the app; the one louder thing is the size of the headline. */
+html { scroll-behavior: smooth; scroll-padding-top: 24px }
+body { font-size: 17px; background: var(--ground); overflow-x: clip }
+.wrap { width: min(100% - 2 * var(--edge-x), 1840px); margin-inline: auto }
+:root { --edge-x: clamp(20px, 3.4vw, 96px); --gap: clamp(88px, 11vw, 176px) }
+.skip { position: fixed; z-index: 9; top: 8px; left: 8px; translate: 0 -200% } .skip:focus { translate: none } #made > * { scroll-margin-bottom: 40px }
+h1, h2 { font-weight: 640; text-wrap: balance }
+h2 { font-size: clamp(30px, 2.9vw, 52px); line-height: 1.06; letter-spacing: -.032em }
+.sig { color: var(--signal) }
+.say p { color: var(--second); margin-top: 18px; max-width: 46ch; text-wrap: pretty }
+.lnk { color: var(--ink); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 4px; text-decoration-thickness: 1px; border-radius: 4px } .lnk:focus-visible { outline-offset: 1px }
+
+.top { display: flex; align-items: center; justify-content: space-between; height: 72px } .top .name { font-size: 24px } .top nav { display: flex; align-items: center; gap: 4px } .top .b { height: 36px; font-size: 14px; border-radius: 99px; padding: 0 14px } .top .b.icon { width: 36px; padding: 0 }
+.big.b { height: 48px; padding: 0 22px; font-size: 16px; border-radius: 99px } .b.quiet { color: var(--ink) }
+
+/* the headline stands on one line, as wide as the page */
+.hero { container-type: inline-size; padding-top: clamp(18px, 2.6vw, 52px) }
+h1 { font-size: clamp(46px, 7.2cqi, 134px); line-height: 1; letter-spacing: -.05em; margin-left: -.045em; font-weight: 660 }
+.lead { display: grid; grid-template-columns: minmax(0, 37em) auto; justify-content: space-between; align-items: center; gap: 24px 48px; margin: clamp(18px, 1.9vw, 34px) 0 clamp(26px, 2.6vw, 48px) } .lead p { font-size: clamp(17px, 1.35vw, 22px); line-height: 1.45; color: var(--second); text-wrap: pretty } .go { display: flex; flex-wrap: wrap; gap: 6px }
+.window { position: relative; border-radius: 24px; overflow: hidden; background: var(--side); box-shadow: 0 0 0 1px var(--line), var(--shade); height: clamp(620px, 52cqi, 1000px); animation: rise calc(var(--long) * 2) var(--out) } .window iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; color-scheme: light dark }
+@keyframes rise { from { translate: 0 calc(var(--way) * 3); opacity: .4 } }
+.shot { display: none } .note { font-size: 14px; color: var(--third); margin-top: 16px; max-width: 80ch }
+
+section { margin-top: var(--gap) } .hero { margin-top: 0 }
+@media (min-width: 2200px) { body { font-size: 20px } .rows .row { min-height: 54px; font-size: 17px } .rows .row .title { line-height: 54px } .rows .row :is(.num, .labels, .proj, .block, .due) { font-size: 15px } .top .b, .note, .foot { font-size: 16px } .keys dl div { height: 54px; font-size: 18px } }
+/* two shares of the width run through the page: 5 and 7 of 12 */
+.write, .keys, .limits { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 5vw, 96px); align-items: start }
+.demo { min-width: 0 }
+#line { display: flex; align-items: center; height: clamp(72px, 6vw, 104px); padding: 0 clamp(14px, 1.3vw, 24px) 0 clamp(26px, 2.2vw, 40px); border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--edge) } #line:focus-within { box-shadow: inset 0 0 0 2px var(--ink) } #line input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: clamp(20px, 2.05vw, 36px); font-weight: 600; letter-spacing: -.024em } #line input::placeholder { color: var(--third); opacity: 1 } #line .b { height: 44px; font-size: 15px; padding: 0 18px }
+.same { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--long) var(--out); padding: 0 12px } .same.on { grid-template-rows: 1fr } .same > div { min-height: 0; overflow: hidden } .same p { font-size: 13px; color: var(--third); padding: 14px 12px 2px } .same a { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; height: 36px; padding: 0 12px; border-radius: 10px } .same .num { font: 13px var(--mono); color: var(--third) } .same .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .same a:focus-visible { outline-offset: -2px } @media (hover: hover) { .same a:hover { background: var(--tint) } }
+.rows .row { min-height: 46px; font-size: 15px; grid-template-columns: 16px 70px 28px 30px minmax(60px, auto) auto 1fr auto auto 96px 40px } .rows .row .title { line-height: 46px } .rows .row .num { font-size: 13px } .rows .row :is(.labels, .proj, .block, .due, .sub) { font-size: 13px } .rows .pick { visibility: hidden } .rows .row > button { pointer-events: none } .rows .title::before { content: none } .rows .title { cursor: text } #frame { padding-top: 14px }
+.rows .proj { display: none } .rows .due { display: grid; align-items: center }
+
+.look > h2 { text-wrap: wrap } .limits h2 { position: sticky; top: 32px } .look .table { margin: clamp(28px, 3vw, 48px) 0 36px; border-block: 1px solid var(--line); padding: 8px 0 } .look .row .proj { display: block } .look dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 72px) } .look dt { font-weight: 600; font-size: 18px; letter-spacing: -.012em } .look dd { color: var(--second); margin-top: 6px; max-width: 38ch; text-wrap: pretty }
+
+/* the one deep section */
+.board { background: light-dark(oklch(.2 .003 250), oklch(.215 .003 250)); color: oklch(.95 .002 250); padding: clamp(56px, 6vw, 112px) 0 0; overflow: hidden; margin-inline: clamp(12px, 1.5vw, 24px); border-radius: 32px } .board .wrap { width: min(100% - 2 * clamp(20px, 3.4vw - 1.5vw + 12px, 80px), 1840px) } .board .say { display: grid; grid-template-columns: 5fr 7fr; gap: 16px clamp(32px, 5vw, 96px); align-items: start } .board .say p { color: oklch(.78 .003 250); margin-top: 6px } .board img { display: block; width: 100%; height: auto; margin-top: clamp(36px, 4vw, 64px); border-radius: 24px 24px 0 0; box-shadow: 0 0 0 1px oklch(.32 .003 250) }
+
+.keys dl { columns: 2; column-gap: clamp(32px, 4vw, 72px) } .keys dl div { display: flex; justify-content: space-between; align-items: center; height: 46px; border-top: 1px solid var(--line); break-inside: avoid; font-size: 16px } .keys kbd { font-size: 13px; line-height: 24px; min-width: 24px; padding: 0 6px; border-radius: 7px; color: var(--ink) }
+.limits dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--line) } .limits dt { font-weight: 600; letter-spacing: -.008em } .limits dd { color: var(--second); text-wrap: pretty; max-width: 56ch }
+
+.end { border-top: 1px solid var(--line); padding-top: clamp(48px, 5vw, 88px); display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap } .end .h { font-size: clamp(38px, 4.9vw, 92px); font-weight: 650; line-height: 1.02; letter-spacing: -.046em; text-wrap: balance; max-width: 13em } .end .cursor { margin-left: .1em }
+.foot { display: flex; gap: 26px; flex-wrap: wrap; color: var(--third); font-size: 14px; padding: clamp(56px, 6vw, 110px) 0 36px } .foot span { margin-right: auto } .foot a { line-height: 28px } .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px }
+
+@media (min-width: 761px) and (max-width: 1100px) { .lead { grid-template-columns: 1fr } .write, .keys, .limits, .board .say { grid-template-columns: 1fr } .say p { max-width: 60ch } .look .row .proj { display: none } }
+@media (max-width: 760px) {
+  body { font-size: 16px } .top { height: 64px } .far { display: none !important } .top .b, .top .b.icon { height: 44px } .top .b.icon { width: 44px }
+  .hero { padding-top: 14px } h1 { font-size: clamp(38px, 14cqi, 76px); letter-spacing: -.046em } h1 span { display: block } .lead { grid-template-columns: 1fr; margin: 16px 0 26px; gap: 20px } .go .b { flex: 1 1 100% } .lead p { font-size: 17px }
+  .window { height: auto } .window .shot, .shot img { display: block; width: 100%; height: auto } .window { aspect-ratio: 780 / 1300 } .window iframe { display: none } .live { display: none }
+  .write, .keys, .limits, .board .say { grid-template-columns: minmax(0, 1fr); gap: 28px } .board .say { gap: 8px } .look dl { grid-template-columns: 1fr; gap: 20px }
+  #line { height: auto; padding: 0; box-shadow: none; flex-direction: column; align-items: stretch; gap: 10px } #line:focus-within { box-shadow: none } #line input { flex: none; height: 56px; border-radius: 28px; padding: 0 20px; box-shadow: inset 0 0 0 1.5px var(--edge); font-size: 17px } #line input:focus { box-shadow: inset 0 0 0 2px var(--ink) } #line .b { height: 48px } #line kbd { display: none } .same { padding: 0 } .same a { height: 44px }
+  .rows .row { grid-template-columns: 30px 28px minmax(0, 1fr) auto auto 34px; grid-template-areas: 'state title title title title who' 'prio num labels block due who'; padding: 8px 0; row-gap: 0 } .rows .row .title { white-space: normal; line-height: 1.35; padding: 2px 0 } .rows .row .pick, .rows .row .sub, .rows .row .proj, .look .row .proj { display: none } .rows .row .num { min-width: 66px } .rows .row .labels { overflow: hidden } .rows .row:has(.block:not(:empty)) .labels { display: none } .rows .row .block { grid-column: 3 / 5; margin-left: 48px !important } .rows .row .labels { margin-left: 48px !important }
+  .board img { width: 230%; max-width: none; margin-left: -39% } .keys dl { columns: 1 } .limits dl div { grid-template-columns: 1fr } .end .b { width: 100% }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .window { animation: none } .same { transition: none } }

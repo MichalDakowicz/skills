@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snag: issue tracking, one line at a time</title>
+<meta name="description" content="An issue tracker for small software teams. Write down what broke, press Enter, go back to your code. No account, no server.">
+<meta property="og:title" content="Snag: issue tracking, one line at a time">
+<meta property="og:description" content="An issue tracker for small software teams. No account, no server.">
+<meta property="og:image" content="pictures/share.png">
+<meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.getItem('snag-theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="page.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip b main" href="#start">Go to the content</a>
+<header class="top wrap">
+  <a class="name" href="./">Snag</a>
+  <nav aria-label="Page"><a class="b far" href="#keys">Keys</a><a class="b far" href="#limits">What it does not do</a><button class="b icon" id="theme" aria-label="Colours"></button><a class="b line" href="app/">Open Snag</a></nav>
+</header>
+<main id="start">
+  <section class="hero wrap">
+    <h1>Issue tracking, <span>one line at a time</span></h1>
+    <div class="lead">
+      <p>Snag is an issue tracker for small software teams. Write down what broke, press Enter, and you are back in your code.</p>
+      <div class="go"><a class="b main big" href="app/">Write your first issue</a><a class="b big quiet" href="app/?demo">Look around in a sample</a></div>
+    </div>
+    <a class="skip b main" href="#write">Go past the running app</a>
+    <div class="window" id="window">
+      <a class="shot" href="app/?demo"><picture><source srcset="pictures/phone-dark.webp" media="(prefers-color-scheme: dark)"><img src="pictures/phone-light.webp" width="780" height="1300" alt="The list on a phone: four issues in progress, one of them two days late, one blocked by number 97."></picture></a>
+    </div>
+    <p class="note">This is Snag itself, with the issues of an invented team that builds a booking system for boat clubs. <span class="live">Change anything.</span></p>
+  </section>
+
+  <section class="write wrap" id="write" aria-labelledby="h-write">
+    <div class="say">
+      <h2 id="h-write">Write it down before you lose the thread</h2>
+      <p>You are deep in one thing and trip over another. It needs a title, nothing else. State, person, priority and date can come later, or in the same breath if you know them.</p>
+      <p>If somebody was faster, you see it while you type: <button class="lnk" id="try">wrong day in the booking</button> is one to try.</p>
+    </div>
+    <div class="demo">
+      <form id="line"><input aria-label="Title of a new issue" placeholder="What needs doing?" maxlength="120" autocomplete="off" enterkeyhint="done"><button class="b main">Create issue <kbd>Enter</kbd></button></form>
+      <div class="same" id="same"></div>
+      <div id="frame"><ul class="rows" id="made"></ul></div>
+    </div>
+  </section>
+
+  <section class="look wrap" aria-labelledby="h-look">
+    <h2 id="h-look">Colour means somebody has to act</h2>
+    <div class="table"><ul class="rows" id="look"></ul></div>
+    <dl>
+      <div><dt class="sig">2 days late</dt><dd>By how much, not only that it is.</dd></div>
+      <div><dt class="sig">Blocked by 97</dt><dd>The number that holds it up. When 97 is done, the words go by themselves.</dd></div>
+      <div><dt>Everything else</dt><dd>Stays grey, except for the small dots of your own labels. The circle fills as the work goes on, so the state needs no colour.</dd></div>
+    </dl>
+  </section>
+
+  <section class="board">
+    <div class="wrap">
+      <div class="say"><h2>The same issues, as a board</h2><p>For the Monday when everyone looks at one screen. Drag a card, or open it with a tap and change its state there. Group by person or project if that is the question.</p></div>
+      <img src="pictures/board-dark.webp" width="2680" height="1560" loading="lazy" alt="The board in the dark version: columns Todo, In progress, In review and Done with cards of the sample team.">
+    </div>
+  </section>
+
+  <section class="keys wrap" id="keys" aria-labelledby="h-keys">
+    <div class="say"><h2 id="h-keys">Your hands stay on the keys</h2><p>Most are printed where the action is, and <kbd>?</kbd> shows them all. On a phone the same things are in the row and in the issue.</p></div>
+    <dl>
+      <div><dt>New issue</dt><dd><kbd>C</kbd></dd></div><div><dt>Go anywhere</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd></dd></div>
+      <div><dt>Up and down the list</dt><dd><kbd>K</kbd> <kbd>J</kbd></dd></div><div><dt>Open, close</dt><dd><kbd>Enter</kbd> <kbd>Esc</kbd></dd></div>
+      <div><dt>State</dt><dd><kbd>S</kbd></dd></div><div><dt>Priority</dt><dd><kbd>P</kbd></dd></div>
+      <div><dt>Person</dt><dd><kbd>A</kbd></dd></div><div><dt>Give it to me</dt><dd><kbd>I</kbd></dd></div>
+      <div><dt>Labels</dt><dd><kbd>L</kbd></dd></div><div><dt>Due date</dt><dd><kbd>D</kbd></dd></div>
+      <div><dt>Search, forgives a typo</dt><dd><kbd>/</kbd></dd></div><div><dt>Filter</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>List or board</dt><dd><kbd>B</kbd></dd></div><div><dt>Copy the branch name</dt><dd><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>.</kbd></dd></div>
+      <div><dt>Take back</dt><dd><kbd>Ctrl</kbd> <kbd>Z</kbd></dd></div><div><dt>All of them</dt><dd><kbd>?</kbd></dd></div>
+    </dl>
+  </section>
+
+  <section class="limits wrap" id="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits">What it does not do</h2>
+    <dl>
+      <div><dt>It does not sync</dt><dd>There is no server. Your issues are in one browser, on one device. To hand them on, export one file, pictures included, and a colleague opens it. Two people cannot work on the same list at the same time.</dd></div>
+      <div><dt>It does not notify</dt><dd>Nobody gets a mail when an issue is given to them.</dd></div>
+      <div><dt>It does not know your repository</dt><dd>It copies a branch name with the number in it. It does not see the pull request.</dd></div>
+      <div><dt>It does not plan sprints</dt><dd>There are projects, dates and an order of your own. No cycles, no points.</dd></div>
+      <div><dt>It does not ask who you are</dt><dd>No account, nothing to pay, nothing sent anywhere. If you clear the data of the browser, the issues are gone, so keep a file.</dd></div>
+    </dl>
+  </section>
+
+  <section class="end wrap">
+    <p class="h">Hit a snag? One line, then back to work<span class="cursor" aria-hidden="true"></span></p>
+    <a class="b main big" href="app/">Write your first issue</a>
+  </section>
+</main>
+<footer class="foot wrap"><span>Snag is a working name.</span><a href="app/?demo">Sample</a><a href="licences.html">Typefaces and icons</a></footer>
+</body>
+</html>

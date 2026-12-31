@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Snag</title>
+<meta name="description" content="The issues of your team, in this browser.">
+<meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.getItem('snag-theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip b main" href="#list">Go to the issues</a>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Views">
+    <header><a class="name" id="home" href="../index.html" title="About Snag">Snag</a><button class="b icon" id="theme"></button></header>
+    <button class="b main new" data-do="new">New issue <kbd>C</kbd></button>
+    <nav id="nav" aria-label="Views"></nav>
+    <footer id="sidefoot"></footer>
+  </aside>
+  <main class="sheet" id="main">
+    <header class="head" id="head">
+      <button class="b icon burger" id="burger" aria-label="Views" title="Views"></button>
+      <h1 id="title" tabindex="-1"></h1>
+      <div class="tools" id="tools">
+        <label class="find"><span class="sr">Search these issues</span><i id="findicon"></i><input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search"><kbd>/</kbd></label>
+        <button class="b" id="filter" data-do="filter"></button>
+        <button class="b" id="display" data-do="display"></button>
+        <div class="seg" id="layout" role="group" aria-label="Layout"></div>
+      </div>
+    </header>
+    <div class="chips" id="chips" hidden></div>
+    <div class="notice" id="notice" role="alert" hidden></div>
+    <div class="scroll" id="scroll"><div id="list" tabindex="-1"></div></div>
+    <div class="bulk" id="bulk" role="toolbar" aria-label="Selected issues" hidden></div>
+  </main>
+  <aside class="panel" id="panel" aria-label="Issue"><div class="sheet" id="detail"></div></aside>
+  <footer class="status" id="status"></footer>
+</div>
+<div class="bottom" id="bottom"><button class="b icon" data-do="side" aria-label="Views" title="Views"></button><button class="b main" data-do="new">New issue</button></div>
+<div class="pop" id="menu" popover></div>
+<dialog class="new-issue" id="new" aria-label="New issue"></dialog>
+<dialog class="palette" id="palette" aria-label="Search and commands"></dialog>
+<dialog class="plain" id="help" aria-labelledby="helptitle"></dialog>
+<dialog class="plain" id="ask" aria-labelledby="asktitle"></dialog>
+<dialog class="viewer" id="viewer" aria-label="Picture"></dialog>
+<div class="toasts" id="toasts"></div>
+<div class="sr" id="live" role="status"></div>
+<noscript>Snag runs entirely in the browser and needs JavaScript.</noscript>
+</body>
+</html>

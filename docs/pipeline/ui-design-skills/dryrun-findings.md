@@ -100,6 +100,8 @@ And: **"the design still lacks animation, even in simple places like changing th
 
 2026-12-31, after Folio and Net 30: **"the designs are more square than they should be, all around".** Cause: no radius values in the skills, so builders took 4 px. From now on a scale by role, clearly rounder; sharp needs a reason. The agent of the issue tracker got this as a message, so that build does not prove it.
 
+Same day, with a crop of Folio's selected row: **"look out for things like this"**, a step of one pixel where a row's background and the shadow that widens it do not line up. Pictures of whole pages hide it, so `look.mjs` gets a zoom sheet.
+
 ## From the retests with the finished skills (builder's words), to fix in the skills
 Notes ("Oh, and"), built and self-checked:
 - `look.mjs` reports everything behind an open dialog or menu (119 contrast lines). It should skip what is inert or covered by a modal.

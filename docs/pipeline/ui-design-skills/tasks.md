@@ -6,8 +6,8 @@ status: active
 Main checkout, branch `feat/ui-design-skills`.
 | Slice | Role | Brief | Folder, port | Waits for |
 |---|---|---|---|---|
-| 8c | runner | in chat: commit 5j, 5k, 5l and docs, push | skills, docs | commit |
-| 7i | senior | in chat: issue tracker with its page, no hint about the look | `research/ui-design/dryrun/retest-issues/`, 4824 | does it choose quiet by itself? |
+| 8d | runner | in chat: commit 5m, 5n, 5o, `retest-issues/`, docs, push, keep the PR a draft | skills, research, docs | commit, CI |
+| 7j | verifier | briefs/7j-verifier.md | `retest-issues/` ("Snag", built), 4833 | proof |
 
 Decision: the films of Bobine (24 MB) stay out of git, the repo is a skills repo that people clone.
 
@@ -17,9 +17,9 @@ Draft PR #18 is open, CI green (9 s). Not in it: `research/ui-design/BRIEF.md` (
 
 User, 2026-12-31: agents must not play sound. Every test browser starts muted (Chromium `--mute-audio`, Firefox `media.volume_scale` 0.0); put this into each brief that touches Bobine.
 
-Everything up to 5i is committed and pushed (c04830c), CI green.
+Everything up to 5l is committed and pushed (0b61e3e), CI green.
 
-Next: a fresh agent builds a work tool with its page from the user's kind of sentence, without a hint about the look (does it choose quiet by itself?), show it, then commit, merge, clean-up, card to the user, `status: done`. With the last commit: `skills/blueprint/references/design-system.md` asks for "one confident accent", make it follow the register. After the merge: install `ui-design` and `functional-ui-design` the way the other skills are installed, then remove `deslop-ui` (copies in `.claude`, `.codex`, `.gemini`, `.gemini/config`, `.agents`, `.config/opencode`, `.copilot`; compare with the repo version before deleting; `.claude-school/skills` is a junction to `.claude/skills`).
+Next: result of 7j into `dryrun-findings.md`, only general gaps into the skills, then merge, clean-up, card to the user, `status: done`. Snag was shown to the user in chat. After the merge: install `ui-design` and `functional-ui-design` the way the other skills are installed, then remove `deslop-ui` (copies in `.claude`, `.codex`, `.gemini`, `.gemini/config`, `.agents`, `.config/opencode`, `.copilot`; compare with the repo version before deleting; `.claude-school/skills` is a junction to `.claude/skills`).
 Waiting for the user: nothing (their view of the two courses is welcome).
 ## Slices
 - [x] 1. Finish the synthesis with the last two site studies
@@ -36,6 +36,9 @@ Waiting for the user: nothing (their view of the two courses is welcome).
 - [x] 7. Retests with the finished skills, covers P5: notes and streaming (rechecked after fixes, two small limits noted), checked against every point in `dryrun-findings.md` and against Dogear and Dogwatch
 - [x] 7c. A fresh agent planned "a habit tracker, unique and really good looking" with the skills: only known functions, no invention. Its four unclear spots went to 5f
 - [x] 5j. Register first (quiet, balanced, expressive), new `quiet.md`, tried on two invoice tools (`evidence/dryrun/quiet/`), read and accepted, not committed
+- [x] 7i. "Snag", an issue tracker from one sentence: the fresh agent chose the quiet register by itself (shapes were given by message)
+- [x] 5o. Nine last lines from Snag, blueprint accent follows the register, 23 tests pass. The Firefox right-click line was not reproduced
+- [x] 5n. `look.mjs` writes `zoom.png` for one-pixel faults (shows the step in old Folio), rule "one surface is one shape", 22 tests pass, not committed
 - [x] 5m. `deslop-ui` retired in the repo, references in orchestrator, blueprint, blueprint-audit and fleet moved, not committed
 - [x] 5l. Rounder shapes by default, values by role and register, tried on Folio and Net 30 (`evidence/dryrun/quiet/*-round-*`), accepted
 - [x] 5k. All eight faults from the review fixed, 21 tests pass, not committed
