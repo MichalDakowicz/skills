@@ -68,8 +68,8 @@ The sign may cross edges and empty space. It never lies on the content it points
 | Errors with loss, payment, consent, deletion | None. Plain words: what happened, what is safe, what next |
 
 - In an app the idea never sets the size, order or emphasis of people's own content. Meaning does.
-- Serious does not mean grey. A bank can have huge type and a strong colour and still a sober payment form.
-- Letting an app take its ground colour from the chosen content (cover, course, project) is lively and costs nothing, as long as the surfaces are plain and text is checked on each colour.
+- Serious does not mean grey. A bank can have huge type and one strong accent and still a sober payment form.
+- Letting an app take its ground colour from the chosen content (cover, course, project) is lively and costs nothing, as long as it is the deep or pale version of that colour, the surfaces are plain and text is checked on each colour.
 - For children: no guilt for missed days, no public ranking by default, no character that acts hurt or claims to be a friend, and a visible point to stop.
 - A look that is only dark or only light is a choice, not an accident: say it. Never override the system setting without a switch in plain view.
 
@@ -84,10 +84,10 @@ Skeleton     known layout: ___
 Idea         speaks and looks like ___, because ___
 Voice        who is speaking, one sample line
 Type         display ___, text ___, why this voice
-Colour       owner ___ from ___, its one job; how much of the screen on page / in app
+Colour       owner ___ from ___, its one job; large areas ___ (neutral, pale, deep), bright only on ___
 Sign         ___, only in: ___, ___, ___
 Pictures     which kind, from where
-Motion       one moment that moves, the rest is response only
+Motion       it moves like ___: curve ___, short ___, long ___, way ___, used by every change; the one moment: ___
 Left out     what goes plain or missing so that this can be loud
 ```
 

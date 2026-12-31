@@ -23,17 +23,17 @@ Buttons are named with verbs and what they act on: "Delete habit", not "OK".
 - The empty field shows what it can do and what it will become: a hint with real examples, and small visible buttons for list, tick list, picture or date. A blank box says "text only".
 
 **While typing**
-- The parts have names people can see: a title line that looks like a title and says "Title" when empty, then the text. Decide and show what happens when one is missing. If the first line becomes the title by itself, show that at once.
+- The parts have names people can see: a title line that looks like a title and says "Title" when empty, then the text. All of them are there from the start, so that each can be filled first. Decide and show what happens when one is missing. If the first line becomes the title by itself, show that at once.
 - Offer a plain list and a tick list as two things. `- ` makes a bullet, `[] ` makes a tick box.
 - Enter continues the list. Enter on an empty line ends it. Backspace at the start removes the bullet and keeps the text. Ctrl+Z straight after an automatic change gives back the typed characters.
 - Do not react to Enter while `event.isComposing` is true. Japanese, Chinese and Korean words are confirmed with it.
-- Typing, pasting, dropping, importing and sharing go through **one parser**, in every field of the app. Pasted text keeps lists and links and loses fonts and colours.
+- Typing, pasting, dropping, importing and sharing go through **one parser**, in every field of the app. Pasted text keeps lists and links and loses fonts and colours. Lists in plain text count too (`- red`, `[ ] pack`), also in a new, empty item.
 - Text that is highlighted by painting it behind a textarea: look at it in dark mode too, the colours come from two layers.
 - One undo history covers text, format, ticks, moves and deletes.
 
 **Leaving**
 - Save by itself after each short pause and when the page is hidden. Keep a local copy that survives a crash. Quiet when it works, loud when it fails.
-- Leaving a new, empty item removes it. Leaving one that holds a single letter keeps it.
+- Leaving a new, empty item removes it, also after a reload. One where only the type, a colour or a format was chosen is still empty. Leaving one that holds a single letter keeps it.
 - Closing brings the person back to the same item with the same scroll.
 
 **On the phone:** text at 16 px or more, otherwise iOS zooms in. Tools sit directly above the keyboard: `interactive-widget=resizes-content` in the viewport tag does this in Chrome, Safari needs `visualViewport`.
@@ -78,12 +78,17 @@ Menus: under about 12 entries, by frequency, the key printed beside each, one le
 
 Hover and selection appear at once and fade in about 150 ms.
 
+**How controls change:** the marker of a tab or segmented control travels, a switch slides, a menu opens and closes, a list closes its gaps. Tested code is in `motion-recipes.md` of `ui-design`. If the app draws a part anew after each press, a CSS transition there does nothing and the focus is lost: change the elements that are there.
+
 ## Dialogs
-`<dialog>` with `showModal()` holds the focus and closes on Esc. Check that focus returns to the opener. For something destructive the focus starts on the safe button. A click outside does not close a form that has input in it.
+`<dialog>` with `showModal()` holds the focus and closes on Esc. Check that focus returns to the opener. Safari does not focus a clicked button, so keep the opener yourself and call `opener.focus()` after closing. For something destructive the focus starts on the safe button. A click outside does not close a form that has input in it.
+
+**A double click on the button that closes it** must not hit what lies underneath: for 300 ms after closing, swallow a click at the same spot. Let clicks by key through (`event.detail === 0`).
 
 ## Lists and selection
 - The whole row opens the item, and it is a link if the item has an address.
-- After an action the focus goes to the next item, so that working through a list needs no aiming.
+- Where the focus goes: after a choice in a menu, back to the control that opened it, even if the item was drawn again. After delete or archive, to the next item. After undo, to the item that came back. Never to the page itself.
+- A button that its own press switches off ("Next month" in the last month, "Send" while it works) loses the focus if it gets `disabled`. Use `aria-disabled="true"` and ignore further presses, or move the focus on.
 - Several items: click selects, Shift+click a range, Ctrl/Cmd+click adds, Esc clears. On touch, tick boxes appear after "Select" or a long press. Say what happened to all, with one undo. If some failed, they stay selected.
 - Anything that replaces a person's own work (a template, a solution, an import) offers it back, also after a reload.
 - Dragging is an extra. The menu offers "Move up", "Move to ...".
@@ -119,6 +124,7 @@ function rove(list, items) {
 ```
 
 ## Search
+- On a phone the opened search takes the whole row. Beside other buttons only a few letters of the field are left once text and its clear button are in it.
 - It looks through everything a person remembers: title, text, label, person, colour.
 - It ignores case and accents and **forgives one wrong, missing, extra or swapped letter**. Exact hits come first. A search library with fuzzy matching is fine, but test it with a typo. Without one, compare word by word:
 ```js

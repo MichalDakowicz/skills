@@ -78,7 +78,7 @@ Tablets and small windows drop the least important pane first. Turning the devic
 On the phone, main actions sit low and dangerous ones do not lie where the thumb rests. People change hands all the time, so do not build for the right thumb only. Leave room for the bottom edge with `env(safe-area-inset-bottom)`.
 
 ## Movement between views
-If something travels, move that same thing and reverse it on Back. If it is only replaced, swap it. A view transition swallows clicks while it runs. Call `transition.skipTransition()` on the first `pointerdown` or `keydown`: that press is still lost in Chromium, the next one works. So use none for moves people make many times an hour. Times and curves are in `motion.md` of `ui-design`.
+A new view is shown as a change: the marker in the navigation travels, and the view arrives with a short fade from that side. If something travels, move that same thing and reverse it on Back. For tabs and sections use CSS or `element.animate` (`motion-recipes.md` of `ui-design`), not view transitions. A view transition swallows clicks while it runs. Call `transition.skipTransition()` on the first `pointerdown` or `keydown`: that press is still lost in Chromium, the next one works. So use none for moves people make many times an hour. Times and curves are in `motion.md` of `ui-design`.
 
 ## Check
-For each screen: open its address cold, reload it, press Back. Press Back with each overlay open. Scroll a list, open an item, go back: same place? Send yourself the address of a filtered list.
+For each screen: open its address cold, reload it, press Back. After a cold start make the **first** change of view, with the mouse and with keys: does it move like the later ones, and is the focus on the new heading? Press Back with each overlay open. Scroll a list, open an item, go back: same place? Send yourself the address of a filtered list.

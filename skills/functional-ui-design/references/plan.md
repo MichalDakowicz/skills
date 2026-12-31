@@ -10,12 +10,14 @@ Mark what you did not get from the user or from the product itself: `(assumed)`.
 ## 2. Expected functions
 This list is the part that builders skip, and its gaps are what users notice first.
 
-1. Name three known products of this kind. If you have the web, open their feature, help or shortcut pages. If not, go from memory and say so.
-2. List everything that **every one of them** lets people do. Then go through the questions below, because a list from memory forgets the dull things.
+1. Name three known products of this kind. If you have the web, open their help and shortcut pages. Feature lists on marketing pages leave out the dull things, such as archive and reorder. If not, go from memory and say so.
+2. List everything that **every one of them** lets people do, and add the "Expected" line of your kind of app in `skeletons.md`. That line counts even if one of the three lacks it, unless the user's case speaks against it. Then go through the questions below, because a list from memory forgets the dull things.
 3. Next to each: **in**, or **out** with a reason that the user would accept.
 4. Strike what the user did not ask for and none of these products has, however useful it seems. It may become one line in your report.
 
 "The concept does not have it", "minimal" and "version one" are not reasons to drop something people do every week. "Needs accounts, and this runs on one device" is.
+
+If the architecture rules out an expected function (reminders without a server), build the nearest honest version: a calendar file, a notice while the app is open. If there is none, tell the user before you build, and name it first if it is the gap that hurts most.
 
 | Question | Often forgotten |
 |---|---|

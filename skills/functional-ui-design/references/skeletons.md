@@ -27,7 +27,7 @@ People arrive with habits from other products. Keep what they know and spend you
 - **Layout:** one large feature with Play, then rows of **equal** posters by theme, "continue watching" near the top. A title page with description, episodes and similar titles. A plain player.
 - **Expected:** genre, search, my list, continue at the same second. A look at the details without losing the place in the row. Nothing plays with sound by itself.
 - **On screen:** JustWatch shows 7 posters in a row, 14 below its filters, and 8 in a row at 1920. Phone: 2 in a row. Wide: more posters, not bigger ones.
-- **Most care:** choosing: titles recognised at a glance, details without losing the place, Play in one press. The background may take its colour from the chosen title, on a plain surface.
+- **Most care:** choosing: titles recognised at a glance, details without losing the place, Play in one press. The background may take its colour from the chosen title, deep and on a plain surface.
 - **Goes wrong:** pictures cut by frames or covered by text, a different shape for each title, scenery around the pictures.
 
 ## Music and podcasts
@@ -54,7 +54,7 @@ People arrive with habits from other products. Keep what they know and spend you
 ## Habits, logs and trackers
 - **Layout:** today first: a list to tick, each row with its recent days beside it. History and figures one level down.
 - **Expected:** one tap to log, a second one to take it back. Fill in yesterday. Not every day: chosen weekdays, or three times a week. Pause, reorder, archive, and see a month.
-- **On screen:** all of today's items without scrolling on a phone, up to about eight (starting value).
+- **On screen:** all of today's items without scrolling on a phone, up to about eight (starting value). Headings and bars that are there every day count against the space, a banner that comes once does not.
 - **Most care:** the tick. Filling in yesterday is as easy as today, and a missed day brings no blame.
 - **Goes wrong:** statistics as the home screen, a reset to zero as punishment, a form for each entry.
 

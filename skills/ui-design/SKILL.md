@@ -5,7 +5,7 @@ description: Give a website, landing page or app its look and character - an ide
 
 # ui-design
 
-You can already make a good-looking page. This skill adds three things: the right order, the questions that get skipped, and checks on real screens. Where it is silent, trust your own eye and be confident: big type, real colour, clear shapes.
+You can already make a good-looking page. This skill adds three things: the right order, the questions that get skipped, and checks on real screens. Where it is silent, trust your own eye and be confident: big type, one precise accent, strong light and dark, clear shapes.
 
 **Who decides:** the user, then the project's own design system, then this skill. If a design system exists, use its tokens and components and spend your ideas only where it leaves room. Whatever the user asks for by name stays, even if a rule here says otherwise; say once what it costs.
 
@@ -31,7 +31,7 @@ If `functional-ui-design` is not installed, do its first job yourself before any
 
 ## Whole
 
-Each step leaves something written, a few lines each. Keep it with the work (the project's design file if there is one) so later sessions follow it.
+Open each file when its step begins, not all at the start. Each step leaves something written, a few lines each. Keep it with the work (the project's design file if there is one) so later sessions follow it.
 
 | Step | Output | Open |
 |---|---|---|
@@ -40,8 +40,9 @@ Each step leaves something written, a few lines each. Keep it with the work (the
 | 3. **Direction card.** The idea of the look, name, voice, type, colour, one sign, how loud and where | The card, eleven lines | [direction.md](references/direction.md). With a reference from the user: [references.md](references/references.md) first |
 | 4. **Real material.** Final words, real pictures, true facts. If the content is the product (films, lessons, recipes), make it before the frame around it | Text of every section, list of pictures with source and licence | [pictures.md](references/pictures.md) |
 | 5. **Tokens and one screen.** Build the most important screen fully before the others | One finished screen, seen at five widths | [type-colour-space.md](references/type-colour-space.md) |
-| 6. **The rest,** then motion | All screens and states | [motion.md](references/motion.md) |
-| 7. **Critique,** two rounds, a third if the second found a real fault | Keep, defects, one push, what the push cost | [critique.md](references/critique.md) |
+| 6. **The rest** | All screens and states | |
+| 7. **Motion.** Every visible change that the user causes is shown as a change; a jump needs a reason | The motion list: from, to, what moves, how long, or "jumps, because". Then built | [motion.md](references/motion.md), code in [motion-recipes.md](references/motion-recipes.md) |
+| 8. **Critique,** two rounds, a third if the second found a real fault | Keep, defects, one push, what the push cost | [critique.md](references/critique.md) |
 
 If the user is there, show step 1 and the card in a few lines and go on building; they can correct you early. Ask only when two readings would give entirely different work.
 
@@ -55,7 +56,7 @@ If the user is there, show step 1 and the card in a few lines and go on building
 node <this skill>/scripts/look.mjs <url> <outDir> [--steps file.mjs]
 ```
 
-Takes pictures at 390, 768, 1440, 1920 and 2560 in light and dark, puts them on one sheet (`sheet.png`), and lists sideways overflow, targets under 24 px and weak text contrast measured on the pixels behind the letters. A steps file signs in, opens a dialog or presses the theme switch first. It uses the project's Playwright or says how to get it. Without it, take the same pictures with whatever browser tool you have.
+Takes pictures at 390, 768, 1440, 1920 and 2560 in light and dark, puts them on one sheet (`sheet.png`), and lists sideways overflow, targets under 24 px, weak text contrast measured on the pixels behind the letters, and how much strong colour and how many hues each picture has. A steps file signs in, opens a dialog or presses the theme switch first. It uses the project's Playwright or says how to get it. Without it, take the same pictures with whatever browser tool you have.
 
 The list is only half of the result. Open the sheet, then single pictures at full size. Holes, dull parts and wrong emphasis are only visible to you.
 
@@ -67,8 +68,10 @@ The list is only half of the result. Open the sheet, then single pictures at ful
 - [ ] Anyone who knows this kind of product finds their way at once.
 - [ ] The most important thing on every screen stands out from the rest. If everything shouts, make the rest quieter, not the important thing louder.
 - [ ] Every section has an answer for extra width. No holes at 1920 and 2560.
+- [ ] The colours are counted (critique.md): few hues, nothing large that is bright. It looks like a product for adults, or it is one for children. It is not grey.
 - [ ] Light and dark both work, or one look was chosen and you say so.
 - [ ] Every state the user can set (pinned, chosen, done) is visible at a glance.
+- [ ] Nothing jumps without a reason. The motion list covers every change you found by pressing everything, exits included, and a fast second press does no harm.
 - [ ] Every picture is real, licensed, or simple art that belongs to the content. The licence is noted.
 - [ ] No invented numbers, quotes, customers or logos. Claims are true on phone and desktop.
 - [ ] `look.mjs` ran and its findings are fixed or explained.

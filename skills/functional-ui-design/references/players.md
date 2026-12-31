@@ -11,6 +11,9 @@ Use the platform's `<video>` or `<audio>` with your own controls, or the native 
 - Click on the picture: play or pause. On touch: the first tap shows the controls.
 - The seek bar is a real `<input type="range">` with a spoken value ("3 minutes 20 of 48 minutes"), a hit area of 44 px on touch, the loaded part, and a time at the pointer. A picture there if you have the frames.
 - Dragging the bar moves the picture and does not start it if it was paused.
+- All of them can be reached at 320 px. If they do not fit in one line, the time gets its own.
+- Everything behind a player that fills the window is `inert`, so that Tab and Enter cannot reach the page below.
+- A play mark on a picture sits in a corner or below it, never on a face.
 
 ## Keys
 
@@ -40,7 +43,7 @@ If a button has the focus, Space presses the button. If a slider has it, the arr
 
 ## Remembering
 - Save the position every few seconds, on pause and when the page is hidden.
-- Continue a few seconds earlier (starting value: 3 to 5 s). Do this without asking, and offer "From the start".
+- Continue at the stored second, without asking, and offer "From the start". Going back a few seconds and storing that creeps towards the beginning with every reload. Store only what was played: opening or jumping while paused is not a new position.
 - In the last 5% or in the credits it counts as finished. Opened again, it starts at the beginning.
 - A series continues with the next episode if this one is finished.
 - Volume, captions and speed are kept.
@@ -65,7 +68,7 @@ Credits are not covered or cut unless the person asks. Then: the next thing, wit
 1. Press Play with one click from the home page. Does it start, with sound?
 2. Open the captions menu and wait 5 s. Is it still there?
 3. Captions on, controls visible: both readable?
-4. Leave at 0:44, close the tab, come back.
+4. Leave at 0:44, close the tab, come back. Then pause and reload five times: the number must not change.
 5. Watch the last 10 seconds. What happens, and can you stop it?
 6. Do the whole thing with keys. After every key, where is the focus?
 7. Change the page while music plays. Lock the phone.

@@ -16,7 +16,7 @@ Take the highest step that is possible. Write the step next to each place in the
 2. **Free-licensed** photos, film stills, art or scans. Sources below. This is the first choice whenever the subject is real: food, places, people, animals, objects, history.
 3. **An image generator**, if you have one. Never for a real person, a real place or proof of anything.
 4. **Simple drawn art as content**, by the rules below.
-5. **No picture:** type, colour and crop. A large word or a full colour field beats a weak picture every time.
+5. **No picture:** type, colour and crop. A large word on a quiet or deep ground beats a weak picture every time.
 
 Never stand in for a missing photo with a drawing of it. Say in the report which pictures the user should replace, and with what.
 
@@ -38,7 +38,7 @@ Draw on a grid with circles, rectangles and arcs, compute repeats in a loop, ren
 
 ## 4. Sources
 
-Checked in December 2026. Terms change: read the notice on the **item itself** before you use it.
+Checked in December 2026. Terms change: the licence is what the maker's or the source page says **today**. Open the page of the item itself and read it. "Unknown" there means not usable until you have found the maker's own statement, for example on the project's licence page or in the last frame of the film. Then link that page.
 
 | Source | Good for | What it asks |
 |---|---|---|
@@ -59,6 +59,9 @@ A free licence covers the photographer's right only. Recognisable people, brands
 
 **Search well:** search for the thing in its situation ("hands kneading rye dough"), not for the mood ("passion"). Take a set from one photographer or one collection, so that light and colour match. Skip the first obvious hit.
 
+**Whole films:** video.blender.org (the licence stands next to each film), Internet Archive and Wikimedia Commons for early silent films, NASA's Scientific Visualization Studio. Listen as well: a free film can contain licensed music, and then it runs without sound or not at all.
+**For a size limit:** ffmpeg, `libvpx-vp9` in two passes, sound as mono Opus at 16 kbit/s. 640 px wide at 45 to 60 kbit/s puts about 50 minutes into 25 MB and looks soft. Fewer or shorter films at a higher rate look better.
+
 **Download, do not hotlink** (the Unsplash API is the exception), resize, and keep a record as you go:
 
 ```
@@ -71,6 +74,7 @@ Put required credits where visitors can find them: under the picture, or on a cr
 
 - One treatment for the whole set: same crop logic, same ratio, same grade or duotone if the sources differ.
 - Crop with intent. Close, off-centre, bleeding over an edge is stronger than whole and centred. Set the focus point per picture, and check it at 390 and 2560.
+- Show a picture or video at most at about 1.5 times its own size. Beyond that take a larger file or a smaller frame.
 - Text lies beside the picture or on a calm part of it. Then measure contrast on the pixels.
 - Give each picture its size in the markup so nothing jumps, a modern format, a smaller file for phones, and a text alternative that says what matters. Pure decoration gets an empty one.
 - Film: a still first, sound off, a pause button if it runs longer than five seconds, no playing under reduced motion.

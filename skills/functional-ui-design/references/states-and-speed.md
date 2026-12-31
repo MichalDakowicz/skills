@@ -21,7 +21,9 @@ Take the rows that your product can really have. Half of them do not apply to a 
 
 **If data exists and cannot be loaded, never show the empty state.** People think it was deleted. Tell apart "not loaded yet", "loaded and empty" and "failed" in the code.
 
-Any two states that look the same and mean different things are a fault.
+Any two states that look the same and mean different things are a fault. For a day, cell or row, "missed", "not due", "paused" and "did not exist yet" each get a look of their own, or the interface says which it is, also on touch.
+
+**A summary counts everything that the list below shows as open:** "Four left", a badge, "Nothing today". With a weekly habit still open, "Nothing today" is wrong.
 
 For long names, in every flexible row: `min-width: 0` on the children, `overflow-wrap: anywhere` on the text.
 

@@ -4,12 +4,14 @@ For setting tokens. If the project has tokens, use them and read only the parts 
 
 ## Type
 
-**Choose by hearing the product's words.** Name the voice in three words that belong to the subject, not to software ("punctual, municipal, dry"). Pick three faces of different kinds that could speak like that. Set the real headline, a button and a paragraph in each. Choose from the picture, never from the name of the font.
+**Choose by hearing the product's words.** Name the voice in three words that belong to the subject, not to software ("punctual, municipal, dry"). Pick three faces of different kinds that could speak like that, at most one of them a fat display serif: that is the machine's present habit. Set the real headline, a button and a paragraph in each. Choose from the picture, never from the name of the font, and write down why this voice.
 
 - One face with character for display, one plain face for everything people read or press. Or one family with a wide range of weights and widths. Two similar sans faces look like a mistake.
 - In an app, the character face goes on the name, screen titles and big numbers. Fields, lists and buttons stay in the plain face.
 - Check that the face has every letter the audience needs (Polish, Turkish, Vietnamese...) and that its licence allows use on the web. Self-host it.
 - Look at the largest headline at full size for bad letter pairs, and correct a gap or a collision by hand.
+- The longest real word fits at 320 px in the display size ("Hardware shop" must not become "Hardwa / re"). Make the size smaller there, do not let words break.
+- Playful in one place at a time: a face with much character wants calm colour, and strong colour wants a plain face.
 - Use the face boldly. The largest text on a landing page is at least four times the body size. In a dense tool, steps of about 1.2 are enough.
 
 | Size | Line height | Tracking |
@@ -25,10 +27,16 @@ A loud picture wants a calmer headline. Without a picture the type is the pictur
 
 ## Colour
 
-1. Pick the **owner**: one hue that really occurs in the subject and that competitors do not all use. Say where it comes from.
+The colours are those of a product for adults, unless it is for children, is a game, or the user or the brand asks for more. Confident, not sweet, and not grey either.
+
+1. Pick the **owner**: one hue that really occurs in the subject and that competitors do not all use. Say where it comes from. If you arrive at pink with deep green, look again: that is the machine's present habit.
 2. Give it **one job sentence**: "green = playing now". If you cannot finish the sentence, use weight or size for emphasis instead.
-3. Decide **how much**. In an app the accent marks actions and state. On a landing page it may cover whole sections, and a new full ground per section keeps a long page alive.
-4. Add at most one opposite colour. Success, warning and error are a separate set and never the only sign of a state.
+3. **Few hues:** neutrals and the owner. A second hue only with a job sentence of its own. Status colours (success, warning, error) are a separate set and never the only sign of a state. They and real pictures do not count.
+4. **Area decides strength.** Bright and saturated only where it is small: main action, state, a mark, a word. Large areas are neutral, very pale or deep. Never a large field that is light **and** saturated (pink, mint, yellow, orange). A mark that repeats in every row adds up to a large area: give it the pale value and keep the bright one for one place.
+5. **Landing page:** at most one or two sections with a full colour ground, deep rather than bright. The others differ by light against dark, density, layout and picture.
+6. **Colours people give their own things** (notes, labels, calendars): a muted set, shown as a pale tint or a small mark. Only the swatches in the picker are stronger, or nobody can tell them apart. In sample data most items have no colour.
+
+The page is alive through real pictures, contrast of size and of light and dark, depth, detail, controls that answer, and one precise accent. More hues do not do it. **Grey, thin and timid is just as wrong:** keep the bold headline, the accent in words and buttons, and a wordmark with character.
 
 Set lightness by role in OKLCH, then turn the hue freely. These values hold for every hue in the light theme (worst measured case):
 
@@ -39,16 +47,19 @@ Set lightness by role in OKLCH, then turn the hue freely. These values hold for 
 | Quiet text | .48, .025 | 6 on ground |
 | Accent as text | .50, .15 | 4.7 on ground |
 | Accent under white text | .52 or darker, .17 | 4.5 |
-| Bright fill under dark text | .80 to .92, .14 | 8.4 |
+| Bright fill under dark text, small areas only | .80 to .92, .12 | 8.8 |
+| Mark that repeats, under dark text | .90, .055 | 12 |
+| Pale tint for a card or a section | .955, .025 | 5.7 with quiet text |
+| Deep ground under pale text (.96, .012) | .27 to .38, up to .09 | 8.3 |
 | Border of a control | .62, .02 | 3.3 |
 
-- Yellow and lime turn to mud when dark. Use them bright, with dark text.
-- Tint the neutrals slightly toward the owner; pure grey next to a strong colour looks dead.
+- Yellow and lime turn to mud when dark. Use them bright and small, with dark text, and take a dark neutral for the deep ground.
+- Tint the neutrals slightly toward the owner; pure grey next to a strong colour looks dead. A ground you would call pink or green is no longer neutral.
 - Strong light tints leave sRGB and get clipped. Look at the result, not at the numbers.
-- If the brand colour covers the surface, the main button takes a different one: near-black, white or the opposite hue.
+- If the brand colour covers the surface, the main button takes a different one: white, near-black or a bright step of the same hue.
 - Choose every fill as a pair with its text colour.
 
-**Dark theme** is designed again, not inverted: ground about L .17, raised surfaces lighter instead of shadowed, text L .93, quiet text L .72, large colour fields darker, accents a little lighter and less saturated.
+**Dark theme** is designed again, not inverted: ground about L .17, raised surfaces lighter instead of shadowed, text L .93, quiet text L .72, large colour fields about L .27, tints on cards .30 with chroma .035, repeated marks .40 with .085, accents a little lighter and less saturated.
 
 Follow the system, and let a visible switch overrule it:
 
@@ -71,7 +82,7 @@ Follow the system, and let a visible switch overrule it:
 
 - Space inside a group is at most half the space between groups. Most "messy" layouts break only this.
 - Lay out by the shape of the content: a schedule is a timetable, a comparison is two facing columns, a catalogue is a wall of equal frames. Cards are for things that are really separate objects.
-- Vary neighbouring sections in at least one of: ground colour, density, alignment.
+- Vary neighbouring sections in at least one of: light against dark, density, alignment.
 - Pick one way to show depth (lines, soft shadow, hard edge, lighter surface) and one radius logic. A box inside a box: outer radius = inner radius + padding.
 - One thing per screen may break the grid. It works because the rest keeps it.
 
@@ -92,6 +103,7 @@ Checking only 390 and 1440 hides the most common hole: content that stays small 
 .page > .bleed { grid-column: 1 / -1 }
 ```
 
+- A short group above a long one (two pinned notes above sixty) leaves its row almost empty at 2560. Let its items grow wider, or put the group beside the rest.
 - Columns with different amounts of content leave a hole under the short one. Give both a ground, equalise them, or put something there that belongs there.
 - If the headline grows with the window, the text and buttons near it must grow or move with it. Tiny text under a giant headline looks lost.
 - Items per screen: compare with the known products at the same width. Far fewer needs a reason.

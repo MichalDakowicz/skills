@@ -25,16 +25,17 @@ Leave out a question nobody has. Do not add a section because pages usually have
 - The headline says what it is, in words a stranger understands. Cover everything else: do they still know what they would get? Then give it voice.
 - The product or the thing itself is in view at 390 x 844 and at 1440 x 900, together with name and action. Check the picture, not the code.
 - One main action, named by what happens next: "Add your first plant", "Book a visit". "Get started" says nothing. A second action is visibly quieter and leads to the function that matters most.
-- Big confident type and a real colour. This is where the idea may lead.
+- Big confident type and one accent that is used with precision. The ground is neutral or deep, not bright. This is where the idea may lead.
 
 ## 3. Down the page
 
-Write the sequence before building: ground colour, density and layout per section. Neighbours differ in at least one. A good curve is loud, then two to four calmer sections with proof, one more loud moment, and a strong end.
+Write the sequence before building: light or dark, density, layout and picture per section. Neighbours differ in at least one. At most one or two sections have a full colour ground ([type-colour-space.md](type-colour-space.md), "Colour"). A good curve is loud, then two to four calmer sections with proof, one more loud moment, and a strong end. Loud means size, contrast or a picture, not another colour.
 
 - Each section has one point and its own form that fits the content: a wall of equal pictures, a slider with its result, a definition, a two-column list. Three equal cards fit only three equal things.
 - For each section, write what it does with extra width ([type-colour-space.md](type-colour-space.md), "Wide screens") and what it becomes on a phone. Hover reveals become visible content.
 - The sign appears at the start and the end, perhaps once between. Not in every section.
 - Navigation, links, buttons and forms look and behave as usual.
+- What moves: the opening, the demo as in the app, one place where movement explains something, and the answer of links and buttons ([motion.md](motion.md)).
 - Cut every label, subtitle and caption that repeats what the layout already says.
 
 ## 4. Honesty

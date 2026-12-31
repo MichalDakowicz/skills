@@ -18,9 +18,12 @@ Walk every item a second time after it is finished, and after leaving and coming
 | Every field | Empty. Only one part filled. Pasted text with lists and links, into each field. Very long. Leave it halfway and come back |
 | Every state the user can set | Where do I see it? Can I tell ten of them from the others at one glance? How do I take it back? |
 | Every action | Way in, way out, where it shows, keys, undo |
+| Every visible change | Does it still jump? Is there a reason in the motion list? Press twice, fast: right end, nothing lost, focus where it belongs? |
 | Every list | Add, change, reorder, remove the first, the last and the only one. Where is the focus then? |
 
 For a capture app this is the first test: load the page, type a sentence **at once** without clicking, and compare every letter. Repeat with a slow start.
+
+At 320 px type a sentence into every field, search included, and read it back on the screen.
 
 Search for something with one letter wrong.
 
@@ -47,7 +50,7 @@ If the look wins against the content, make it smaller. Not the content.
 ```
 node <folder of ui-design>/scripts/look.mjs <address> <output folder> [--steps file.mjs]
 ```
-It takes pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, with a contact sheet. It measures sideways overflow, targets under 24 px as they can really be hit, covered controls and contrast on the pixels. The steps file opens a dialog or signs in first. Run it for every main screen, **filled**, and look at the pictures. It does not test 44 px on touch, keys or paths.
+It takes pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, with a contact sheet. It measures sideways overflow, targets under 24 px as they can really be hit, covered controls and contrast on the pixels. The steps file opens a dialog or signs in first. Run it for every screen, **filled**, Settings and archive included, and look at the pictures. At 2560 those need an answer too: groups side by side, or a limited column placed on purpose. It does not test 44 px on touch, keys or paths.
 
 **Without it,** do the same by hand:
 - [ ] Pictures at 390, 768, 1440, 1920 and 2560, in both themes. At 1920 and above: what does the extra width do in each part? Is there a hole?

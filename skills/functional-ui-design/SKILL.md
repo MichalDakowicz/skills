@@ -25,7 +25,7 @@ An app fails in two ways that its builder does not notice: a function that every
 
 ## The order
 
-Do not start with the look. Write each output down before the next step: in the project's own plan file if it has one, else in your notes. For a small app all of it fits on one page.
+Do not start with the look. Open each reference file when its step begins, not all at the start. Write each output down before the next step: in the project's own plan file if it has one, else in your notes. For a small app all of it fits on one page.
 
 ### 1. Plan → `references/plan.md`
 Output:
@@ -49,7 +49,7 @@ Cut decisions, not abilities. If you remove a choice, the person must still be a
 If something technical could sink the product (a parser, sync, sound, a sandbox for code, offline use), prove it now, without an interface, in every browser that you will support.
 
 ### 4. Character, inside the skeleton
-Open the `ui-design` skill and take only these from its `references/`: `direction.md`, `type-colour-space.md`, `pictures.md` and, if something moves, `motion.md`. The skeleton is fixed by now. Character goes into type, colour, words, the feel of controls, and one place on the home screen.
+Open the `ui-design` skill and take only these from its `references/`: `direction.md`, `type-colour-space.md`, `pictures.md` and, for step 5, `motion.md`. The skeleton is fixed by now. Character goes into type, colour, words, the feel of controls, and one place on the home screen.
 
 | Surface | How loud |
 |---|---|
@@ -58,7 +58,9 @@ Open the `ui-design` skill and take only these from its `references/`: `directio
 | Repeated task, reading, watching, writing | type, colour, feel of controls. No scenery |
 | Error with loss, payment, consent, deletion | none |
 
-Without `ui-design`: choose one typeface with character for titles, a quiet one for the rest, one accent colour with one job that you can finish as a sentence ("orange means playing now"), and a light and a dark version.
+Without `ui-design`: choose one typeface with character for titles, a quiet one for the rest, one accent colour with one job that you can finish as a sentence ("orange means playing now"), and a light and a dark version. Large areas stay neutral, very pale or deep.
+
+Colours that people give their own things (labels, notes, calendars) are content and do not use up the one accent. Offer a muted set, show it as a small mark or a pale tint, and leave most sample items without one.
 
 ### 5. Build
 1. The content or the data, if the product is about content.
@@ -68,6 +70,7 @@ Without `ui-design`: choose one typeface with character for titles, a quiet one 
 5. The states: `references/states-and-speed.md`.
 6. Sound or video: `references/players.md`.
 7. The character from step 4, as tokens and in its one place.
+8. **Motion, always.** Output: the motion list. Press everything and write for each visible change "from, to, what moves, how long" or "jumps, because", then build it: `motion.md` and `motion-recipes.md` of `ui-design`. Without them: whatever the user changes is shown as a change in 140 to 240 ms (marker of a tab travels, neighbours close a gap, what opens also closes), and input never waits.
 
 Use real content from the first hour: believable names, uneven lengths, enough of it to scroll.
 
@@ -77,6 +80,8 @@ Use the app as a person who knows the other products. Your own tests cover what 
 ## App and landing page together
 Function first, then one direction card for both. `ui-design` leads the page. The page may be louder than the app, and it may claim only what the app does, on phone and desktop alike.
 
+The page is at `/`, the app at an address of its own such as `/app/`. The installed app opens the app directly (`start_url`). People who already use it get there from the page in one press.
+
 ## Done when
 - [ ] Every expected function works or has a reason next to it that you told the user.
 - [ ] A person who knows the category finds the main things without looking for them.
@@ -85,6 +90,7 @@ Function first, then one direction card for both. `ui-design` leads the page. Th
 - [ ] The core loop ran five times in a row, with the mouse and with keys only, and nothing got lost.
 - [ ] Every control was walked as a path: open it, move into it, choose, press Esc.
 - [ ] Everything the user can set is visible where it matters.
+- [ ] No visible change jumps without a reason in the motion list, down to a tab in the settings.
 - [ ] It holds with nothing, with one item and with a real amount.
 - [ ] You looked at pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, and the most important thing still stands out.
 - [ ] You told the user what is missing, simulated or not checked. One or two ideas for something new may follow, one line each, marked as proposals that are not built.

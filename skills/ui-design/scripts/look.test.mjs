@@ -11,9 +11,9 @@ const run = (body) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'look-'));
   try {
     fs.writeFileSync(path.join(dir, 'p.html'), `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:16px sans-serif;background:#fff;color:#000}</style>${body}`);
-    execFileSync(process.execPath, [fileURLToPath(new URL('look.mjs', import.meta.url)), pathToFileURL(path.join(dir, 'p.html')).href, dir], { stdio: ['ignore', 'pipe', 'inherit'] });
+    const said = execFileSync(process.execPath, [fileURLToPath(new URL('look.mjs', import.meta.url)), pathToFileURL(path.join(dir, 'p.html')).href, dir], { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
     assert.ok(fs.statSync(path.join(dir, 'sheet.png')).size > 1000);
-    return JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8'));
+    return Object.assign(JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8')), { said });
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 };
 const of = (all, kind) => all.filter((f) => f.kind === kind).map((f) => f.what);
@@ -49,4 +49,40 @@ test('finds the real faults and leaves the look-alikes alone', () => {
   assert.deepEqual(of(layered, 'contrast'), ['"weak words"']);
   assert.deepEqual(of(layered, 'control covered by something else'), []);
   assert.deepEqual(of(layered, 'target under 24 px'), []);
+});
+
+test('counts hues and strong colour the way the eye does', () => {
+  const { said } = run(`<style>div,img{display:block;height:200px;width:100%}</style>
+    <div style="background:oklch(.8 .1 300)"></div>
+    <div style="background:oklch(.8 .1 357)"></div><div style="background:oklch(.8 .1 3)"></div>
+    <div style="background:oklch(.31 .08 165)"></div><div style="background:oklch(.955 .025 90)"></div>
+    <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" style="background:lime">`);
+  // 5 bands of 200 px: a wrong conversion moves the angles, red on both sides of 0 is one hue, the picture is left out,
+  // the deep band has a hue but is not strong, the pale one is neither.
+  const [, strong, hues] = said.match(/1440 light: (\d+)% strong, \d+ hues? \((.*?)\)/);
+  assert.equal(strong, '60');
+  const near = (angle) => hues.split(', ').filter((h) => Math.abs(((h - angle + 540) % 360) - 180) <= 10).length;
+  assert.deepEqual([hues.split(', ').length, near(0), near(165), near(300)], [3, 1, 1, 1]);
+});
+
+test('black text on white has no hue', () => {
+  // subpixel text (Windows, some Linux) has red and blue edges that were counted as hues
+  const { said } = run(`<p style="margin:0;font:13px/14px sans-serif;overflow-wrap:anywhere">${'illicit will '.repeat(900)}</p>`);
+  assert.match(said, /390 light: 0% strong, 0 hues/);
+});
+
+test('a page that is one picture ends with no hues', () => {
+  const { said } = run(`<img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" style="position:fixed;inset:0;width:100%;height:100%">`);
+  assert.match(said, /1440 light: 0% strong, 0 hues/);
+});
+
+test('text hidden from the eye is not listed', () => {
+  // Each hidden text is white and lies on black words, where measuring it would report a fault.
+  const all = run(`<style>p{margin:0;height:40px}a,span{position:absolute;left:0;top:0;color:#fff;white-space:nowrap}</style>
+    <p>black words that run under every one of the hidden texts</p>
+    <a style="clip-path:inset(50%)">inset link</a>
+    <a style="clip:rect(0 0 0 0)">rect link</a>
+    <a style="top:-9rem">above link</a><a style="left:-999em">left link</a>
+    <span style="width:1px;height:1px;overflow:hidden"><b>boxed words</b></span>`);
+  assert.deepEqual(of(all, 'contrast'), []);
 });
