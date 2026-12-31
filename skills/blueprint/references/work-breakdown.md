@@ -56,7 +56,7 @@ the engine. Add `model:` only when a task clearly needs something else.
 
 | route | Engine solo (orchestrator roles) | Engine fleet (fleet skill table) |
 |-------|----------------------------------|----------------------------------|
-| `ui` | Sonnet builder, using deslop-ui | Claude only, plan approved before code: Sonnet (native 5.6 first, agy 5.5 when native is out or busy), Opus for design-heavy screens |
+| `ui` | Sonnet builder, using ui-design (apps: functional-ui-design leads) | Claude only, plan approved before code: Sonnet (native 5.6 first, agy 5.5 when native is out or busy), Opus for design-heavy screens |
 | `logic` | Sonnet builder | Sol, Neon or Terra by size |
 | `data` | Sonnet builder; Opus for migrations and security rules | Sol or Neon; Claude Opus for auth and row-level security |
 | `api` | Sonnet builder | Sol or Neon |

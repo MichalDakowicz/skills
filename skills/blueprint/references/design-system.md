@@ -4,8 +4,9 @@ Visual coherence comes from deciding the look once, before any screen is built, 
 making every screen use it. `design-system.md` is that decision. The orchestrator's
 builders and testers treat it as the design source.
 
-This applies the `deslop-ui` plan (purpose, prior art, signature moves, palette, type)
-to the whole app instead of one screen. Its intensity rules and ban list apply.
+This applies `ui-design` to the whole app: register and direction card
+(its `references/direction.md`), then the colour count and one push of `references/critique.md`.
+For an app `functional-ui-design` leads and takes the look from it.
 
 ## What goes in the `DS` item
 
@@ -13,14 +14,14 @@ to the whole app instead of one screen. Its intensity rules and ban list apply.
 |-----|-------|------|
 | `direction` | a name and one line on the feel | from the chosen references or direction |
 | `references` | each reference and what to take from it | user's first; prior art second |
-| `signature-moves` | exactly 2 | from deslop-ui's list; dosed "confident, not loud" |
+| `signature-moves` | exactly 2 | the sign and the response from the direction card; how loud follows the register |
 | `themes` | light, dark or both | both needs a value for every colour token in each |
 | `breakpoints` | the widths the tester checks | at least the narrowest phone and one desktop |
 | `font` | chosen on purpose | system stack is fine if weights are used boldly |
 | `type-scale` | 5–6 sizes | no in-between sizes anywhere in the app |
 | `spacing` | a 4px-based scale | no off-scale values |
 | `radius` | 1–2 values, where each applies | |
-| `accent`, `neutrals`, `danger` | hexes per theme | one confident accent; neutral surfaces and chrome |
+| `accent`, `neutrals`, `danger` | hexes per theme | the accent follows the register: confident when balanced or expressive, in quiet it may be none; neutral surfaces and chrome |
 | `elevation` | where shadows are allowed | usually popovers and dialogs only |
 | `motion` | durations and easing | state changes only; no bounce, no pulsing |
 | `icons` | one set, stroke, sizes | no emoji as icons |

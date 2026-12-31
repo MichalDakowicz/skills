@@ -47,8 +47,9 @@ Return:
   - components: each with its variants and the interaction states it styles
     (hover, focus, active, disabled, selected); duplicates that do the same job
   - icon set(s) in use; emoji used as icons
-{{if deslop-ui is installed: also run `python {{deslop-ui dir}}/scripts/scan.py {{ui paths}}`
-and include its hits verbatim}}
+{{if ui-design is installed and the app is running: also run
+`node {{ui-design dir}}/scripts/look.mjs {{url}} {{outDir outside the repo}}` on the main screens
+and include its findings verbatim}}
 ```
 
 ## Data

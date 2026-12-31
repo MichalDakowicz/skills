@@ -92,9 +92,10 @@ gaps, `blueprint-audit`.
 | Tester | `haiku` | walks the real user flows, reports bugs with evidence | fixes anything |
 | Gap auditor | `opus` | read-only hunt for logic, security, state and spec gaps | edits files |
 
-**UI units** use the `deslop-ui` skill. You run its plan once, from the design source,
-and put the Keep and Broken lists in the builder prompt. Add its scan to the check
-commands. It never overrides "Never invent product".
+**UI units** use the `ui-design` skill; for an app `functional-ui-design` leads and takes
+the look from it. You settle register and direction card once, from the design source,
+and put the Keep and Broken lists in the builder prompt. Add its `look.mjs` run (needs a
+running page) to the checks. It never overrides "Never invent product".
 
 `sonnet` means Sonnet 5.6 and `opus` means Opus 5.6. The models are defaults.
 `project.md` can override them per project. Prompt templates and report formats are in

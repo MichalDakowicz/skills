@@ -28,9 +28,10 @@ Design system: {{the DS item}}. Reference screen: {{path, once approved}}.
 Use only these tokens and components. Anything the spec does not answer goes under
 QUESTIONS.
 
-UI units only: follow the deslop-ui skill. Keep (leave as is): {{keep list}}. Broken
-(fix only these): {{broken list}}. Run `python <deslop-ui>/scripts/scan.py <files>`
-and clear every hit or give a reason. Do not add UI the design does not show.
+UI units only: follow the ui-design skill (for an app, functional-ui-design leads).
+Keep (leave as is): {{keep list}}. Broken (fix only these): {{broken list}}. With the
+page running, run `node <ui-design>/scripts/look.mjs <url> <outDir>`, open the sheet, and
+fix every finding or give a reason. Do not add UI the design does not show.
 
 Binding rules (from CLAUDE.md):
 {{the rules that matter for this unit: file size caps, naming, security, i18n…}}

@@ -94,8 +94,8 @@ app and looks average. So every UI task is a plan first:
 1. **Plan, no code.** The Claude model returns at most 15 lines: what the screen is for
    and its focal point; the layout in order, desktop and 375px; the components, tokens
    and screens it reuses (with paths); anything new and why; every state (empty,
-   loading, error, long content); the real copy; one or two signature moves (deslop-ui
-   section 1 when installed).
+   loading, error, long content); the real copy; the sign and the response from the direction card
+   (`ui-design`, `references/direction.md`, when installed; for an app `functional-ui-design` leads).
 2. **Verify.** Check it against the design source (blueprint design system and screens,
    the goal's Looks bar, the existing screens). Send back concrete fixes or approve. A
    new screen or a change of visual direction with no design source to check against:
