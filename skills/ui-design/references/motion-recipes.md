@@ -23,6 +23,8 @@ For the changes that jump most often, without a library. If the project has a mo
 - An **empty** element with `data-move` that is not a field or a picture counts as a marker and changes its size as well. Inline elements cannot travel: `display: inline-block` (look at the line breaks). Known limit: a card that gets shorter does so at once, while its rows still travel.
 - `box` is a frame around the list, not the list itself. **Two areas change together** (open and done, a list and its counter): the box is their common parent, with one `change` for both. `change` must be finished when it returns: wait for the server or the database before or after, not inside.
 - For a moment the copy is in the document. Code that looks for open or listed things by class skips it with `:not([inert] *)`. The copy of something that opens stands in `body`: style it by its own class, not through its parents.
+- **Style what leaves by class, not by id.** Ids are taken off the copy, so that `getElementById` and `window.menu` find one thing. An id that a style rule names stays on, and is there twice for a moment. Ids inside an SVG stay as well. Films, sound and embedded pages leave as a still picture or an empty box.
+- **A bar with `position: fixed` inside the view:** `arrive` then only fades, because anything that travels becomes the frame of its fixed children. For `move`, `grow` and drawers keep fixed parts outside.
 
 ## 2. Tabs and segmented controls
 The marker lies in the chosen tab, in plain CSS. It is always right, also after a resize or a late font. `move` lets it travel.
@@ -68,7 +70,7 @@ dialog::backdrop { background: rgb(0 0 0 / .4); transition: background-color var
 ```js
 pop.addEventListener('beforetoggle', e => { if (e.newState === 'closed') leave(pop); });
 const shut = dialog => leave(dialog, () => dialog.close());
-dialog.addEventListener('cancel', e => { e.preventDefault(); shut(dialog); });   // Esc
+dialog.addEventListener('cancel', e => { if (e.target !== dialog) return; e.preventDefault(); shut(dialog); });   // Esc. A file field inside sends a cancel too
 ```
 A **drawer or bottom panel** slides in from its edge and back to it. Pressed again on the way out, it turns where it is. It gets no `@starting-style`:
 ```js
@@ -87,16 +89,20 @@ function shut(id) { leave(dialog, () => { dialog.close(); draw(); row(id)?.query
 ## 6. Unknown height: accordion, details, error at a field
 ```html
 <button aria-expanded="false" aria-controls="more">Delivery</button>
-<div class="fold" id="more"><div>...</div></div>
+<div class="fold" id="more"><div><div>...</div></div></div>
 ```
 ```css
 .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--long) var(--out), visibility var(--long) }
-.fold > div { min-height: 0; overflow: hidden }
+.fold > div { min-height: 0; overflow: hidden }                                 /* no padding here: it stays when closed */
+.fold > div > div { padding: 4px }                                              /* room for focus rings */
 [aria-expanded=true] + .fold { grid-template-rows: 1fr; visibility: visible }
 @media (prefers-reduced-motion: reduce) { .fold { transition: none } [aria-expanded=true] + .fold > div { animation: fade var(--short) } }
 @keyframes fade { from { opacity: 0 } }
 ```
-The button only flips `aria-expanded`. Closed content is out of the Tab order. Give the inner `div` padding, or focus rings are cut off. `<details>` moves like this in Chromium only.
+```js
+button.addEventListener('click', () => button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true'));
+```
+Closed content is out of the Tab order. Borders and padding belong to the innermost `div`. `<details>` moves like this in Chromium only.
 
 ## 7. Small ones
 ```css
@@ -122,8 +128,8 @@ The button only flips `aria-expanded`. Closed content is out of the Tab order. G
 - Known limit: quiet text is weak for about 100 ms.
 ```js
 count.textContent = n; arrive(count, 0, n > old ? .5 : -.5, '--short');        // a number, and "Save" to "Saved"
-const seen = new Set();                                                        // pictures: only the first time
-addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && !seen.has(i.src)) { seen.add(i.src); arrive(i); } }, true);
+const seen = new Set();                                                        // pictures: only the first time. Not on window, load never gets there
+document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && !seen.has(i.src)) { seen.add(i.src); arrive(i); } }, true);
 ```
 
 ## 8. Why it still jumps

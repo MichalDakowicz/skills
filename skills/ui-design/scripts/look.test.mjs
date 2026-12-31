@@ -13,7 +13,7 @@ const run = (body) => {
     fs.writeFileSync(path.join(dir, 'p.html'), `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:16px sans-serif;background:#fff;color:#000}</style>${body}`);
     const said = execFileSync(process.execPath, [fileURLToPath(new URL('look.mjs', import.meta.url)), pathToFileURL(path.join(dir, 'p.html')).href, dir], { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
     assert.ok(fs.statSync(path.join(dir, 'sheet.png')).size > 1000);
-    return Object.assign(JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8')), { said });
+    return Object.assign(JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8')), { said, high: fs.readFileSync(path.join(dir, '1440-light.png')).readUInt32BE(20) });
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 };
 const of = (all, kind) => all.filter((f) => f.kind === kind).map((f) => f.what);
@@ -85,4 +85,24 @@ test('text hidden from the eye is not listed', () => {
     <a style="top:-9rem">above link</a><a style="left:-999em">left link</a>
     <span style="width:1px;height:1px;overflow:hidden"><b>boxed words</b></span>`);
   assert.deepEqual(of(all, 'contrast'), []);
+});
+
+test('an inner scroll area is opened, or it says what was not checked', () => {
+  const app = (inside) => run(`<style>body{height:100vh;display:flex;flex-direction:column} header,footer{height:50px} main{flex:1;min-height:0;overflow:auto} p{margin:0}</style>
+    <header>top</header><main>${inside}<div style="height:1200px"></div><p style="color:#ccc;height:100px">weak words far down</p></main><footer>bottom</footer>`);
+  const plain = app('');
+  assert.deepEqual([of(plain, 'contrast'), of(plain, 'not checked, hidden in a scroll area'), plain.high], [['"weak words far down"'], [], 1400]);
+
+  // a part as high as the window would grow with it, for ever: the picture stays as it is and the gap is named
+  const hero = app('<div style="height:100vh;background:#eee"></div>');
+  assert.deepEqual([of(hero, 'not checked, hidden in a scroll area'), hero.high], [['main'], 900]);
+
+  // a page that scrolls itself keeps its 100vh parts, whatever small area scrolls in it
+  const page = run('<section style="height:100vh">first</section><section style="height:100vh">second</section><pre id=code style="height:100px;overflow:auto">' + 'line<br>'.repeat(40) + '</pre>');
+  assert.deepEqual([of(page, 'not checked, hidden in a scroll area'), page.high < 2000], [['pre#code'], true]);
+
+  // a dialog that may take 80% of the window needs more than one step
+  const dialog = run(`<div style="height:1000px">page</div><dialog style="border:0;padding:0;max-height:80vh;overflow:auto"><div style="height:1500px">in</div><p style="color:#ccc;margin:0">weak end</p></dialog>
+    <script>document.querySelector('dialog').showModal()</script>`);
+  assert.deepEqual([of(dialog, 'contrast'), of(dialog, 'not checked, hidden in a scroll area')], [['"weak end"'], []]);
 });

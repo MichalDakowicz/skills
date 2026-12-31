@@ -33,8 +33,8 @@ if (!browser) stop('No Chromium found. Run: npx playwright install chromium');
 const steps = stepsFile && (await import(pathToFileURL(path.resolve(stepsFile)))).default;
 fs.mkdirSync(out, { recursive: true });
 
-// Runs in the page before its own scripts. What is behind an open modal dialog or inert is out of play, and what lies
-// under an open popover cannot be judged. shortcut: a dialog without showModal() is not recognised, its page is still listed
+// Runs in the page before its own scripts. lookInner: areas that scroll inside the page, the largest first.
+// What is behind an open modal dialog or inert is out of play, and what lies under an open popover cannot be judged. shortcut: a dialog without showModal() is not recognised, its page is still listed
 function helpers() {
   globalThis.lookBehind = (el) => {
     const modal = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('dialog:modal') || null;
@@ -48,6 +48,38 @@ function helpers() {
     const e = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
     return !e || p.contains(e); // otherwise the popover is the lower one, or an empty layer that lets clicks through
   });
+  globalThis.lookName = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : [...e.classList].slice(0, 2).map((c) => '.' + c).join(''));
+  globalThis.lookHidden = (e) => e.scrollHeight - e.clientHeight;
+  globalThis.lookInner = () => [...document.querySelectorAll('body, body *')].filter((e) => {
+    if (lookHidden(e) <= 1 || e.clientHeight <= 1 || e.matches('textarea, select') || !/auto|scroll/.test(getComputedStyle(e).overflowY)) return false;
+    if (e === document.body && getComputedStyle(document.documentElement).overflowY === 'visible') return false; // that is the page itself
+    return e.checkVisibility({ visibilityProperty: true }) && !lookBehind(e);
+  }).sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight);
+}
+
+// An app whose body is as high as the window scrolls inside: its picture would end at the first screen. A taller window lets
+// that area grow the way the layout means it. Afterwards, what is still hidden is a finding, so no gap is silent.
+async function openInner(page, width, height, where) {
+  const area = await page.evaluateHandle(() => {
+    const e = lookInner()[0], s = document.scrollingElement || document.documentElement;
+    // a page that scrolls more than its area is no such app, and its 100vh parts must stay as they are
+    return e && (document.querySelector('dialog:modal') || lookHidden(e) > lookHidden(s)) ? e : null;
+  });
+  const read = () => area.evaluate((e) => e && { hidden: lookHidden(e), content: e.scrollHeight });
+  const first = await read();
+  let tall = height;
+  for (let now = first, i = 0; now && now.hidden > 1 && tall < MAX_HEIGHT && i < 12; i++) { // more than once for max-height: 80vh
+    tall = Math.min(MAX_HEIGHT, Math.ceil(tall + now.hidden));
+    await page.setViewportSize({ width, height: tall });
+    await page.waitForTimeout(100);
+    const next = await read();
+    // shortcut: a fixed height, or content that grows with the window (100vh inside, endless lists), is only reported; take parts if it matters
+    if (next.hidden >= now.hidden || next.content > first.content + 20) { await page.setViewportSize({ width, height }); break; }
+    now = next;
+  }
+  await page.waitForTimeout(100);
+  for (const { what, hidden } of await page.evaluate(() => lookInner().map((e) => ({ what: lookName(e), hidden: lookHidden(e) }))))
+    note('not checked, hidden in a scroll area', what, where, `${hidden} px`, hidden);
 }
 
 // Runs in the page. Hit areas are walked with elementFromPoint, so padding added with ::before counts.
@@ -86,7 +118,7 @@ function findOverflow(width) {
   if (extra < 1) return null;
   const wide = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > width + 1)
     .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right)[0];
-  return { extra, by: wide ? wide.tagName.toLowerCase() + (wide.id ? '#' + wide.id : [...wide.classList].slice(0, 2).map((c) => '.' + c).join('')) : '?' };
+  return { extra, by: wide ? lookName(wide) : '?' };
 }
 
 // Runs in the page. Every piece of text with its colour (any CSS colour format) and its boxes.
@@ -214,7 +246,11 @@ for (const theme of THEMES) for (const [width, height] of SIZES) {
   await page.evaluate(async () => { // wake lazy pictures and scroll reveals
     for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 20000); y += innerHeight / 2) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 40)); }
     scrollTo({ top: 0, behavior: 'instant' });
+    const e = lookInner()[0], was = e?.scrollTop; // pictures that load late change its height, so before it is measured
+    for (let y = 0; e && y < Math.min(e.scrollHeight, 20000); y += Math.max(e.clientHeight, 300) / 2) { e.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 40)); }
+    e?.scrollTo({ top: was, behavior: 'instant' }); // a chat stands at its end
   });
+  await openInner(page, width, height, where);
   await page.waitForTimeout(400);
 
   const full = await page.evaluate(() => document.documentElement.scrollHeight);

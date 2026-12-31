@@ -96,6 +96,10 @@ Later the same day, on the designs in general: colour makes them alive, **but th
 
 And: **"the design still lacks animation, even in simple places like changing the tab in settings".** Cause: `motion.md` says when not to animate and never what has to move. Default from now on: every visible change the user causes is shown as a change; what jumps needs a reason. The motion list becomes an output, with tested recipes.
 
+2026-12-31, after Redletter: **"all the designs I have seen for now go for a colorful look, some should be more mono, more muted like Linear or Notion, more professional".** Cause: the skills know one register only. From now on the register (quiet, balanced, expressive) is decided first, from who uses the product and for how long; in doubt the quieter one.
+
+2026-12-31, after Folio and Net 30: **"the designs are more square than they should be, all around".** Cause: no radius values in the skills, so builders took 4 px. From now on a scale by role, clearly rounder; sharp needs a reason. The agent of the issue tracker got this as a message, so that build does not prove it.
+
 ## From the retests with the finished skills (builder's words), to fix in the skills
 Notes ("Oh, and"), built and self-checked:
 - `look.mjs` reports everything behind an open dialog or menu (119 contrast lines). It should skip what is inert or covered by a modal.

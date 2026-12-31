@@ -1,15 +1,15 @@
 ---
 name: ui-design
-description: Give a website, landing page or app its look and character - an idea taken from its audience and subject, type, colour, pictures, motion - and check the result on real screens. Invents no features. Use when the user says "make it look good", "design a landing page", "build a site for", "it looks generic / boring / AI-made", "make this header better", "redesign", "more character", "something like this site", or gives a screenshot, link or Figma file to follow. Works with or without a reference. For how an app works (functions, screens, navigation, forms, states, daily use) use functional-ui-design, which calls this skill for its look.
+description: Give a website, landing page or app its look and character - an idea taken from its audience and subject, type, colour, pictures, motion - and check the result on real screens. Invents no features. Use when the user says "make it look good", "design a landing page", "build a site for", "it looks generic / boring / AI-made", "make this header better", "redesign", "more character", "clean / minimal / professional, like Linear or Notion", "something like this site", or gives a screenshot, link or Figma file to follow. Works with or without a reference. For how an app works (functions, screens, navigation, forms, states, daily use) use functional-ui-design, which calls this skill for its look.
 ---
 
 # ui-design
 
-You can already make a good-looking page. This skill adds three things: the right order, the questions that get skipped, and checks on real screens. Where it is silent, trust your own eye and be confident: big type, one precise accent, strong light and dark, clear shapes.
+You can already make a good-looking page. This skill adds three things: the right order, the questions that get skipped, and checks on real screens. Where it is silent, trust your own eye and be confident. **How loud is a decision** (quiet, balanced or expressive, step 3), and it comes before any idea about the look: a work tool is not a festival poster. Confident means exact and clear in every register, large and colourful only in some.
 
 **Who decides:** the user, then the project's own design system, then this skill. If a design system exists, use its tokens and components and spend your ideas only where it leaves room. Whatever the user asks for by name stays, even if a rule here says otherwise; say once what it costs.
 
-**Invent no functions.** Build what was asked for, plus what known products of this kind have. A new function, page, section or integration needs a request for something new; "make it unique" or "make it stand out" is about the look, so make the look bolder. Ideas of your own go into the report as proposals.
+**Invent no functions.** Build what was asked for, plus what known products of this kind have. A new function, page, section or integration needs a request for something new; "make it unique" or "make it stand out" is about the look, so make the look stronger: more exact and more its own, within its register. Ideas of your own go into the report as proposals.
 
 ## How much of this do you need?
 
@@ -37,7 +37,7 @@ Open each file when its step begins, not all at the start. Each step leaves some
 |---|---|---|
 | 1. **Purpose.** For whom, at which moment, and which expected function matters most to them? | One sentence. That function gets the best place, the most care and the best feel | [direction.md](references/direction.md) |
 | 2. **Skeleton.** The layout people know from this kind of page or app | The parts in order, and where the function from step 1 sits | Page: [landing.md](references/landing.md). App: `skeletons.md` in functional-ui-design |
-| 3. **Direction card.** The idea of the look, name, voice, type, colour, one sign, how loud and where | The card, eleven lines | [direction.md](references/direction.md). With a reference from the user: [references.md](references/references.md) first |
+| 3. **Register, then direction card.** First quiet, balanced or expressive, from who uses it, how long, and what is at stake. Then the idea of the look, name, voice, type, colour, shape, one sign, how loud and where | The register with its reason, the card, thirteen lines | [direction.md](references/direction.md). Quiet: [quiet.md](references/quiet.md) too. With a reference from the user: [references.md](references/references.md) first |
 | 4. **Real material.** Final words, real pictures, true facts. If the content is the product (films, lessons, recipes), make it before the frame around it | Text of every section, list of pictures with source and licence | [pictures.md](references/pictures.md) |
 | 5. **Tokens and one screen.** Build the most important screen fully before the others | One finished screen, seen at five widths | [type-colour-space.md](references/type-colour-space.md) |
 | 6. **The rest** | All screens and states | |
@@ -48,7 +48,7 @@ If the user is there, show step 1 and the card in a few lines and go on building
 
 **With a reference from the user** the order stays the same. The reference answers part of step 3, the purpose still comes from this product.
 
-**App plus landing page:** the app comes first, one card serves both. The page may be louder. It shows the app's real parts, imported or running, so the demo cannot lie, and never promises a feel the app does not have.
+**App plus landing page:** the app comes first, one card serves both. The page may be one step louder. It shows the app's real parts, imported or running, so the demo cannot lie, and never promises a feel the app does not have.
 
 ## Look
 
@@ -64,11 +64,13 @@ The list is only half of the result. Open the sheet, then single pictures at ful
 
 - [ ] The function that matters most to these people has the best place and feels best. On a site, their most urgent question is answered on the first screen.
 - [ ] Nothing is built or hinted at that the user did not ask for and known products do not have.
-- [ ] The look could not belong to just anybody: you can say what in it comes from this audience and subject.
+- [ ] The register is on the card with its reason, and the pictures match it. In doubt it was the quieter one.
+- [ ] The look could not belong to just anybody: you can say what in it comes from this audience and subject. In quiet: which words, order and detail.
 - [ ] Anyone who knows this kind of product finds their way at once.
 - [ ] The most important thing on every screen stands out from the rest. If everything shouts, make the rest quieter, not the important thing louder.
 - [ ] Every section has an answer for extra width. No holes at 1920 and 2560.
-- [ ] The colours are counted (critique.md): few hues, nothing large that is bright. It looks like a product for adults, or it is one for children. It is not grey.
+- [ ] The colours are counted (critique.md): few hues, nothing large that is bright. It looks like a product for adults, or it is one for children. Quiet looks careful beside the best known product of its kind, not merely empty.
+- [ ] Corners follow the card: round by role, inner and outer fit each other, or sharp with a reason.
 - [ ] Light and dark both work, or one look was chosen and you say so.
 - [ ] Every state the user can set (pinned, chosen, done) is visible at a glance.
 - [ ] Nothing jumps without a reason. The motion list covers every change you found by pressing everything, exits included, and a fast second press does no harm.

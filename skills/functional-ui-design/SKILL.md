@@ -48,17 +48,19 @@ Cut decisions, not abilities. If you remove a choice, the person must still be a
 
 If something technical could sink the product (a parser, sync, sound, a sandbox for code, offline use), prove it now, without an interface, in every browser that you will support.
 
-### 4. Character, inside the skeleton
-Open the `ui-design` skill and take only these from its `references/`: `direction.md`, `type-colour-space.md`, `pictures.md` and, for step 5, `motion.md`. The skeleton is fixed by now. Character goes into type, colour, words, the feel of controls, and one place on the home screen.
+### 4. Register and character, inside the skeleton
+Open the `ui-design` skill and take only these from its `references/`: `direction.md`, `type-colour-space.md`, `pictures.md`, `quiet.md` if the register is quiet, `motion.md` for step 5 and `critique.md` for step 6. The skeleton is fixed by now.
+
+**First the register,** quiet, balanced or expressive (`direction.md`, section 2). Tools for work, dense data, documents, developers and administration are quiet, everyday products for private people balanced. The user's words win, in doubt the quieter one. Quiet means more care in order, figures, lines and words, not an emptier screen. Character goes into type, colour, words, the feel of controls, and one place on the home screen.
 
 | Surface | How loud |
 |---|---|
-| First visit, finished moment | the idea may lead |
+| First visit, finished moment | the idea may lead; in quiet by words, not by a scene |
 | Home screen | one place. The content keeps its order of importance |
 | Repeated task, reading, watching, writing | type, colour, feel of controls. No scenery |
 | Error with loss, payment, consent, deletion | none |
 
-Without `ui-design`: choose one typeface with character for titles, a quiet one for the rest, one accent colour with one job that you can finish as a sentence ("orange means playing now"), and a light and a dark version. Large areas stay neutral, very pale or deep.
+Without `ui-design`: a light and a dark version, large areas neutral, very pale or deep. Round corners by role: controls 8 to 12, panes and cards 14 to 20, one-line search and main buttons up to a full pill, table rows straight inside a round surface. Balanced: one typeface with character for titles, a plain one for the rest, one accent colour with one job that you can finish as a sentence ("orange means playing now"). Quiet: one good sans in two weights, true greys, a black or white main button, colour only for a state that needs someone.
 
 Colours that people give their own things (labels, notes, calendars) are content and do not use up the one accent. Offer a muted set, show it as a small mark or a pale tint, and leave most sample items without one.
 
@@ -77,8 +79,10 @@ Use real content from the first hour: believable names, uneven lengths, enough o
 ### 6. Walk it and check it → `references/check.md`
 Use the app as a person who knows the other products. Your own tests cover what you built. They cannot see what you forgot. This step is where most of the faults come out, so leave time for it.
 
+Then judge the look with `critique.md` of `ui-design`, two rounds: keep, defects, the colour count against the register, one push. Without it: write down which colours you see and where, compare one screen with the best known product of this kind at the same size, and fix the three places where theirs is more exact.
+
 ## App and landing page together
-Function first, then one direction card for both. `ui-design` leads the page. The page may be louder than the app, and it may claim only what the app does, on phone and desktop alike.
+Function first, then one direction card for both. `ui-design` leads the page. The page may be one step louder than the app, not two, and it may claim only what the app does, on phone and desktop alike.
 
 The page is at `/`, the app at an address of its own such as `/app/`. The installed app opens the app directly (`start_url`). People who already use it get there from the page in one press.
 
@@ -92,5 +96,6 @@ The page is at `/`, the app at an address of its own such as `/app/`. The instal
 - [ ] Everything the user can set is visible where it matters.
 - [ ] No visible change jumps without a reason in the motion list, down to a tab in the settings.
 - [ ] It holds with nothing, with one item and with a real amount.
+- [ ] The register was chosen before the look, with its reason, and the colour count and the push from `critique.md` are done.
 - [ ] You looked at pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, and the most important thing still stands out.
 - [ ] You told the user what is missing, simulated or not checked. One or two ideas for something new may follow, one line each, marked as proposals that are not built.

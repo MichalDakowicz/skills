@@ -21,6 +21,9 @@ function stop(el, id) {
   for (const a of el.getAnimations()) if (a.id === id) a.cancel();
 }
 
+// translate makes el the frame of its fixed children: a bar at the bottom of the window would jump to the end of the page
+const holdsFixed = (el) => [...el.querySelectorAll('*')].some((x) => getComputedStyle(x).position === 'fixed' && x.getClientRects().length);
+
 /** Something new, or a view that was exchanged.
  *  x, y: the side it comes from, -1, 0 or 1, times --way.
  *  Or an edge of the window, 'left', 'right', 'top', 'bottom', for a drawer or a bottom panel. */
@@ -28,7 +31,7 @@ export function arrive(el, x = 0, y = 0, time = '--long') {
   if (typeof x === 'string' && !calm()) return slideIn(el, x);
   // not from 0: with the old content gone that would be a hole for a moment
   play(el, 'fade', [{ offset: 0, opacity: 0.3 }], calm() ? '--short' : time);
-  if (calm() || !(x || y)) return;
+  if (calm() || !(x || y) || holdsFixed(el)) return;
   const way = token('--way');
   play(el, 'move', [{ offset: 0, translate: `calc(${x} * ${way}) calc(${y} * ${way})` }], time);
   const root = document.documentElement;
@@ -43,7 +46,10 @@ export function move(box, change) {
   const all = () => new Map([...box.querySelectorAll('[data-move]')].map((el) => [el.dataset.move, el]));
   const outer = (el) => el.parentElement?.closest('[data-move]');
   const was = new Map();
-  for (const [key, el] of all()) was.set(key, { el, home: el.parentNode, r: el.getBoundingClientRect() });
+  for (const [key, el] of all()) {
+    const r = el.getBoundingClientRect();
+    was.set(key, { el, home: el.parentNode, r, looks: inView(r) && measure(el) });
+  }
   change();
 
   const now = all();
@@ -70,10 +76,10 @@ export function move(box, change) {
     play(el, 'move', [{ offset: 0, translate: px(x, y), ...size }]);
   }
 
-  for (const [key, { el, home, r }] of was) {
+  for (const [key, { el, home, r, looks }] of was) {
     const frame = outer(el)?.dataset.move;
     if (now.has(key) || (frame && !now.has(frame))) continue; // still there, or it goes with its frame
-    fade(ghost(el, r, home, now.get(frame) || box));
+    fade(ghost(el, r, home, now.get(frame) || box, looks));
   }
 }
 
@@ -158,21 +164,87 @@ function slideOut(el, g, edge) {
 }
 
 // ---- the copy that is seen leaving ----
+const REPLAYS = 'iframe, object, embed, video, audio'; // a copy of these would load or play again
+const style = (x, rules) => {
+  for (const [name, value] of Object.entries(rules)) x.style.setProperty(name, value, 'important');
+};
+/** What parts of the copy cannot get from the page any more: a cell without its table, a box that stands for a video. */
+function measure(el) {
+  const looks = new Map();
+  const add = (x, names, more) => {
+    const look = getComputedStyle(x), r = x.getBoundingClientRect();
+    looks.set(x, {
+      ...Object.fromEntries(names.map((name) => [name, look.getPropertyValue(name)])),
+      width: r.width + 'px', height: r.height + 'px', 'box-sizing': 'border-box', 'min-width': 0, 'max-width': 'none', flex: 'none',
+      ...more?.(look, r),
+    });
+  };
+  // each cell where it was: browsers disagree on where a row begins, and a lone row lays its cells out anew
+  const at = el.getBoundingClientRect();
+  if (el.matches('tr, thead, tbody, tfoot')) for (const x of [...(el.rows || [el])].flatMap((row) => [...row.cells]))
+    add(x, ['padding', 'border', 'background-color', 'color', 'font', 'text-align'], (look, r) => ({
+      display: look.display === 'table-cell' ? 'block' : look.display, position: 'absolute',
+      left: r.left - at.left + 'px', top: r.top - at.top + 'px',
+      'align-content': { middle: 'center', bottom: 'end' }[look.verticalAlign] || 'normal',
+    }));
+  for (const x of el.querySelectorAll(REPLAYS))
+    add(x, ['display', 'position', 'inset', 'margin', 'border', 'border-radius', 'background-color', 'object-fit']);
+  return looks;
+}
+function draw(canvas, source, width, height) {
+  if (!width || !height) return; // drawImage throws
+  Object.assign(canvas, { width, height });
+  canvas.getContext('2d')?.drawImage(source, 0, 0);
+}
+/** Stands for something that would load or play again: empty, for a video its current frame. */
+function still(x, copy) {
+  const box = document.createElement('canvas');
+  box.className = x.className;
+  box.style.cssText = x.style.cssText;
+  draw(box, x, x.videoWidth, x.videoHeight);
+  if (copy.pause) { // a video plays without being on the page, too
+    copy.autoplay = false;
+    copy.removeAttribute('src');
+    copy.replaceChildren();
+    copy.load();
+  }
+  copy.replaceWith(box);
+  return box;
+}
+/** The ids that style rules name. Without them the copy would look different, all others would only be found twice. */
+let named;
+function idsInStyles() {
+  if (named) return named;
+  named = new Set();
+  queueMicrotask(() => { named = null; }); // read once for all rows that leave together
+  for (const sheet of [...document.styleSheets, ...document.adoptedStyleSheets]) {
+    try {
+      for (const rule of sheet.cssRules) for (const id of rule.cssText.match(/#(?:\\.|[\w-]|[^\0-\x7f])+/g) || []) named.add(id);
+    } catch { /* a style sheet from another server cannot be read */ }
+  }
+  return named;
+}
+
 /** A dead copy where el was seen. It cannot be pressed, focused or read out. */
-function ghost(el, r, home, box = document.body) {
+function ghost(el, r, home, box = document.body, looks = measure(el)) {
   if (!inView(r)) return null;
   const look = getComputedStyle(el);
   const over = el.matches(':popover-open, dialog');
-  const copy = el.cloneNode(true);
+  const tree = (x) => [x, ...x.querySelectorAll('*')];
+  const parts = tree(el.cloneNode(true));
+  tree(el).forEach((x, i) => {
+    if (x.matches(REPLAYS)) parts[i] = still(x, parts[i]);
+    if (x.matches('canvas')) draw(parts[i], x, x.width, x.height);
+    if (x.matches('option')) parts[i].selected = x.selected;
+    if (looks.has(x)) style(parts[i], looks.get(x));
+  });
+  const copy = parts[0];
   // the sheet is an empty copy of the parent, so that rules like ".list > li" still fit
   const sheet = home ? home.cloneNode(false) : document.createElement('div');
-  const scrolled = [el, ...el.querySelectorAll('*')].map((x) => x.scrollTop);
-  const scroll = () => [copy, ...copy.querySelectorAll('*')].forEach((x, i) => {
+  const scrolled = tree(el).map((x) => x.scrollTop);
+  const scroll = () => parts.forEach((x, i) => {
     if (scrolled[i]) x.scrollTop = scrolled[i];
   });
-  const style = (x, rules) => {
-    for (const [name, value] of Object.entries(rules)) x.style.setProperty(name, value, 'important');
-  };
   const plain = { margin: 0, 'max-width': 'none', 'max-height': 'none', transition: 'none' };
   style(sheet, {
     ...plain, display: 'block', position: 'fixed', inset: 0, width: '100%', height: '100%', padding: 0, border: 0,
@@ -186,9 +258,11 @@ function ghost(el, r, home, box = document.body) {
   // these are animated, and !important would win over an animation
   sheet.style.animation = copy.style.animation = copy.style.translate = copy.style.transform = 'none';
   sheet.style.background = over ? getComputedStyle(el, '::backdrop').backgroundColor : 'none';
-  for (const x of [sheet, copy, ...copy.querySelectorAll('[name], [data-move]')]) {
+  for (const x of [sheet, copy, ...copy.querySelectorAll('[id], [name], [data-move]')]) {
     x.removeAttribute('name'); // a copied radio button would take the choice away from the real one
     x.removeAttribute('data-move');
+    // inside an svg they hold it together
+    if (x.id && !x.ownerSVGElement && !idsInStyles().has('#' + CSS.escape(x.id))) x.removeAttribute('id');
   }
   copy.removeAttribute('open');
   copy.removeAttribute('popover');

@@ -25,14 +25,15 @@ Leave out a question nobody has. Do not add a section because pages usually have
 - The headline says what it is, in words a stranger understands. Cover everything else: do they still know what they would get? Then give it voice.
 - The product or the thing itself is in view at 390 x 844 and at 1440 x 900, together with name and action. Check the picture, not the code.
 - One main action, named by what happens next: "Add your first plant", "Book a visit". "Get started" says nothing. A second action is visibly quieter and leads to the function that matters most.
-- Big confident type and one accent that is used with precision. The ground is neutral or deep, not bright. This is where the idea may lead.
+- A headline with conviction. The ground is neutral or deep, not bright. Balanced and expressive: big type, one accent used with precision, and the idea may lead. Quiet: one strong sentence, a black or white button, and the real product large below or beside it ([quiet.md](quiet.md), section 4).
 
 ## 3. Down the page
 
-Write the sequence before building: light or dark, density, layout and picture per section. Neighbours differ in at least one. At most one or two sections have a full colour ground ([type-colour-space.md](type-colour-space.md), "Colour"). A good curve is loud, then two to four calmer sections with proof, one more loud moment, and a strong end. Loud means size, contrast or a picture, not another colour.
+Write the sequence before building: light or dark, density, layout and picture per section. Neighbours differ in at least one. How many sections may have a full colour ground depends on the register: two at most, in quiet none ([type-colour-space.md](type-colour-space.md), "Colour"). The curve follows the register. Balanced and expressive: loud, then two to four calmer sections with proof, one more loud moment, and a strong end. Loud means size, contrast or a picture, not another colour. Quiet has no loud moments: the level stays, and what changes is density, scale of the product picture and layout, on column lines that run through the whole page. It ends with the same sentence and button, plainly.
 
 - Each section has one point and its own form that fits the content: a wall of equal pictures, a slider with its result, a definition, a two-column list. Three equal cards fit only three equal things.
 - For each section, write what it does with extra width ([type-colour-space.md](type-colour-space.md), "Wide screens") and what it becomes on a phone. Hover reveals become visible content.
+- Pictures and coloured sections are round areas set in from the window edge, unless they are meant to bleed ([type-colour-space.md](type-colour-space.md), "Radius").
 - The sign appears at the start and the end, perhaps once between. Not in every section.
 - Navigation, links, buttons and forms look and behave as usual.
 - What moves: the opening, the demo as in the app, one place where movement explains something, and the answer of links and buttons ([motion.md](motion.md)).

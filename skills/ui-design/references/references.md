@@ -11,7 +11,7 @@ For when the user gives a link, a screenshot, a video, a Figma file, or says "li
 | "like Linear but warmer", someone else's site | **Same feeling. The default for other people's work** | Three to five principles | Type, palette, shapes, words |
 | "I love how X does this", a crop, a clip of one move | One borrowed idea | That one mechanism | Everything else follows the project |
 
-Words after "like X" name the thing to move and hold the rest: "warmer" shifts the neutrals and the accent, not the density. A full picture of the wanted screen fixes the layout too. Say your reading in one line, so it is cheap to correct: "I take the density and the type hierarchy from X, not its colours."
+Words after "like X" name the thing to move and hold the rest: "warmer" shifts the neutrals and the accent, not the density. A full picture of the wanted screen fixes the layout too. A named product also sets the register: "like Linear" is quiet ([direction.md](direction.md), section 2). Say your reading in one line, so it is cheap to correct: "I take the density and the type hierarchy from X, not its colours."
 
 ## 2. Measure
 

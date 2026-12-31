@@ -6,8 +6,8 @@ status: active
 Main checkout, branch `feat/ui-design-skills`.
 | Slice | Role | Brief | Folder, port | Waits for |
 |---|---|---|---|---|
-| 8a | runner | in chat: commit skills, docs, retests without films; push | whole branch | commit, CI |
-| 8b | reviewer | in chat: both skills, `motion.js`, `look.mjs` against main | read only | review |
+| 8c | runner | in chat: commit 5j, 5k, 5l and docs, push | skills, docs | commit |
+| 7i | senior | in chat: issue tracker with its page, no hint about the look | `research/ui-design/dryrun/retest-issues/`, 4824 | does it choose quiet by itself? |
 
 Decision: the films of Bobine (24 MB) stay out of git, the repo is a skills repo that people clone.
 
@@ -17,7 +17,9 @@ Draft PR #18 is open, CI green (9 s). Not in it: `research/ui-design/BRIEF.md` (
 
 User, 2026-12-31: agents must not play sound. Every test browser starts muted (Chromium `--mute-audio`, Firefox `media.volume_scale` 0.0); put this into each brief that touches Bobine.
 
-Next: fix what the review finds, merge, clean-up, card to the user, `status: done`.
+Everything up to 5i is committed and pushed (c04830c), CI green.
+
+Next: a fresh agent builds a work tool with its page from the user's kind of sentence, without a hint about the look (does it choose quiet by itself?), show it, then commit, merge, clean-up, card to the user, `status: done`. With the last commit: `skills/blueprint/references/design-system.md` asks for "one confident accent", make it follow the register. After the merge: install `ui-design` and `functional-ui-design` the way the other skills are installed, then remove `deslop-ui` (copies in `.claude`, `.codex`, `.gemini`, `.gemini/config`, `.agents`, `.config/opencode`, `.copilot`; compare with the repo version before deleting; `.claude-school/skills` is a junction to `.claude/skills`).
 Waiting for the user: nothing (their view of the two courses is welcome).
 ## Slices
 - [x] 1. Finish the synthesis with the last two site studies
@@ -33,6 +35,10 @@ Waiting for the user: nothing (their view of the two courses is welcome).
 - [x] 6. CI: `.github/workflows/ci.yml`, first real run green on PR #18
 - [x] 7. Retests with the finished skills, covers P5: notes and streaming (rechecked after fixes, two small limits noted), checked against every point in `dryrun-findings.md` and against Dogear and Dogwatch
 - [x] 7c. A fresh agent planned "a habit tracker, unique and really good looking" with the skills: only known functions, no invention. Its four unclear spots went to 5f
+- [x] 5j. Register first (quiet, balanced, expressive), new `quiet.md`, tried on two invoice tools (`evidence/dryrun/quiet/`), read and accepted, not committed
+- [x] 5m. `deslop-ui` retired in the repo, references in orchestrator, blueprint, blueprint-audit and fleet moved, not committed
+- [x] 5l. Rounder shapes by default, values by role and register, tried on Folio and Net 30 (`evidence/dryrun/quiet/*-round-*`), accepted
+- [x] 5k. All eight faults from the review fixed, 21 tests pass, not committed
 - [x] 5i. Last fixes from the habit tracker, `look.mjs` muted, 14 tests pass
 - [x] 7f, 7g. "Redletter", a habit tracker built by a fresh agent from the skills and one sentence: no invention, one hue, movement everywhere, look accepted; faults in `dryrun-findings.md`. The prototype stays as built, as an honest result
 - [ ] 8. PR, merge, clean-up

@@ -22,7 +22,7 @@ Never stand in for a missing photo with a drawing of it. Say in the report which
 
 ## 3. What code may draw
 
-**Yes:** icons from one set, a logo or one simple figure, diagrams, charts, maps, patterns, grain, gradients.
+**Yes:** icons from one set (round joins and line ends, unless the card says sharp), a logo or one simple figure, diagrams, charts, maps, patterns, grain, gradients.
 
 **Yes, with care: art that is the content.** Covers for invented films, books or courses, pictures for a children's story. It works when all of these hold:
 

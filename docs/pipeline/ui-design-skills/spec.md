@@ -21,6 +21,12 @@
 
 - 2026-12-30: more animation, in the simple places too (tabs, switches, lists), short and never in the way.
 
+- 2026-12-31: not every design colourful. Some mono and muted like Linear or Notion, more professional, where the product asks for it.
+
+- 2026-12-31: rounder shapes by default, in every register.
+
+- 2026-12-31: `deslop-ui` is retired, `ui-design` takes its place.
+
 ## Decided by me
 - The dry run is built twice by the same model: once from the method, once from the bare request. Without the second one nobody can say what the method adds.
 - Local data only, sharing simulated and labelled: accounts are expensive and test nothing about design.
