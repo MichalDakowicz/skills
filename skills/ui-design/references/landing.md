@@ -36,6 +36,7 @@ Write the sequence before building: light or dark, density, layout and picture p
 - Pictures and coloured sections are round areas set in from the window edge, unless they are meant to bleed ([type-colour-space.md](type-colour-space.md), "Radius").
 - The sign appears at the start and the end, perhaps once between. Not in every section.
 - Navigation, links, buttons and forms look and behave as usual.
+- An app that runs inside the page has a skip link past it, or keyboard users tab through all its controls to reach the rest.
 - What moves: the opening, the demo as in the app, one place where movement explains something, and the answer of links and buttons ([motion.md](motion.md)).
 - Cut every label, subtitle and caption that repeats what the layout already says.
 

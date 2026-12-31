@@ -45,7 +45,7 @@ People arrive with habits from other products. Keep what they know and spend you
 - **Goes wrong:** points and streaks before the lessons are good. Marketing pages between a returning learner and the task. A finished step that looks unsolved when it is opened again. Code to read that looks like code to write.
 
 ## Tasks, issues, records
-- **Layout:** sidebar with views, one list, details in a side panel or in the opened row. A table once people compare values, a board once things move through stages. Ship one view first.
+- **Layout:** sidebar with views, one list, details in a side panel or in the opened row. A table once people compare values, a board once things move through stages. Start with one view, unless every known product has a second (list and board): then both are expected (`plan.md`).
 - **Expected:** add in the list itself. Tick, edit, reorder, due date, filter, several at once, undo. The order stays put until the person changes it.
 - **On screen:** GitHub shows 7 issues of 65 px, Hacker News 24 lines. Linear's sidebar rows are about 28 px high. Dense for daily work, airy for occasional use.
 - **Most care:** adding and ticking without a pause, and seeing what is late.

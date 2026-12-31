@@ -119,9 +119,15 @@ Follow the system, and let a visible switch overrule it:
 
 - **Nested:** outer = inner + padding. Panes of 14 with a gap of 8 stand in a window of 22.
 - **Soft is more than corners.** The fill of a selected or hovered row has round ends and stops short of the edge of its pane. Panes are round surfaces with a gap of 6 to 10 on a ground one step darker, instead of lines from edge to edge. Pictures and coloured sections on a page are round areas 16 to 24 px in from the window edge, unless they are meant to bleed. Lines that show a value have round ends.
+- **Joins:** selected or hovered rows with round ends keep 1 to 2 px between them, or they merge into one shape. A field in a framed box has one focus ring, on the box (`.box:has(:focus-visible)`), and the inner one is switched off by a selector at least as strong as the global ring's.
 - **Neither a toy nor a bubble.** On small and dense things the radius stays under a third of the height, or it is a full pill in one line. No pill for a text field of several lines, not a pill for everything: two shapes of control are enough. Rows of a table stay straight, the surface around them is round. Fewer containers, and those rounder: a round box for every group is still wrong.
 - Gaps and round ends cost width. Look afterwards for texts that are now cut off.
 - `corner-shape: squircle` is an extra for surfaces from 14 px, behind `@supports`, with about 1.6 times the radius: with the same number it looks **squarer**. Never on pills, they lose their half circle. Tested in Chromium 161 and WebKit 27.2; Firefox 162 shows the normal corner.
+
+**One surface is one shape.** Never make a fill larger with a shadow, a second element or a border of the same colour: the pieces round to different pixels and leave a step at the end.
+- A selected or hovered table row: fill on the cells, round ends on the first and last, or one absolutely placed layer. Not on the `tr`, above all with `border-collapse`, which puts row edges on half pixels.
+- Row heights and the positions of lines are whole pixels.
+- A line under a selection ends with it or is hidden there, the line of the next row too. Hover counts as well.
 
 ## Wide screens
 

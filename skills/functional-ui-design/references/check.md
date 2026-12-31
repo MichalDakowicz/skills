@@ -48,9 +48,9 @@ If the look wins against the content, make it smaller. Not the content.
 `ui-design` ships `scripts/look.mjs`. It needs Playwright in the project:
 
 ```
-node <folder of ui-design>/scripts/look.mjs <address> <output folder> [--steps file.mjs]
+node <folder of ui-design>/scripts/look.mjs <address> <output folder> [--steps file.mjs] [--zoom "selector, selector"]
 ```
-It takes pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, with a contact sheet. It measures sideways overflow, targets under 24 px as they can really be hit, covered controls and contrast on the pixels. The steps file opens a dialog or signs in first. Run it for every screen, **filled**, Settings and archive included, and look at the pictures. At 2560 those need an answer too: groups side by side, or a limited column placed on purpose. It does not test 44 px on touch, keys or paths.
+It takes pictures at 390, 768, 1440, 1920 and 2560 px, light and dark, with a contact sheet. It measures sideways overflow, targets under 24 px as they can really be hit, covered controls and contrast on the pixels. `zoom.png` shows ends and corners enlarged: look for steps, gaps and double lines. The steps file opens a dialog or signs in first. Run it for every screen, **filled**, Settings and archive included, and look at the pictures. At 2560 those need an answer too: groups side by side, or a limited column placed on purpose. It does not test 44 px on touch, keys or paths.
 
 **Without it,** do the same by hand:
 - [ ] Pictures at 390, 768, 1440, 1920 and 2560, in both themes. At 1920 and above: what does the extra width do in each part? Is there a hole?

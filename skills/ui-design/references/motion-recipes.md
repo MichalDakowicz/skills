@@ -22,9 +22,11 @@ For the changes that jump most often, without a library. If the project has a mo
 - **`[data-move]` needs a name that is unique and stays the same** for the same thing: the id of the note, not its position. One may lie inside another: a row in a card.
 - An **empty** element with `data-move` that is not a field or a picture counts as a marker and changes its size as well. Inline elements cannot travel: `display: inline-block` (look at the line breaks). Known limit: a card that gets shorter does so at once, while its rows still travel.
 - `box` is a frame around the list, not the list itself. **Two areas change together** (open and done, a list and its counter): the box is their common parent, with one `change` for both. `change` must be finished when it returns: wait for the server or the database before or after, not inside.
+- **A dragged copy** takes over `data-move` from the original while it is dragged (the original has none then), so that on release the thing travels from where the copy was. Keep the copy inside `box`.
 - For a moment the copy is in the document. Code that looks for open or listed things by class skips it with `:not([inert] *)`. The copy of something that opens stands in `body`: style it by its own class, not through its parents.
 - **Style what leaves by class, not by id.** Ids are taken off the copy, so that `getElementById` and `window.menu` find one thing. An id that a style rule names stays on, and is there twice for a moment. Ids inside an SVG stay as well. Films, sound and embedded pages leave as a still picture or an empty box.
 - **A bar with `position: fixed` inside the view:** `arrive` then only fades, because anything that travels becomes the frame of its fixed children. For `move`, `grow` and drawers keep fixed parts outside.
+- **One longer moment:** the functions read their tokens from `:root`, so `--long` set on an element changes only its CSS transitions. For `arrive`, add a token on `:root` (`--moment: 600ms`) and pass its name: `arrive(el, 0, 1, '--moment')`.
 
 ## 2. Tabs and segmented controls
 The marker lies in the chosen tab, in plain CSS. It is always right, also after a resize or a late font. `move` lets it travel.

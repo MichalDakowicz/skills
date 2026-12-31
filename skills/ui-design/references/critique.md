@@ -16,6 +16,7 @@ If you can start a subagent, give it the pictures and one line about the product
 - Anything there that nobody asked for and no known product has? Take it out. It may become one line in the report.
 - Every set state (pinned, selected, done, unread) visible and grouped?
 - Corners against the line "Shape" on the card: anything left at 0 to 6 px, a fill that hits the edge of its pane, an inner corner rounder than the outer one?
+- **Open `zoom.png` and look at every join.** A step, a gap, a double line, a corner where something shines through, a marker that does not fill its track evenly, a focus ring cut off or lying on its neighbour, text not in the middle? No whole-page picture shows these, and people notice them. What it did not pick: `--zoom "selector, selector"`.
 - Holes, collisions, covered text, bad line breaks, at every width and in both themes.
 - The longest real text, no content, a lot of content.
 - **Which visible change still jumps?** Pictures cannot show it, so press everything once and compare with the motion list ([motion.md](motion.md), section 7). Does anything move that nobody touched, or feel slow?

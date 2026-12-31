@@ -53,12 +53,12 @@ If the user is there, show step 1 and the card in a few lines and go on building
 ## Look
 
 ```bash
-node <this skill>/scripts/look.mjs <url> <outDir> [--steps file.mjs]
+node <this skill>/scripts/look.mjs <url> <outDir> [--steps file.mjs] [--zoom "selector, selector"]
 ```
 
 Takes pictures at 390, 768, 1440, 1920 and 2560 in light and dark, puts them on one sheet (`sheet.png`), and lists sideways overflow, targets under 24 px, weak text contrast measured on the pixels behind the letters, and how much strong colour and how many hues each picture has. A steps file signs in, opens a dialog or presses the theme switch first. It uses the project's Playwright or says how to get it. Without it, take the same pictures with whatever browser tool you have.
 
-The list is only half of the result. Open the sheet, then single pictures at full size. Holes, dull parts and wrong emphasis are only visible to you.
+The list is only half of the result. Open the sheet, then single pictures at full size, then `zoom.png`: the ends and corners of what is selected, hovered, focused and nested, five times enlarged. Holes, dull parts and wrong emphasis are only visible to you.
 
 ## Done when
 

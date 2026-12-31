@@ -71,6 +71,8 @@ Keep the menu inside the item. `popover` draws it above everything without movin
 ```
 - With a menu from a library that goes to `body`, the part with `[aria-expanded="true"]` does the work.
 - Use `popovertarget`, not `togglePopover()` in a click handler: the press outside closes the menu first and the click opens it again.
+- A popover outside an open modal dialog is inert: put the menu inside the dialog.
+- Right click: open on `contextmenu` and ignore that first release, or Firefox closes the menu with it. Tell the opening click from a later one by where the press began, not by a time.
 - The element gives no menu role and no arrow keys. Tab works. If you add `role="menu"`, add the arrow keys too.
 - Older browsers without `position-area` need a fallback position.
 
@@ -145,6 +147,7 @@ function near(query, word) {
 
 ## Shortcuts
 - Bare letters mean one thing in the whole app: commands, or typing starts a search. In an app for capture they must not be commands on the start screen, because people type there.
+- In a tool with one-letter commands, creating is one of them (C or N), and Enter in the title saves.
 - They never fire in a field. They can be switched off if they are single letters.
 - Print the key where the slow way is: in the menu, in the tooltip. `?` shows all.
 - Keep every action in one table (name, other names, key, run, undo). Buttons, menus, palette and help read from it.

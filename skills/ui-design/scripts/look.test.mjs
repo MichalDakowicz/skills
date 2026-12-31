@@ -6,13 +6,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 
-const run = (body) => {
+const launch = () => createRequire(path.join(process.cwd(), 'x.js'))('playwright').chromium.launch({ args: ['--mute-audio'] });
+
+const run = (body, { zoom = '', steps = '', read = () => {} } = {}) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'look-'));
   try {
     fs.writeFileSync(path.join(dir, 'p.html'), `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:16px sans-serif;background:#fff;color:#000}</style>${body}`);
-    const said = execFileSync(process.execPath, [fileURLToPath(new URL('look.mjs', import.meta.url)), pathToFileURL(path.join(dir, 'p.html')).href, dir], { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
+    fs.writeFileSync(path.join(dir, 's.mjs'), `export default async (page) => { ${steps} }`);
+    const said = execFileSync(process.execPath, [fileURLToPath(new URL('look.mjs', import.meta.url)), pathToFileURL(path.join(dir, 'p.html')).href, dir, '--zoom', zoom, '--steps', path.join(dir, 's.mjs')], { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
     assert.ok(fs.statSync(path.join(dir, 'sheet.png')).size > 1000);
+    read(fs.readFileSync(path.join(dir, 'zoom.png')));
     return Object.assign(JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8')), { said, high: fs.readFileSync(path.join(dir, '1440-light.png')).readUInt32BE(20) });
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 };
@@ -49,6 +54,13 @@ test('finds the real faults and leaves the look-alikes alone', () => {
   assert.deepEqual(of(layered, 'contrast'), ['"weak words"']);
   assert.deepEqual(of(layered, 'control covered by something else'), []);
   assert.deepEqual(of(layered, 'target under 24 px'), []);
+});
+
+test('controls under a panel are summed, other covers are named', () => {
+  const all = run(`<style>button{display:block;width:100px;height:40px}aside,#lid{position:absolute;left:0;width:200px;background:#eee}</style>
+    <button>one</button><button>two</button><button>three</button><aside style="top:0;height:80px"></aside><div id=lid style="top:80px;height:40px"></div>`);
+  assert.deepEqual(of(all, 'control covered by something else'), ['"three"']);
+  assert.deepEqual(all.filter((f) => f.kind === 'controls under a panel that lies above them').map((f) => [f.what, f.detail]), [['aside', '2 covered']]);
 });
 
 test('counts hues and strong colour the way the eye does', () => {
@@ -105,4 +117,29 @@ test('an inner scroll area is opened, or it says what was not checked', () => {
   const dialog = run(`<div style="height:1000px">page</div><dialog style="border:0;padding:0;max-height:80vh;overflow:auto"><div style="height:1500px">in</div><p style="color:#ccc;margin:0">weak end</p></dialog>
     <script>document.querySelector('dialog').showModal()</script>`);
   assert.deepEqual([of(dialog, 'contrast'), of(dialog, 'not checked, hidden in a scroll area')], [['"weak end"'], []]);
+});
+
+test('the zoom sheet shows a step of one pixel, and the states as they look', async () => {
+  // Every colour stands for one thing that could be missed: the fill made longer by a shadow, hover, focus, a piece asked for
+  // by selector, and #00f only inside :is(), whose comma does not divide the list.
+  // td..x is no selector and must not end the run. A click comes first: after one, focus() alone shows no ring.
+  let sheet;
+  run(`<style>table{border-collapse:collapse;width:600px;margin:20px} td{height:35px;padding:0} tr{border-top:1px solid #0a0;cursor:pointer} tr.on{background:#a0a;box-shadow:8px 0 #a0a} tr:hover:not(.on){background:#fa0}
+    button:focus-visible{outline:3px solid #0aa} b,i{display:block;width:50px;height:50px;background:#00f} i{background:#f05;margin-top:900px}</style>
+    <table><tr><td>a<tr class=on><td>b<tr><td>c</table><button>go</button><b></b><i></i>`, { zoom: 'i, :is(b, u), td..x', steps: "await page.click('button')", read: (png) => { sheet = png; } });
+  const page = await (await launch()).newPage();
+  const seen = await page.evaluate(async (b64) => {
+    const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
+    const g = new OffscreenCanvas(im.width, im.height).getContext('2d'); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, im.width, im.height).data, is = (i, c) => d[i] === c[0] && d[i + 1] === c[1] && d[i + 2] === c[2];
+    const count = (c) => { let n = 0; for (let i = 0; i < d.length; i += 4) n += is(i, c); return n; };
+    // the top edge of the fill, column by column: a jump of five picture pixels between neighbours is the step
+    let steps = 0;
+    const top = (x, y) => is((y * im.width + x) * 4, [170, 0, 170]) && !is(((y - 1) * im.width + x) * 4, [170, 0, 170]);
+    for (let y = 6; y < im.height; y++) for (let x = 0; x < im.width - 1; x++)
+      if (top(x + 1, y) && is(((y - 1) * im.width + x) * 4, [0, 170, 0]) && !is(((y - 1) * im.width + x + 1) * 4, [0, 170, 0])) steps++;
+    return { steps, hover: count([255, 170, 0]), focus: count([0, 170, 170]), asked: count([255, 0, 85]), listed: count([0, 0, 255]) };
+  }, sheet.toString('base64')).finally(() => page.context().browser().close());
+  assert.ok(seen.steps >= 2 && seen.hover > 5000 && seen.focus > 1000, JSON.stringify(seen));
+  assert.deepEqual([seen.asked >= 125000, seen.listed >= 125000], [true, true], JSON.stringify(seen)); // 50 px, five times enlarged, two themes
 });

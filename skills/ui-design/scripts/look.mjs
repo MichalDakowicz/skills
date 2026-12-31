@@ -1,16 +1,21 @@
 #!/usr/bin/env node
-// Usage: node look.mjs <url> <outDir> [--steps file.mjs]
-// Pictures at five widths, light and dark, one contact sheet, and three measurements.
+// Usage: node look.mjs <url> <outDir> [--steps file.mjs] [--zoom "selector, selector"]
+// Pictures at five widths, light and dark, one contact sheet, three measurements, and zoom.png: ends and corners enlarged.
+// --zoom adds pieces to the ones it finds by itself.
 // The steps file prepares the page before each picture (sign in, open a dialog, press the theme switch):
 //   export default async (page, { width, theme }) => { ... }
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 
-const [url, out, flag, stepsFile] = process.argv.slice(2);
 const stop = (message) => { console.error(message); process.exit(2); };
-if (!url || !out || (flag && (flag !== '--steps' || !stepsFile))) stop('Usage: node look.mjs <url> <outDir> [--steps file.mjs]');
+const USAGE = 'Usage: node look.mjs <url> <outDir> [--steps file.mjs] [--zoom "selector, selector"]';
+let args;
+try { args = parseArgs({ allowPositionals: true, options: { steps: { type: 'string' }, zoom: { type: 'string', default: '' } } }); } catch { stop(USAGE); }
+const { positionals: [url, out], values: { steps: stepsFile, zoom: zoomToo } } = args;
+if (!url || !out) stop(USAGE);
 
 const SIZES = [[390, 844], [768, 1024], [1440, 900], [1920, 1080], [2560, 1440]];
 const OVERFLOW_ONLY = [320, 390, 900, 1024]; // measured in a plain window: a phone view zooms out and hides overflow
@@ -85,7 +90,7 @@ async function openInner(page, width, height, where) {
 // Runs in the page. Hit areas are walked with elementFromPoint, so padding added with ::before counts.
 function findTargets() {
   const name = (e) => (e.getAttribute('aria-label') || e.innerText || e.placeholder || e.title || e.outerHTML.slice(0, 50)).trim().replace(/\s+/g, ' ').slice(0, 40);
-  const small = [], covered = [];
+  const small = [], covered = [], under = {}; // under: how many lie below each panel
   const all = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=tab],[role=menuitem],[role=slider]';
   for (const el of document.querySelectorAll(all)) {
     if (el.disabled || !el.checkVisibility({ visibilityProperty: true }) || lookBehind(el)) continue;
@@ -102,7 +107,11 @@ function findTargets() {
     const hit = (px, py) => { const e = document.elementFromPoint(px, py); return !!e && (el.contains(e) || labels.some((l) => l.contains(e))); };
     if (!hit(x, y)) {
       const top = document.elementFromPoint(x, y);
-      if (top && !top.contains(el)) covered.push(name(el)); // null or a parent: parked outside or scrolled away
+      if (top && !top.contains(el)) { // null or a parent: parked outside or scrolled away
+        const panel = top.closest('dialog,[role=dialog],aside,:popover-open'); // lies above on purpose: summed, not listed
+        if (panel && !panel.contains(el)) under[lookName(panel)] = (under[lookName(panel)] || 0) + 1;
+        else covered.push(name(el));
+      }
       continue;
     }
     const reach = (dx, dy) => { let n = 0; while (n < 24 && hit(x + dx * (n + 1), y + dy * (n + 1))) n++; return n; };
@@ -110,7 +119,7 @@ function findTargets() {
     if (w < 24 || h < 24) small.push({ name: name(el), size: `${w}x${h}${w > 48 || h > 48 ? '+' : ''}` });
   }
   scrollTo({ top: 0, behavior: 'instant' });
-  return { small, covered };
+  return { small, covered, under };
 }
 
 function findOverflow(width) {
@@ -217,14 +226,80 @@ async function countColour({ b64, skip }) {
   return { strong: Math.round(strong / (all || 1) * 100), hues };
 }
 
+// Runs in the page. What has joins to look at, one of each kind, by role and state; class names for pages without ARIA.
+function pickPieces(extra) {
+  const SET = ':is([aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-expanded=true],:checked,[open],:popover-open,.on,.active,.selected,.current,.is-active,.is-selected):not(option,html,body)';
+  const seen = new Set(), pieces = [];
+  const take = (kind, selector, most = 1, fits = () => true) => {
+    const before = pieces.length, sorts = new Set();
+    for (const found of document.querySelectorAll(selector)) {
+      if (pieces.length - before === most) break;
+      const small = (e) => { const r = e.getBoundingClientRect(); return r.width <= 1 || r.height <= 1; };
+      const el = small(found) ? found.labels?.[0] : found, sort = el && el.localName + el.parentElement?.localName;
+      if (!el || small(el) || seen.has(el) || sorts.has(sort) || !el.checkVisibility({ visibilityProperty: true }) || lookBehind(el) || !fits(el)) continue;
+      seen.add(el); sorts.add(sort); pieces.push({ el, kind, label: `${kind}: ${lookName(el)}` });
+    }
+    return pieces.length > before;
+  };
+  const surface = (e, s = getComputedStyle(e)) => parseFloat(s.borderRadius) >= 4 && (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.borderStyle !== 'none' || s.boxShadow !== 'none');
+  const ask = (one) => { try { return take('asked for', one); } catch { return false; } }; // no valid selector
+  for (const one of extra.split(/,(?![^(]*\))/)) if (one.trim() && !ask(one)) pieces.push({ label: `asked for: ${one.trim()}, not found` });
+  take('set', SET, 4);
+  take('hovered', `:is(tbody tr,[role=row],[role=option],li):not(${SET},:has(th))`, 1, (e) => getComputedStyle(e).cursor === 'pointer') || take('hovered', `${SET}~button:not(${SET},:disabled)`) || take('hovered', `button:not(${SET},:disabled)`);
+  take('focused', 'button:not(:disabled)') || take('focused', 'a[href]');
+  take('field', 'input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),textarea,select');
+  take('pane', 'body *', 1, (e) => e.offsetWidth >= 120 && e.offsetHeight >= 60 && surface(e) && [...e.querySelectorAll('*')].some((x) => x.offsetWidth > 20 && surface(x)));
+  take('table', 'table,[role=table],[role=grid]');
+  globalThis.lookPieces = pieces.map((p) => p.el);
+  return pieces.map(({ el, kind, label }) => ({ kind, label, wide: el?.offsetWidth > 64, high: el?.offsetHeight > 64 })); // too large: its ends or corners
+}
+
+// Joins, steps and half pixels cannot be seen in a whole page. 5 shows the shape; 1.25, common on Windows, shows halves of pixels
+// better than 1, 1.5 or 2. Cuts lie on multiples of 4 CSS px, whole pixels at both, or the cut itself would blur.
+async function zoomSheet() {
+  const rows = new Map();
+  for (const [theme, scale] of [['light', 5], ['dark', 5], ['light', 1.25]]) {
+    const page = await open(1440, 900, theme, false, `1440 ${theme}`, scale);
+    await page.keyboard.press('Tab'); // after a click in the steps file focus() would show no ring
+    for (const [i, { kind, label, wide, high }] of (await page.evaluate(pickPieces, zoomToo)).entries()) {
+      const cuts = [];
+      for (const y of label.endsWith('not found') ? [] : high ? [0, 1] : [null]) for (const x of wide ? [0, 1] : [null]) {
+        const place = () => page.evaluate(([i, x, y, focus]) => {
+          const el = lookPieces[i];
+          el.style.scrollMargin = '16px';
+          el.scrollIntoView({ block: ['start', 'end'][y] || 'center', inline: 'nearest', behavior: 'instant' });
+          if (focus) el.focus({ preventScroll: true }); else document.activeElement?.blur();
+          const r = el.getBoundingClientRect(), cut = (from, to, end, max) => {
+            const a = Math.max(0, Math.floor(((end === 1 ? to - 32 : from) - 12) / 4) * 4), b = Math.min(max, Math.ceil(((end === 0 ? from + 32 : to) + 12) / 4) * 4);
+            return [a, b - a];
+          };
+          const [left, width] = cut(r.left, r.right, x, innerWidth), [top, height] = cut(r.top, r.bottom, y, innerHeight);
+          return { x: left, y: top, width, height, at: [Math.min(r.right, innerWidth) - 6, (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2] };
+        }, [i, x, y, kind === 'focused']);
+        const { at, ...clip } = await place();
+        await page.mouse.move(...(kind === 'hovered' ? at : [1439, 899]));
+        if (clip.width > 0 && clip.height > 0) cuts.push(`<img width=${clip.width * 5} src="data:image/png;base64,${(await page.screenshot({ clip, animations: 'disabled' })).toString('base64')}">`);
+      }
+      const row = rows.get(label) || rows.set(label, []).get(label);
+      row.push(`<figure>${theme}, ${scale}<div style="grid-template-columns:repeat(${wide ? 2 : 1},max-content)">${cuts.join('')}</div></figure>`);
+    }
+    await page.context().close();
+  }
+  await lab.setViewportSize({ width: 3800, height: 800 });
+  await lab.setContent(`<!doctype html><style>body{margin:12px;background:#777;font:20px sans-serif;color:#fff}main{columns:2}section{display:flex;flex-wrap:wrap;gap:4px 12px;break-inside:avoid;margin-bottom:20px}h2{font-size:22px;width:100%;margin:0}figure{margin:0}div{display:grid;gap:10px}img{display:block;image-rendering:pixelated}</style><main>${
+    [...rows].map(([label, all]) => `<section><h2>${label.replace(/[<&]/g, (c) => `&#${c.charCodeAt()};`)}</h2>${all.join('')}</section>`).join('')}</main>`);
+  await lab.waitForFunction(() => [...document.images].every((i) => i.complete));
+  await lab.screenshot({ path: path.join(out, 'zoom.png'), fullPage: true });
+}
+
 const found = new Map(); // one line per finding, with every size where it shows
 const note = (kind, what, where, detail, badness) => {
   const key = kind + what, old = found.get(key);
   if (!old) found.set(key, { kind, what, detail, badness, where: [where] });
-  else { old.where.push(where); if (badness > old.badness) Object.assign(old, { detail, badness }); }
+  else { if (!old.where.includes(where)) old.where.push(where); if (badness > old.badness) Object.assign(old, { detail, badness }); }
 };
-const open = async (width, height, theme, touch, where) => {
-  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: touch, isMobile: touch, bypassCSP: true });
+const open = async (width, height, theme, touch, where, deviceScaleFactor = 1) => {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, colorScheme: theme, reducedMotion: 'reduce', hasTouch: touch, isMobile: touch, bypassCSP: true });
   await context.addInitScript(helpers);
   const page = await context.newPage();
   page.on('pageerror', (e) => note('script error', e.message.split('\n')[0], where, '', 0));
@@ -274,9 +349,10 @@ for (const theme of THEMES) for (const [width, height] of SIZES) {
 
   for (const b of await lab.evaluate(measure, { marked, without, items })) note('contrast', `"${b.text}"`, where, `${b.ratio}, needs ${b.need}`, -b.ratio);
   if (!touch) await checkOverflow(page, width, where);
-  const { small, covered } = await page.evaluate(findTargets);
+  const { small, covered, under } = await page.evaluate(findTargets);
   for (const s of small) note('target under 24 px', `"${s.name}"`, where, s.size, 0);
   for (const c of covered) note('control covered by something else', `"${c}"`, where, '', 0);
+  for (const [panel, n] of Object.entries(under)) note('controls under a panel that lies above them', panel, where, `${n} covered`, n);
   await page.context().close();
 }
 for (const width of OVERFLOW_ONLY) {
@@ -296,6 +372,7 @@ await lab.setContent(`<style>body{margin:12px;background:#777;font:14px sans-ser
   THEMES.map((t) => `<div>${shots.filter((s) => s.theme === t).map((s) => `<figure style="width:${column[s.width]}px">${s.width} ${t}<img src="data:image/png;base64,${s.data}"></figure>`).join('')}</div>`).join('')}`);
 await lab.waitForFunction(() => [...document.images].every((i) => i.complete));
 await lab.screenshot({ path: path.join(out, 'sheet.png'), fullPage: true });
+await zoomSheet();
 await browser.close();
 
 const all = [...found.values()].sort((a, b) => a.kind.localeCompare(b.kind) || b.badness - a.badness);
@@ -307,6 +384,6 @@ for (const kind of new Set(all.map((f) => f.kind))) {
   if (list.length > 12) console.log(`  and ${list.length - 12} more in findings.json`);
 }
 if (!all.length) console.log('Nothing measured as wrong.');
-console.log('\ncolour without pictures (a number, no verdict):');
+console.log('\ncolour without pictures (a number, no verdict; hues under 1% of the area are not counted):');
 for (const { where, strong, hues } of colours) console.log(`  ${where}: ${strong}% strong, ${hues.length} hue${hues.length === 1 ? '' : 's'}${hues.length ? ` (${hues.join(', ')})` : ''}`);
-console.log(`\nNow look at ${path.join(out, 'sheet.png')}: empty areas on wide screens, order of importance and beauty are not measured.`);
+console.log(`\nNow look at ${path.join(out, 'sheet.png')}: empty areas on wide screens, order of importance and beauty are not measured.\nThen at ${path.join(out, 'zoom.png')}: steps, gaps, double lines and uneven corners where surfaces meet.`);
